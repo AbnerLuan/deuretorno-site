@@ -55,3 +55,7 @@ Repositório local, sem remoto. A entrega está na branch `feat/01-lp-estetica`;
 ## 6. Revisão (agente revisor, 23/11)
 
 Corrigido: caminho do compose no `publicar.sh` (é `deploy/vps/docker-compose.yml` com `--project-directory`); `</dev/null` nos comandos do docker dentro do script remoto; script do consentimento saía embutido no HTML e seria bloqueado pela CSP (agora nenhum script é embutido e o `verificar-dist` reprova se houver); `sitemap.xml` só é gerado com `indexar` ligado; link "Saiba mais" com 44 px; `--voltar` restaura também o `.caddy`; Lighthouse reprova abaixo de 90 ou LCP ≥ 2,5 s. Testes novos: QR gerado do mesmo número e o ramo com indexação ligada.
+
+## 7. Prévia no ar antes do lançamento (decisão do dono, 23/11)
+
+O dono decidiu publicar já em deuretorno.com.br e deuretorno.com: **fora do Google** (noindex + robots), **botões mantidos no endereço do cadastro** (que ainda não existe: quem clicar verá erro até o lançamento), termos e privacidade em RASCUNHO, sem razão social e CNPJ. Publicação com `./deploy/publicar.sh --previa`. Risco registrado: oferta com preço sem identificação da empresa (Decreto 7.962/2013) enquanto não houver CNPJ.

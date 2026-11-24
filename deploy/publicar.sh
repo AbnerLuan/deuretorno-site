@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-# Publica o site na VPS. SÓ NO LANÇAMENTO, rodado pelo dono (nenhum agente executa).
-# Uso: VPS=deploy@<ip-da-vps> ./deploy/publicar.sh
+# Publica o site na VPS.
+# Uso: VPS=deploy@<ip-da-vps> ./deploy/publicar.sh            (lançamento: exige config completa)
+#      VPS=deploy@<ip-da-vps> ./deploy/publicar.sh --previa   (antes do lançamento: noindex, sem a trava)
 # Faz: build de lançamento (falha se faltar algo) -> envia -> troca de pasta atômica -> valida e recarrega o Caddy.
 # Voltar à versão anterior: ./deploy/publicar.sh --voltar
 set -euo pipefail
@@ -33,7 +34,14 @@ fi
 
 cd "$(dirname "$0")/.."
 npm ci
-npm run build:lancamento
+if [[ "${1:-}" == "--previa" ]]; then
+  # Prévia antes do lançamento (decisão do dono, 23/11): no ar só por link, fora do Google.
+  npm run build
+  grep -q 'content="noindex, nofollow"' dist/estetica/index.html || { echo "Prévia precisa de noindex (site.indexar = false)."; exit 1; }
+  grep -q 'Disallow: /' dist/robots.txt || { echo "Prévia precisa do robots.txt bloqueando."; exit 1; }
+else
+  npm run build:lancamento
+fi
 npm test
 
 VERSAO=$(git rev-parse --short HEAD)$(git diff --quiet || echo "-sujo")
