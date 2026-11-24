@@ -1,0 +1,31 @@
+{
+  "name": "deuretorno-site",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build && tsx scripts/verificar-dist.ts",
+    "build:lancamento": "tsx scripts/verificar-lancamento.ts && astro build && tsx scripts/verificar-dist.ts --lancamento",
+    "preview": "astro preview --port 4321",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "verificar": "npm run build && npm test && npm run test:e2e",
+    "lighthouse": "tsx scripts/lighthouse.ts",
+    "fontes": "python scripts/subset-fontes.py"
+  },
+  "dependencies": {
+    "astro": "^7.4.13",
+    "qrcode": "^1.5.4"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@playwright/test": "^1.65.1",
+    "@types/qrcode": "^1.5.6",
+    "happy-dom": "^21.0.4",
+    "lighthouse": "^13.6.0",
+    "tsx": "^4.23.15",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.1"
+  }
+}

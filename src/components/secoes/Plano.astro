@@ -1,0 +1,68 @@
+---
+/** Cartão do plano + o que está incluído. Preços vêm de src/config.ts. */
+import CabecalhoSecao from '../CabecalhoSecao.astro';
+import BotaoCta from '../BotaoCta.astro';
+
+interface Props {
+  cadastroUrl: string;
+  rotulo: string;
+  titulo: string;
+  selo: string;
+  preco: string;
+  precoNota: string;
+  anual: string;
+  condicao: string;
+  incluidoTitulo: string;
+  incluido: string[];
+  tarifaMeta: string;
+}
+const p = Astro.props;
+---
+<section class="container secao" id="plano" aria-labelledby="titulo-plano">
+  <CabecalhoSecao rotulo={p.rotulo} titulo={p.titulo} id="titulo-plano" />
+  <div class="grade" style="--min:380px">
+    <div class="preco-cartao">
+      <div class="preco-bloco">
+        <span class="selo">{p.selo}</span>
+        <p class="preco-linha"><span class="preco tabular">{p.preco}</span> <span class="nota">{p.precoNota}</span></p>
+        <p class="anual">{p.anual}</p>
+      </div>
+      <BotaoCta href={p.cadastroUrl} local="plano" />
+      <p class="condicao">{p.condicao}</p>
+    </div>
+    <div class="cartao incluido">
+      <h3 class="titulo-cartao">{p.incluidoTitulo}</h3>
+      <ul>
+        {p.incluido.map((i) => (
+          <li>
+            <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#17805A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            <span>{i}</span>
+          </li>
+        ))}
+      </ul>
+      <p class="tarifa">{p.tarifaMeta}</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .preco-cartao {
+    background: var(--dr-branco); border: 2px solid var(--dr-petroleo); border-radius: var(--raio-bloco);
+    padding: clamp(24px, 3vw, 40px); display: flex; flex-direction: column; gap: 22px; align-items: flex-start;
+  }
+  .preco-bloco { display: flex; flex-direction: column; gap: 6px; }
+  .selo {
+    font-size: 15px; line-height: 20px; font-weight: 700; padding: 6px 12px; border-radius: var(--raio-pilula);
+    background: var(--dr-sucesso-fundo); color: var(--dr-sucesso-texto); align-self: flex-start;
+  }
+  .preco-linha { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+  .preco { font-family: var(--fonte-titulo); font-size: clamp(52px, 7vw, 80px); line-height: 1; font-weight: 800; letter-spacing: -0.045em; color: var(--dr-petroleo); }
+  .nota { font-size: 18px; line-height: 26px; color: var(--dr-cinza-petroleo); }
+  .anual { font-size: 15px; line-height: 22px; color: var(--dr-cinza-petroleo); }
+  .condicao { font-size: 14px; line-height: 20px; color: var(--dr-cinza-petroleo); }
+  .incluido { padding: clamp(24px, 3vw, 40px); display: flex; flex-direction: column; gap: 14px; }
+  ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+  li { display: flex; gap: 12px; align-items: flex-start; font-size: 17px; line-height: 26px; color: var(--dr-petroleo); }
+  li svg { flex: none; margin-top: 2px; }
+  .tarifa { font-size: 13px; line-height: 19px; color: var(--dr-cinza-petroleo); margin-top: 6px; }
+</style>

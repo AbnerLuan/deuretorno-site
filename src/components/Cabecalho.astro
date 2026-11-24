@@ -1,0 +1,24 @@
+---
+/** Cabeçalho escuro: logo + botão curto. Igual em todas as páginas de nicho. */
+import Logo from './Logo.astro';
+import BotaoCta from './BotaoCta.astro';
+
+interface Props { cadastroUrl: string; inicio?: string }
+const { cadastroUrl, inicio = '/' } = Astro.props;
+---
+<a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+<header class="cabecalho escuro">
+  <div class="container linha">
+    <a href={inicio} class="logo" aria-label="Deu Retorno, página inicial"><Logo variante="negativo" altura={27} /></a>
+    <BotaoCta href={cadastroUrl} local="cabecalho" texto="Testar grátis" variante="areia" tamanho="cabecalho" />
+  </div>
+</header>
+
+<style>
+  .cabecalho { background: var(--dr-petroleo); position: relative; z-index: 2; }
+  .linha {
+    padding-top: 24px;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  }
+  .logo { display: inline-flex; align-items: center; min-height: 44px; }
+</style>

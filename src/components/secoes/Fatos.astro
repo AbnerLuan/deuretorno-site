@@ -1,0 +1,24 @@
+---
+/** Faixa de fatos, logo abaixo do topo. */
+interface Props { fatos: { numero: string; texto: string }[] }
+const { fatos } = Astro.props;
+---
+<section class="fatos escuro" aria-label="Em números">
+  <ul class="container lista">
+    {fatos.map((f) => (
+      <li><strong class="numero">{f.numero}</strong><span class="texto">{f.texto}</span></li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .fatos { background: var(--dr-petroleo); border-top: 1px solid var(--dr-petroleo-linha); position: relative; }
+  .lista {
+    list-style: none; margin: 0 auto;
+    padding-top: 28px; padding-bottom: 28px;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 24px;
+  }
+  li { display: flex; flex-direction: column; gap: 2px; }
+  .numero { font-family: var(--fonte-titulo); font-size: 30px; line-height: 36px; font-weight: 800; letter-spacing: -0.03em; color: var(--dr-areia); }
+  .texto { font-size: 15px; line-height: 22px; color: var(--dr-apoio-escuro); }
+</style>

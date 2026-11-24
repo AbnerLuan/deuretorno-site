@@ -1,0 +1,89 @@
+---
+/** Tela do relatório. Enquanto `ilustrativo` for true, mostra o selo "Exemplo ilustrativo". */
+import CabecalhoSecao from '../CabecalhoSecao.astro';
+
+interface Props {
+  rotulo: string;
+  titulo: string;
+  texto: string;
+  ilustrativo: boolean;
+  clinica: string;
+  subtitulo: string;
+  selo: string;
+  indicadores: { nome: string; valor: string; nota: string }[];
+  grafico: { titulo: string; legenda: string; barras: { hora: string; altura: number; fechada: boolean }[] };
+}
+const p = Astro.props;
+const maior = Math.max(...p.grafico.barras.map((b) => b.altura));
+const descricaoGrafico = p.grafico.barras
+  .map((b) => `${b.hora}: ${Math.round((b.altura / maior) * 100)}%${b.fechada ? ' (clínica fechada)' : ''}`)
+  .join('; ');
+---
+<section class="container secao" aria-labelledby="titulo-relatorio">
+  <CabecalhoSecao rotulo={p.rotulo} titulo={p.titulo} texto={p.texto} id="titulo-relatorio" />
+  <figure class="tela" aria-label={p.ilustrativo ? `${p.subtitulo} (${p.selo.toLowerCase()})` : p.subtitulo}>
+    <div class="topo-tela">
+      <div class="marca-clinica">
+        <span class="logo-clinica" aria-hidden="true"></span>
+        <div class="nomes">
+          <span class="nome-clinica">{p.clinica}</span>
+          <span class="sub">{p.subtitulo}</span>
+        </div>
+      </div>
+      {p.ilustrativo && <span class="selo" data-selo-ilustrativo>{p.selo}</span>}
+    </div>
+    <dl class="indicadores">
+      {p.indicadores.map((i) => (
+        <div class="indicador">
+          <dt>{i.nome}</dt>
+          <dd class="valor tabular">{i.valor}</dd>
+          <dd class="nota">{i.nota}</dd>
+        </div>
+      ))}
+    </dl>
+    <div class="grafico">
+      <p class="titulo-grafico">{p.grafico.titulo} <span class="legenda">{p.grafico.legenda}</span></p>
+      <div class="barras" role="img" aria-label={`${p.grafico.titulo}: ${descricaoGrafico}`}>
+        {p.grafico.barras.map((b) => (
+          <div class="coluna">
+            <span class:list={['barra', b.fechada && 'fechada']} style={`height:${b.altura}px`}></span>
+            <span class="hora" aria-hidden="true">{b.hora}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </figure>
+</section>
+
+<style>
+  .tela {
+    margin: 0;
+    background: var(--dr-branco); border: 1px solid var(--dr-linha); border-radius: var(--raio-bloco);
+    padding: clamp(16px, 2.4vw, 32px); display: flex; flex-direction: column; gap: 20px;
+    box-shadow: 0 24px 60px -30px rgba(15, 42, 48, 0.35);
+  }
+  .topo-tela { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .marca-clinica { display: flex; align-items: center; gap: 12px; }
+  .logo-clinica { width: 40px; height: 40px; border-radius: 12px; background: var(--dr-areia-200); border: 1px solid var(--dr-linha); flex: none; }
+  .nomes { display: flex; flex-direction: column; }
+  .nome-clinica { font-family: var(--fonte-titulo); font-size: 17px; line-height: 22px; font-weight: 700; color: var(--dr-petroleo); }
+  .sub { font-size: 13px; line-height: 18px; color: var(--dr-cinza-petroleo); }
+  .selo { font-size: 13px; line-height: 18px; font-weight: 700; padding: 6px 12px; border-radius: var(--raio-pilula); background: var(--dr-aviso-fundo); color: var(--dr-aviso-texto); }
+  .indicadores {
+    margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+    gap: 12px; background: var(--dr-areia); border-radius: 20px; padding: 12px;
+  }
+  .indicador { background: var(--dr-branco); border: 1px solid var(--dr-linha); border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 4px; }
+  dt { font-size: 13px; line-height: 18px; font-weight: 600; color: var(--dr-cinza-petroleo); }
+  dd { margin: 0; }
+  .valor { font-family: var(--fonte-titulo); font-size: 34px; line-height: 40px; font-weight: 800; letter-spacing: -0.03em; color: var(--dr-petroleo); }
+  .nota { font-size: 13px; line-height: 18px; color: var(--dr-cinza-petroleo); }
+  .grafico { display: flex; flex-direction: column; gap: 12px; }
+  .titulo-grafico { font-size: 14px; line-height: 20px; font-weight: 600; color: var(--dr-petroleo); }
+  .legenda { color: var(--dr-coral-700); }
+  .barras { display: flex; gap: 8px; align-items: flex-end; }
+  .coluna { flex: 1 1 0; display: flex; flex-direction: column; align-items: center; gap: 6px; justify-content: flex-end; height: 120px; }
+  .barra { width: 100%; border-radius: 6px 6px 0 0; background: var(--dr-petroleo); }
+  .barra.fechada { background: var(--dr-coral); }
+  .hora { font-size: 12px; line-height: 16px; color: var(--dr-cinza-petroleo); }
+</style>

@@ -1,0 +1,38 @@
+---
+/**
+ * Aviso de consentimento do pixel da Meta. Só é renderizado com site.medicao.metaPixel.ligado.
+ * O pixel não carrega antes do "Aceitar"; a escolha fica guardada no aparelho (localStorage).
+ */
+interface Props { pixelId: string }
+const { pixelId } = Astro.props;
+---
+<div class="consentimento escuro" data-consentimento data-pixel={pixelId} hidden role="region" aria-label="Aviso de cookies">
+  <p>Usamos cookies da Meta para medir os anúncios. Você aceita? <a href="/privacidade/">Saiba mais</a></p>
+  <div class="botoes">
+    <button type="button" data-escolha="recusar">Recusar</button>
+    <button type="button" data-escolha="aceitar" class="aceitar">Aceitar</button>
+  </div>
+</div>
+
+<script>
+  import { iniciarConsentimento } from '../scripts/consentimento';
+  iniciarConsentimento(document);
+</script>
+
+<style>
+  .consentimento {
+    position: fixed; left: 16px; right: 16px; bottom: calc(16px + var(--barra-fixa)); z-index: 30;
+    max-width: 560px; margin: 0 auto; background: var(--dr-petroleo); color: var(--dr-areia);
+    border: 1px solid var(--dr-petroleo-linha); border-radius: 20px; padding: 18px 20px;
+    display: flex; flex-direction: column; gap: 12px; box-shadow: 0 24px 48px -24px rgba(15, 42, 48, .25);
+  }
+  .consentimento[hidden] { display: none; }
+  p { font-size: 15px; line-height: 22px; }
+  a { color: var(--dr-areia); }
+  .botoes { display: flex; gap: 10px; justify-content: flex-end; }
+  button {
+    font: 600 15px/20px var(--fonte-texto); min-height: 44px; padding: 0 18px; border-radius: 999px; cursor: pointer;
+    border: 1px solid var(--dr-apoio-escuro); background: transparent; color: var(--dr-areia);
+  }
+  .aceitar { background: var(--dr-areia); color: var(--dr-petroleo); border-color: var(--dr-areia); }
+</style>

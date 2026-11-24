@@ -1,0 +1,41 @@
+---
+/** "Hoje" contra "Com a Deu Retorno". */
+import CabecalhoSecao from '../CabecalhoSecao.astro';
+
+interface Linha { hora: string; texto: string; forte?: boolean }
+interface Lado { titulo: string; linhas: Linha[]; rodape: string }
+interface Props { rotulo: string; titulo: string; hoje: Lado; com: Lado }
+const { rotulo, titulo, hoje, com } = Astro.props;
+---
+<section class="container secao" aria-labelledby="titulo-problema">
+  <CabecalhoSecao rotulo={rotulo} titulo={titulo} id="titulo-problema" />
+  <div class="grade" style="--min:380px">
+    {[{ lado: hoje, tipo: 'hoje' }, { lado: com, tipo: 'com' }].map(({ lado, tipo }) => (
+      <div class:list={['lado', `lado-${tipo}`, tipo === 'com' && 'no-coral']}>
+        <h3 class="titulo-lado">{lado.titulo}</h3>
+        <ol class="linhas">
+          {lado.linhas.map((l) => (
+            <li><span class="hora tabular">{l.hora}</span><span class:list={['frase', l.forte && 'forte']}>{l.texto}</span></li>
+          ))}
+        </ol>
+        <p class="rodape-lado">{lado.rodape}</p>
+      </div>
+    ))}
+  </div>
+</section>
+
+<style>
+  .lado { border-radius: var(--raio-bloco); padding: clamp(24px, 3vw, 40px); display: flex; flex-direction: column; gap: 24px; }
+  .lado-hoje { background: var(--dr-branco); border: 1px solid var(--dr-linha); }
+  .lado-com { background: var(--dr-coral); }
+  .titulo-lado { font-family: var(--fonte-titulo); font-size: 22px; line-height: 28px; font-weight: 700; color: var(--dr-cinza-petroleo); }
+  .lado-com .titulo-lado { color: var(--dr-petroleo); }
+  .linhas { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+  .linhas li { display: flex; gap: 16px; align-items: baseline; }
+  .hora { font-family: var(--fonte-titulo); font-size: 20px; line-height: 28px; font-weight: 700; color: var(--dr-cinza-petroleo); flex: none; width: 64px; }
+  .lado-com .hora { color: var(--dr-petroleo); }
+  .frase { font-size: 17px; line-height: 26px; color: var(--dr-petroleo); }
+  .forte { font-weight: 700; }
+  .rodape-lado { font-size: 16px; line-height: 24px; color: var(--dr-cinza-petroleo); }
+  .lado-com .rodape-lado { color: var(--dr-petroleo); }
+</style>

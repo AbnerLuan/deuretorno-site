@@ -1,0 +1,43 @@
+---
+/** Layout das páginas jurídicas. Em rascunho: faixa RASCUNHO e noindex sempre. */
+import Base from './Base.astro';
+import Rodape from '../components/Rodape.astro';
+import Logo from '../components/Logo.astro';
+import { site } from '../config';
+
+interface Props { titulo: string; descricao: string }
+const { titulo, descricao } = Astro.props;
+const rascunho = site.juridico.rascunho;
+---
+<Base titulo={`${rascunho ? 'RASCUNHO · ' : ''}${titulo} · ${site.nome}`} descricao={descricao} semIndexar={rascunho}>
+  <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+  <header class="cab escuro">
+    <div class="container linha"><a href="/" aria-label="Deu Retorno, página inicial" class="logo"><Logo altura={24} /></a></div>
+  </header>
+  <main id="conteudo" tabindex="-1" class="container doc">
+    {rascunho && (
+      <p class="rascunho" role="note"><strong>RASCUNHO.</strong> Este texto ainda não foi revisado pelo advogado e não está em vigor.</p>
+    )}
+    <h1>{titulo}</h1>
+    {site.juridico.versao && <p class="versao">Versão de {site.juridico.versao}</p>}
+    <slot />
+  </main>
+  <Rodape />
+</Base>
+
+<style>
+  .cab { background: var(--dr-petroleo); }
+  .linha { padding-top: 20px; padding-bottom: 20px; }
+  .logo { display: inline-flex; min-height: 44px; align-items: center; }
+  .doc { max-width: 760px; padding-top: 48px; padding-bottom: 80px; }
+  .rascunho {
+    background: var(--dr-aviso-fundo); color: var(--dr-aviso-texto); border-radius: 16px;
+    padding: 14px 18px; font-size: 15px; line-height: 22px; margin-bottom: 32px;
+  }
+  h1 { font-family: var(--fonte-titulo); font-weight: 800; font-size: clamp(32px, 5vw, 48px); line-height: 1.05; letter-spacing: -0.035em; }
+  .versao { color: var(--dr-cinza-petroleo); margin-top: 8px; }
+  .doc :global(h2) { font-family: var(--fonte-titulo); font-weight: 700; font-size: 22px; line-height: 30px; margin-top: 36px; }
+  .doc :global(p), .doc :global(li) { font-size: 16px; line-height: 26px; color: var(--dr-petroleo); }
+  .doc :global(p) { margin-top: 12px; }
+  .doc :global(ul) { padding-left: 22px; margin: 12px 0 0; }
+</style>

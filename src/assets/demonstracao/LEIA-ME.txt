@@ -1,0 +1,1 @@
+Capa do vídeo da demonstração (JPG/PNG, 16:9). Referenciar em src/config.ts -> estetica.video.capa.

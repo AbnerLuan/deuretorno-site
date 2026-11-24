@@ -1,0 +1,40 @@
+// Verifica o HTML gerado em dist/: falha se houver texto de espaço reservado,
+// CSS/JS/fonte de outro domínio (exceto o Umami configurado) ou página sem título/descrição.
+// Uso: tsx scripts/verificar-dist.ts [--lancamento]
+import { readdirSync, readFileSync, statSync } from 'node:fs';
+import { join, relative, resolve } from 'node:path';
+import { encontrarReservados } from '../src/lib/reservados';
+import { site } from '../src/config';
+
+const lancamento = process.argv.includes('--lancamento');
+const raiz = resolve(import.meta.dirname, '..', 'dist');
+const externoPermitido = site.medicao.provedor === 'umami' ? site.medicao.umami.scriptUrl : '';
+
+function paginas(dir: string): string[] {
+  return readdirSync(dir).flatMap((n) => {
+    const p = join(dir, n);
+    return statSync(p).isDirectory() ? paginas(p) : p.endsWith('.html') ? [p] : [];
+  });
+}
+
+const erros: string[] = [];
+const lista = paginas(raiz);
+for (const arquivo of lista) {
+  const conteudo = readFileSync(arquivo, 'utf8');
+  const rel = relative(raiz, arquivo).split('\\').join('/');
+  if (/http-equiv="refresh"/.test(conteudo)) continue; // redirecionamento gerado pelo Astro
+  for (const a of encontrarReservados(conteudo)) erros.push(`${rel}: espaço reservado (${a.padrao}): "${a.trecho}"`);
+  for (const m of conteudo.matchAll(/<(?:link|script)\b[^>]*?(?:href|src)="(https?:\/\/[^"]+)"[^>]*>/g)) {
+    if (m[0].includes('rel="canonical"') || m[1] === externoPermitido) continue;
+    erros.push(`${rel}: recurso externo carregado no HTML: ${m[1]}`);
+  }
+  if (!/<title>[^<]{10,}<\/title>/.test(conteudo)) erros.push(`${rel}: sem <title>`);
+  if (!/<meta name="description" content="[^"]{50,}"/.test(conteudo)) erros.push(`${rel}: sem descrição`);
+  if (lancamento && rel.startsWith('estetica/') && /noindex/.test(conteudo)) erros.push(`${rel}: noindex no build de lançamento`);
+}
+
+if (erros.length) {
+  console.error(`\nverificar-dist: ${erros.length} problema(s):\n- ${erros.join('\n- ')}\n`);
+  process.exit(1);
+}
+console.log(`verificar-dist: ok (${lista.length} páginas, sem espaço reservado, sem recurso externo).`);

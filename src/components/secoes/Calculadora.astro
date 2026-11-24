@@ -1,0 +1,89 @@
+---
+/** Calculadora "quanto fica com a concorrência". Conta em src/lib/calculadora.ts (mesma da referência). */
+import CabecalhoSecao from '../CabecalhoSecao.astro';
+import BotaoCta from '../BotaoCta.astro';
+import { PADRAO, LIMITES, calcular, formatarNumero } from '../../lib/calculadora';
+
+interface Props {
+  cadastroUrl: string;
+  rotulo: string;
+  titulo: string;
+  texto: string;
+  campos: { m: string; t: string; f: string; v: string };
+  resultadoAntes: string;
+  plano: string;
+  aviso: string;
+}
+const p = Astro.props;
+const r = calcular(PADRAO);
+const chaves = ['m', 't', 'f', 'v'] as const;
+const mostrar = (k: (typeof chaves)[number], v: number) => (k === 'v' ? `R$ ${formatarNumero(v)}` : formatarNumero(v));
+const resumo = (tot: number, av: number, pr: number) =>
+  `Ficam para trás cerca de R$ ${formatarNumero(tot)} por mês: ${formatarNumero(av)} avaliações e ${formatarNumero(pr)} procedimentos.`;
+---
+<section class="fundo-areia-200" aria-labelledby="titulo-calculadora">
+  <div class="container secao">
+    <CabecalhoSecao rotulo={p.rotulo} titulo={p.titulo} texto={p.texto} id="titulo-calculadora" />
+    <form class="grade calc" style="--min:380px" data-calculadora aria-label="Calculadora">
+      <div class="entradas">
+        {chaves.map((k) => (
+          <div class="campo">
+            <div class="linha">
+              <label for={`calc-${k}`}>{p.campos[k]}</label>
+              <output for={`calc-${k}`} class="valor tabular" data-valor={k}>{mostrar(k, PADRAO[k])}</output>
+            </div>
+            <input
+              id={`calc-${k}`} name={k} type="range"
+              min={LIMITES[k].min} max={LIMITES[k].max} step={LIMITES[k].passo} value={PADRAO[k]}
+              aria-valuetext={mostrar(k, PADRAO[k])}
+            />
+          </div>
+        ))}
+      </div>
+      <div class="resultado escuro">
+        <div class="numeros" aria-hidden="true">
+          <span class="antes">{p.resultadoAntes}</span>
+          <span class="total tabular" data-total>R$ {formatarNumero(r.total)}</span>
+          <span class="antes">cerca de <span data-aval>{formatarNumero(r.avaliacoes)}</span> avaliações e <span data-proc>{formatarNumero(r.procedimentos)}</span> procedimentos</span>
+        </div>
+        <p class="visualmente-oculto" aria-live="polite" data-resumo>{resumo(r.total, r.avaliacoes, r.procedimentos)}</p>
+        <div class="fecho">
+          <p class="plano">{p.plano}</p>
+          <BotaoCta href={p.cadastroUrl} local="calculadora" />
+          <p class="aviso">{p.aviso}</p>
+        </div>
+      </div>
+    </form>
+  </div>
+</section>
+
+<script>
+  import { iniciarCalculadora } from '../../scripts/calculadora';
+  document.querySelectorAll<HTMLFormElement>('[data-calculadora]').forEach(iniciarCalculadora);
+</script>
+
+<style>
+  .calc { align-items: stretch; }
+  .entradas {
+    background: var(--dr-branco); border: 1px solid var(--dr-linha); border-radius: var(--raio-bloco);
+    padding: clamp(24px, 3vw, 40px); display: flex; flex-direction: column; gap: 22px;
+  }
+  .campo { display: flex; flex-direction: column; gap: 8px; }
+  .linha { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+  label { font-size: 16px; line-height: 22px; font-weight: 600; color: var(--dr-petroleo); }
+  .valor { font-family: var(--fonte-titulo); font-size: 20px; line-height: 26px; font-weight: 700; color: var(--dr-petroleo); white-space: nowrap; }
+  input[type='range'] { width: 100%; height: 44px; accent-color: var(--dr-coral); margin: 0; cursor: pointer; }
+  .resultado {
+    background: var(--dr-petroleo); border-radius: var(--raio-bloco); padding: clamp(24px, 3vw, 40px);
+    display: flex; flex-direction: column; gap: 20px; justify-content: space-between;
+  }
+  .numeros { display: flex; flex-direction: column; gap: 8px; }
+  .antes { font-size: 16px; line-height: 24px; color: var(--dr-apoio-escuro); }
+  .total {
+    font-family: var(--fonte-titulo); font-size: clamp(48px, 7vw, 88px); line-height: 1;
+    font-weight: 800; letter-spacing: -0.045em; color: var(--dr-coral);
+  }
+  .fecho { border-top: 1px solid var(--dr-petroleo-linha); padding-top: 20px; display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
+  .plano { font-family: var(--fonte-titulo); font-size: 20px; line-height: 28px; font-weight: 700; color: var(--dr-areia); }
+  .aviso { font-size: 13px; line-height: 19px; color: var(--dr-apoio-escuro-2); }
+</style>

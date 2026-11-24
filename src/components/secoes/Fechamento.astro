@@ -1,0 +1,30 @@
+---
+/** Fechamento em coral com o slogan. Texto sempre petróleo sobre coral (manual §3.3). */
+import BotaoCta from '../BotaoCta.astro';
+import SetaFundo from '../SetaFundo.astro';
+interface Props { cadastroUrl: string; titulo: string; texto: string }
+const { cadastroUrl, titulo, texto } = Astro.props;
+---
+<section id="teste" class="fechamento no-coral" aria-labelledby="titulo-fechamento">
+  <SetaFundo class="seta" cor="var(--dr-coral-seta)" />
+  <div class="container conteudo">
+    <h2 id="titulo-fechamento">{titulo}</h2>
+    <p class="texto">{texto}</p>
+    <BotaoCta href={cadastroUrl} local="fechamento" variante="petroleo" />
+  </div>
+</section>
+
+<style>
+  .fechamento { background: var(--dr-coral); position: relative; overflow: hidden; }
+  .fechamento :global(.seta) { position: absolute; right: -4%; bottom: -30%; width: min(620px, 80%); height: auto; pointer-events: none; }
+  .conteudo {
+    position: relative;
+    padding-top: clamp(64px, 8vw, 120px); padding-bottom: clamp(64px, 8vw, 120px);
+    display: flex; flex-direction: column; gap: 28px; align-items: flex-start;
+  }
+  h2 {
+    font-family: var(--fonte-titulo); font-weight: 800; font-size: clamp(40px, 7vw, 96px);
+    line-height: 0.98; letter-spacing: -0.045em; color: var(--dr-petroleo); max-width: 900px;
+  }
+  .texto { font-size: clamp(18px, 1.7vw, 21px); line-height: 1.5; font-weight: 500; color: var(--dr-petroleo); max-width: 600px; }
+</style>

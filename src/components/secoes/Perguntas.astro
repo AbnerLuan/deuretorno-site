@@ -1,0 +1,31 @@
+---
+/** Perguntas frequentes em sanfona (<details>). */
+import CabecalhoSecao from '../CabecalhoSecao.astro';
+interface Props { rotulo: string; titulo: string; itens: { p: string; r: string }[] }
+const { rotulo, titulo, itens } = Astro.props;
+---
+<section class="fundo-areia-200" aria-labelledby="titulo-perguntas">
+  <div class="container secao">
+    <CabecalhoSecao rotulo={rotulo} titulo={titulo} id="titulo-perguntas" />
+    <div class="lista">
+      {itens.map((i) => (
+        <details>
+          <summary>{i.p}</summary>
+          <p>{i.r}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .lista { display: flex; flex-direction: column; gap: 12px; max-width: 860px; }
+  details { background: var(--dr-branco); border: 1px solid var(--dr-linha); border-radius: 20px; }
+  /* O espaçamento fica no summary: o cartão inteiro é a área de toque. */
+  summary {
+    font-family: var(--fonte-titulo); font-size: 19px; line-height: 28px; font-weight: 600; color: var(--dr-petroleo);
+    cursor: pointer; display: list-item; padding: 22px 26px; border-radius: 20px;
+  }
+  summary::marker { color: var(--dr-coral); }
+  details p { margin: -10px 0 0; padding: 0 26px 22px; font-size: 16px; line-height: 25px; color: var(--dr-cinza-petroleo); }
+</style>

@@ -1,0 +1,43 @@
+---
+/** Rodapé comum. Razão social e CNPJ só aparecem quando preenchidos em src/config.ts. */
+import { site } from '../config';
+import Logo from './Logo.astro';
+
+const ano = new Date().getFullYear();
+const { razaoSocial, cnpj, cidade, instagram } = site.empresa;
+const itens: { texto: string; href?: string }[] = [
+  { texto: `© ${ano} ${razaoSocial.trim() || site.nome}` },
+  ...(cnpj.trim() ? [{ texto: `CNPJ ${cnpj.trim()}` }] : []),
+  ...(cidade.trim() ? [{ texto: cidade.trim() }] : []),
+  ...(instagram.trim() ? [{ texto: `@${instagram.trim()}`, href: `https://www.instagram.com/${instagram.trim()}/` }] : []),
+  { texto: 'Privacidade', href: '/privacidade/' },
+  { texto: 'Termos', href: '/termos/' },
+];
+---
+<footer class="rodape escuro">
+  <div class="container linha">
+    <Logo variante="negativo" altura={20} />
+    <ul class="itens">
+      {itens.map((i) => <li>{i.href ? <a href={i.href}>{i.texto}</a> : i.texto}</li>)}
+    </ul>
+  </div>
+</footer>
+
+<style>
+  .rodape { background: var(--dr-petroleo); }
+  .linha {
+    padding-top: 28px; padding-bottom: 28px;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  }
+  .itens {
+    list-style: none; margin: 0; padding: 0;
+    display: flex; flex-wrap: wrap; align-items: center; column-gap: 0; row-gap: 4px;
+    font-size: 13px; line-height: 18px; color: var(--dr-apoio-escuro);
+  }
+  .itens li + li::before { content: '·'; margin: 0 6px; }
+  .itens a {
+    color: var(--dr-apoio-escuro); text-decoration: underline; text-underline-offset: 3px;
+    display: inline-flex; align-items: center; min-height: 44px;
+  }
+  .itens a:hover { color: var(--dr-areia); }
+</style>

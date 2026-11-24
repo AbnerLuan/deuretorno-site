@@ -1,0 +1,58 @@
+---
+/**
+ * Quem atende você: cartão da Ju (foto opcional) e depoimento.
+ * O depoimento só aparece com autorização por escrito (config.depoimento.autorizadoPorEscrito).
+ */
+import type { ImageMetadata } from 'astro';
+import { Picture } from 'astro:assets';
+import CabecalhoSecao from '../CabecalhoSecao.astro';
+import type { Depoimento } from '../../lib/tipos';
+
+interface Props {
+  rotulo: string;
+  titulo: string;
+  ju: { titulo: string; texto: string };
+  foto?: ImageMetadata;
+  fotoAlt: string;
+  depoimento: Depoimento | null;
+}
+const { rotulo, titulo, ju, foto, fotoAlt, depoimento } = Astro.props;
+const mostrarDepoimento = !!depoimento && depoimento.autorizadoPorEscrito && depoimento.texto.trim() !== '';
+---
+<section class="fundo-areia-200" aria-labelledby="titulo-quem">
+  <div class="container secao">
+    <CabecalhoSecao rotulo={rotulo} titulo={titulo} id="titulo-quem" />
+    <div class="grade" style="--min:340px">
+      <div class="cartao ju" data-cartao="ju">
+        {foto && (
+          <Picture src={foto} formats={['avif', 'webp']} widths={[132, 264]} sizes="132px" alt={fotoAlt} class="foto" loading="lazy" decoding="async" />
+        )}
+        <div class="texto-ju">
+          <h3 class="titulo-cartao">{ju.titulo}</h3>
+          <p class="texto-apoio">{ju.texto}</p>
+        </div>
+      </div>
+      {mostrarDepoimento && depoimento && (
+        <figure class="cartao depoimento" data-cartao="depoimento">
+          <blockquote><p>“{depoimento.texto.trim()}”</p></blockquote>
+          <figcaption>
+            <strong>{depoimento.nome}</strong>
+            <span>{[depoimento.clinica, depoimento.cidade].filter((s) => s.trim()).join(' · ')}</span>
+            {depoimento.numeroRelatorio.trim() && <span class="fonte">Números do relatório nº {depoimento.numeroRelatorio.trim()}</span>}
+          </figcaption>
+        </figure>
+      )}
+    </div>
+  </div>
+</section>
+
+<style>
+  .ju { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
+  .ju :global(.foto) { width: 132px; height: 132px; flex: none; border-radius: 20px; object-fit: cover; }
+  .texto-ju { display: flex; flex-direction: column; gap: 8px; flex: 1 1 220px; }
+  .depoimento { margin: 0; display: flex; flex-direction: column; gap: 14px; }
+  blockquote { margin: 0; font-family: var(--fonte-titulo); font-size: 20px; line-height: 28px; font-weight: 600; color: var(--dr-petroleo); }
+  figcaption { display: flex; flex-direction: column; gap: 2px; font-size: 14px; line-height: 20px; color: var(--dr-cinza-petroleo); }
+  figcaption strong { color: var(--dr-petroleo); font-size: 16px; }
+  .fonte { font-size: 13px; }
+</style>

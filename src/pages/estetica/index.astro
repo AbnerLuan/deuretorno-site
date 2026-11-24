@@ -1,0 +1,67 @@
+---
+/** Página de venda: clínicas de estética. Texto em src/conteudo/estetica.ts; configuração em src/config.ts. */
+import QRCode from 'qrcode';
+import Base from '../../layouts/Base.astro';
+import Cabecalho from '../../components/Cabecalho.astro';
+import Rodape from '../../components/Rodape.astro';
+import BarraFixa from '../../components/BarraFixa.astro';
+import Topo from '../../components/secoes/Topo.astro';
+import Fatos from '../../components/secoes/Fatos.astro';
+import Problema from '../../components/secoes/Problema.astro';
+import Demonstracao from '../../components/secoes/Demonstracao.astro';
+import Recebe from '../../components/secoes/Recebe.astro';
+import Relatorio from '../../components/secoes/Relatorio.astro';
+import Calculadora from '../../components/secoes/Calculadora.astro';
+import ComoFunciona from '../../components/secoes/ComoFunciona.astro';
+import QuemAtende from '../../components/secoes/QuemAtende.astro';
+import Plano from '../../components/secoes/Plano.astro';
+import Perguntas from '../../components/secoes/Perguntas.astro';
+import Fechamento from '../../components/secoes/Fechamento.astro';
+import { site, estetica as cfg } from '../../config';
+import * as t from '../../conteudo/estetica';
+import { linkWhatsApp, formatarTelefone } from '../../lib/links';
+import { imagem } from '../../lib/imagens';
+import { organizacao, servico, perguntasFrequentes } from '../../lib/dadosEstruturados';
+
+const cadastro = cfg.cadastroUrl;
+
+// Demonstração: cada cartão só existe se configurado.
+const linkDemo = linkWhatsApp(cfg.demonstracao.whatsapp, cfg.demonstracao.mensagemInicial);
+const whatsapp = linkDemo
+  ? {
+      ...t.demonstracao.whatsapp,
+      link: linkDemo,
+      telefone: formatarTelefone(cfg.demonstracao.whatsapp),
+      qrSvg: await QRCode.toString(linkDemo, { type: 'svg', margin: 0, errorCorrectionLevel: 'M', color: { dark: '#0F2A30', light: '#FFFFFF' } }),
+    }
+  : null;
+const video = cfg.video.arquivo.trim()
+  ? { ...t.demonstracao.video, arquivo: cfg.video.arquivo.trim(), legenda: cfg.video.legenda.trim(), capa: imagem(cfg.video.capa), capaAlt: cfg.video.capaAlt }
+  : null;
+const temDemonstracao = !!(whatsapp || video);
+
+const jsonLd = [
+  organizacao(site),
+  servico(site, cfg, 'Deu Retorno para clínicas de estética', 'Clínicas de estética'),
+  perguntasFrequentes(t.perguntas.itens),
+];
+---
+<Base titulo={cfg.seo.titulo} descricao={cfg.seo.descricao} imagem={cfg.seo.imagem} jsonLd={jsonLd}>
+  <Cabecalho cadastroUrl={cadastro} />
+  <main id="conteudo" tabindex="-1">
+    <Topo cadastroUrl={cadastro} {...t.topo} linkDemo={whatsapp ? t.topo.linkDemo : ''} />
+    <Fatos fatos={t.fatos} />
+    <Problema {...t.problema} />
+    {temDemonstracao && <Demonstracao {...t.demonstracao} whatsapp={whatsapp} video={video} />}
+    <Recebe {...t.recebe} />
+    <Relatorio {...t.relatorio} ilustrativo={cfg.relatorio.ilustrativo} />
+    <Calculadora cadastroUrl={cadastro} {...t.calculadora} />
+    <ComoFunciona {...t.comoFunciona} />
+    <QuemAtende {...t.quemAtende} foto={imagem(cfg.equipe.fotoJu)} fotoAlt={cfg.equipe.fotoJuAlt} depoimento={cfg.depoimento} />
+    <Plano cadastroUrl={cadastro} {...t.plano} />
+    <Perguntas {...t.perguntas} />
+    <Fechamento cadastroUrl={cadastro} {...t.fechamento} />
+  </main>
+  <Rodape />
+  <BarraFixa cadastroUrl={cadastro} {...t.barraFixa} />
+</Base>

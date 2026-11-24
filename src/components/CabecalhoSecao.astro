@@ -1,0 +1,19 @@
+---
+/** Rótulo + título + texto de apoio de cada seção. */
+interface Props { rotulo: string; titulo: string; texto?: string; id?: string }
+const { rotulo, titulo, texto, id } = Astro.props;
+---
+<div class="cabecalho-secao">
+  <p class="rotulo">{rotulo}</p>
+  <h2 class="titulo-secao" id={id}>{titulo}</h2>
+  {texto && <p class="texto-grande">{texto}</p>}
+</div>
+
+<style>
+  .cabecalho-secao { display: flex; flex-direction: column; gap: 16px; max-width: 820px; }
+  .rotulo {
+    font-size: 14px; line-height: 20px; font-weight: 700;
+    letter-spacing: 0.08em; text-transform: uppercase; color: var(--dr-coral-700);
+  }
+  :global(.escuro) .rotulo { color: var(--dr-coral); }
+</style>

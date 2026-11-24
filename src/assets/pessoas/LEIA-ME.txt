@@ -1,0 +1,1 @@
+Foto da Ju (JPG/PNG quadrado, mín. 400x400). Referenciar em src/config.ts -> estetica.equipe.fotoJu.

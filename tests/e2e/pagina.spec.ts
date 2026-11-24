@@ -1,0 +1,183 @@
+import { expect, test } from '@playwright/test';
+import { calcular, formatarNumero } from '../../src/lib/calculadora';
+
+const CADASTRO = 'https://app.deuretorno.com.br/cadastro';
+
+test.describe('página de estética', () => {
+  test('carrega só recursos do próprio site (CA01.13) e sem espaço reservado visível (CA01.8)', async ({ page }) => {
+    const externos: string[] = [];
+    page.on('request', (r) => { if (!r.url().startsWith('http://127.0.0.1:4321/') && !r.url().startsWith('data:')) externos.push(r.url()); });
+    await page.goto('/estetica/');
+    await page.waitForLoadState('networkidle');
+    expect(externos).toEqual([]);
+    const texto = await page.locator('body').innerText();
+    expect(texto).not.toMatch(/\[[^\]]{3,}\]|espaço reservado/i);
+  });
+
+  test('títulos na ordem da referência (CA01.1)', async ({ page }) => {
+    await page.goto('/estetica/');
+    const titulos = await page.locator('h1, h2').allInnerTexts();
+    expect(titulos).toEqual([
+      'Quem chama no WhatsApp recebe resposta em 1 minuto.',
+      'Quem pergunta o preço às 20h não espera até as 9h.',
+      'Atende, marca e não deixa ninguém para trás.',
+      'Todo mês, o resultado em uma tela.',
+      'Quanto fica com a concorrência todo mês?',
+      'Do cadastro à primeira conversa em 4 passos.',
+      'Gente de Ponta Grossa, não uma central.',
+      'Um plano só. Tudo incluído.',
+      'Antes de testar, você quer saber.',
+      'Atendimento que dá retorno.',
+    ]);
+  });
+
+  test('botões levam ao cadastro com a campanha da visita (CA01.2)', async ({ page }) => {
+    await page.goto('/estetica/?utm_source=instagram&utm_campaign=lancamento&fbclid=f1');
+    const hrefs = await page.locator('a[data-cadastro]').evaluateAll((as) => as.map((a) => (a as HTMLAnchorElement).href));
+    expect(hrefs).toHaveLength(6);
+    for (const h of hrefs) {
+      const u = new URL(h);
+      expect(`${u.origin}${u.pathname}`).toBe(CADASTRO);
+      expect(u.searchParams.get('nicho')).toBe('estetica');
+      expect(u.searchParams.get('utm_source')).toBe('instagram');
+      expect(u.searchParams.get('fbclid')).toBe('f1');
+      expect(u.searchParams.get('origem')).toBeTruthy();
+    }
+  });
+
+  test('calculadora começa em R$ 3.870 e responde ao controle (CA01.10)', async ({ page }) => {
+    await page.goto('/estetica/');
+    const total = page.locator('[data-total]');
+    await expect(total).toHaveText('R$ 3.870');
+    await page.locator('#calc-m').fill('42');
+    await page.locator('#calc-v').fill('1250');
+    const esperado = calcular({ m: 42, t: 2, f: 5, v: 1250 });
+    await expect(total).toHaveText(`R$ ${formatarNumero(esperado.total)}`);
+    await expect(page.locator('[data-valor="v"]')).toHaveText('R$ 1.250');
+    await expect(page.locator('[data-aval]')).toHaveText(String(esperado.avaliacoes));
+  });
+
+  test('sanfonas abrem e fecham (CA01.12)', async ({ page }) => {
+    await page.goto('/estetica/');
+    const primeira = page.locator('details').first();
+    await expect(primeira).not.toHaveAttribute('open');
+    await primeira.locator('summary').click();
+    await expect(primeira).toHaveAttribute('open');
+    await expect(primeira.locator('p')).toBeVisible();
+  });
+
+  test('conversa sem animação com "reduzir movimento" (CA01.12)', async ({ browser }) => {
+    const ctx = await browser.newContext({ reducedMotion: 'reduce' });
+    const page = await ctx.newPage();
+    await page.goto('/estetica/');
+    const opacidades = await page.locator('.conversa li').evaluateAll((els) => els.map((e) => getComputedStyle(e).opacity));
+    expect(opacidades).toEqual(['1', '1', '1', '1']);
+    await ctx.close();
+  });
+
+  test('foco visível no teclado (CA01.12)', async ({ page }) => {
+    await page.goto('/estetica/');
+    await page.keyboard.press('Tab');
+    await expect(page.locator('.pular-conteudo')).toBeFocused();
+    await page.keyboard.press('Tab');
+    await page.keyboard.press('Tab');
+    const estilo = await page.evaluate(() => {
+      const el = document.activeElement as HTMLElement;
+      const s = getComputedStyle(el);
+      return { texto: el.textContent?.trim(), outline: s.outlineStyle, largura: s.outlineWidth };
+    });
+    expect(estilo.texto).toBe('Testar grátis');
+    expect(estilo.outline).toBe('solid');
+    expect(estilo.largura).toBe('3px');
+  });
+
+  test('texto sobre coral é sempre petróleo (CA01.11)', async ({ page }) => {
+    await page.goto('/estetica/');
+    const cores = await page.evaluate(() => {
+      const coral = 'rgb(255, 90, 54)';
+      const erros: string[] = [];
+      for (const el of Array.from(document.querySelectorAll<HTMLElement>('body *'))) {
+        if (!el.childNodes.length || ![...el.childNodes].some((n) => n.nodeType === 3 && n.textContent!.trim())) continue;
+        let fundo = '';
+        for (let p: HTMLElement | null = el; p; p = p.parentElement) {
+          const bg = getComputedStyle(p).backgroundColor;
+          if (bg !== 'rgba(0, 0, 0, 0)') { fundo = bg; break; }
+        }
+        if (fundo === coral && getComputedStyle(el).color !== 'rgb(15, 42, 48)') erros.push(`${el.tagName}: ${el.textContent!.trim().slice(0, 40)} -> ${getComputedStyle(el).color}`);
+      }
+      return erros;
+    });
+    expect(cores).toEqual([]);
+  });
+
+  test('não indexável e robots.txt bloqueando tudo (CA01.14)', async ({ page, request }) => {
+    await page.goto('/estetica/');
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex, nofollow');
+    const robots = await (await request.get('/robots.txt')).text();
+    expect(robots).toContain('Disallow: /');
+    const sitemap = await (await request.get('/sitemap.xml')).text();
+    expect(sitemap).not.toContain('<loc>');
+  });
+
+  test('"/" leva à página de estética', async ({ page }) => {
+    await page.goto('/');
+    await expect(page).toHaveURL(/\/estetica\/$/);
+  });
+});
+
+test.describe('celular (390 px)', () => {
+  test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+
+  test('barra fixa visível e sem cobrir o rodapé (CA01.11)', async ({ page }) => {
+    await page.goto('/estetica/');
+    const barra = page.locator('[data-barra-fixa]');
+    await expect(barra).toBeVisible();
+    const caixa = await barra.boundingBox();
+    expect(Math.round(caixa!.y + caixa!.height)).toBe(844);
+    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+    const termos = page.locator('footer a[href="/termos/"]');
+    const t = await termos.boundingBox();
+    const b = await barra.boundingBox();
+    expect(t!.y + t!.height).toBeLessThanOrEqual(b!.y);
+  });
+
+  test('alvos de toque com 44 px ou mais (CA01.11)', async ({ page }) => {
+    await page.goto('/estetica/');
+    const pequenos = await page.evaluate(() => Array.from(document.querySelectorAll<HTMLElement>('a, button, summary, input'))
+      .filter((el) => el.offsetParent !== null && !el.classList.contains('pular-conteudo'))
+      .map((el) => ({ el: `${el.tagName} ${el.textContent?.trim().slice(0, 30) || (el as HTMLInputElement).name}`, h: el.getBoundingClientRect().height }))
+      .filter((x) => x.h < 44));
+    expect(pequenos).toEqual([]);
+  });
+
+  test('sem rolagem horizontal', async ({ page }) => {
+    await page.goto('/estetica/');
+    const largura = await page.evaluate(() => document.documentElement.scrollWidth);
+    expect(largura).toBeLessThanOrEqual(390);
+  });
+});
+
+test.describe('computador (1280 px)', () => {
+  test.use({ viewport: { width: 1280, height: 800 } });
+  test('barra fixa escondida (CA01.11)', async ({ page }) => {
+    await page.goto('/estetica/');
+    await expect(page.locator('[data-barra-fixa]')).toBeHidden();
+  });
+});
+
+test.describe('termos e privacidade (CA01.18)', () => {
+  for (const caminho of ['/termos/', '/privacidade/']) {
+    test(`${caminho} em RASCUNHO e noindex`, async ({ page }) => {
+      await page.goto(caminho);
+      await expect(page.locator('.rascunho')).toContainText('RASCUNHO');
+      await expect(page).toHaveTitle(/^RASCUNHO/);
+      await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex, nofollow');
+    });
+  }
+});
+
+test('endereço inexistente mostra a página 404 da marca', async ({ page }) => {
+  const resposta = await page.goto('/nao-existe/');
+  expect(resposta?.status()).toBe(404);
+  await expect(page.locator('h1')).toHaveText('Esta página não existe.');
+});
