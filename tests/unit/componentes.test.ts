@@ -109,6 +109,14 @@ describe('página de estética com a configuração atual (CA01.1, CA01.8, CA01.
     expect([...posicoes].sort((a, b) => a - b)).toEqual(posicoes);
   });
 
+  it('topo sem a frase do cartão; plano mantém a condição completa', () => {
+    const topo = html.slice(html.indexOf('titulo-topo'), html.indexOf('Em números'));
+    expect(topo).not.toContain('Pede cartão');
+    expect(topo).toContain('Cancela com uma mensagem, sem multa.');
+    const plano = html.slice(html.indexOf('titulo-plano'), html.indexOf('titulo-perguntas'));
+    expect(plano).toContain('Pede cartão, mas só cobra no dia 31.');
+  });
+
   it('sem número nem vídeo: sem seção de demonstração e sem link no topo', () => {
     expect(html).not.toContain('id="demo"');
     expect(html).not.toContain('Ver funcionando');

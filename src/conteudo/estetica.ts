@@ -16,7 +16,8 @@ export const topo = {
   tituloDestaque: '1 minuto.',
   subtitulo:
     'Até às 21h de sábado. A gente atende o WhatsApp da sua clínica com IA, marca a avaliação e volta a falar com quem sumiu. Você não configura nada.',
-  condicao: condicaoCartao,
+  // A pedido do dono (23/11), o topo não fala do cartão; o cartão segue no plano, no fechamento e nas perguntas.
+  condicao: 'Cancela com uma mensagem, sem multa.',
   linkDemo: 'Ver funcionando no WhatsApp',
   situacao: 'Sábado, 20h12 · clínica fechada',
   conversa: [
