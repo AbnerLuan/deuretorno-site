@@ -34,7 +34,7 @@ export function avisosDeLancamento(nichos: Record<string, ConfigNicho>): string[
   for (const [nome, n] of Object.entries(nichos)) {
     if (!n.demonstracao.whatsapp) avisos.push(`${nome}: sem número de demonstração (cartão do WhatsApp e link do topo ficam ocultos).`);
     if (!n.video.arquivo) avisos.push(`${nome}: sem vídeo (cartão do vídeo fica oculto).`);
-    if (!n.equipe.fotoJu) avisos.push(`${nome}: sem foto da Ju (cartão aparece sem foto).`);
+    if (!n.equipe.foto) avisos.push(`${nome}: sem foto da equipe (cartão aparece sem foto).`);
     if (!n.depoimento) avisos.push(`${nome}: sem depoimento autorizado (cartão fica oculto).`);
     if (n.relatorio.ilustrativo) avisos.push(`${nome}: relatório ainda é o exemplo ilustrativo (com selo).`);
   }

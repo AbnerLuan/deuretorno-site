@@ -24,7 +24,7 @@ test.describe('página de estética', () => {
       'Todo mês, o resultado em uma tela.',
       'Quanto fica com a concorrência todo mês?',
       'Do cadastro à primeira conversa em 4 passos.',
-      'Gente de Ponta Grossa, não uma central.',
+      'Gente de verdade, não uma central.',
       'Um plano só. Tudo incluído.',
       'Antes de testar, você quer saber.',
       'Atendimento que dá retorno.',

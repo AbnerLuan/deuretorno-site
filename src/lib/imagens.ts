@@ -1,4 +1,4 @@
-/** Resolve imagens de src/assets pelo caminho escrito em src/config.ts (ex.: "pessoas/ju.jpg"). */
+/** Resolve imagens de src/assets pelo caminho escrito em src/config.ts (ex.: "pessoas/equipe.jpg"). */
 import type { ImageMetadata } from 'astro';
 
 const todas = import.meta.glob<{ default: ImageMetadata }>('/src/assets/**/*.{jpg,jpeg,png,webp,avif}', { eager: true });

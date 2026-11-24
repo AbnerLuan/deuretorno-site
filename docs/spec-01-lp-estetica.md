@@ -22,7 +22,7 @@ Transformar a referência aprovada (`10-Marketing/marca/kit/web/referencia-lp-es
 | D10 | Pixel da Meta | Preparado e **desligado** (`medicao.metaPixel.ligado = false`). Quando ligado, aparece um aviso de consentimento e o pixel só carrega depois do "Aceitar"; recusa fica guardada no aparelho. Eventos: `PageView`, `Lead` no clique do botão principal, `Contact` na demonstração. | O pixel usa cookies e envia dados à Meta: exige consentimento (LGPD). |
 | D11 | Indexação | `indexar: false` → `<meta name="robots" content="noindex, nofollow">`, `robots.txt` com `Disallow: /` e sem `sitemap.xml`. `true` → indexa e gera o sitemap. Termos e privacidade em RASCUNHO são sempre `noindex`. | Pedido do dono. |
 | D12 | Lançamento seguro | `npm run build:lancamento` (usado no deploy) falha se faltar: endereço do cadastro, razão social, CNPJ, termos e privacidade finais (`juridico.rascunho = false`) ou se `indexar` estiver desligado. | Ninguém publica a página incompleta por engano. |
-| D13 | Dados estruturados | `Organization` + `Service` com `Offer` (R$ 297/mês) + `FAQPage` (as 7 perguntas). CNPJ e razão social entram só quando preenchidos. | SEO. |
+| D13 | Dados estruturados | `Organization` + `Service` com `Offer` (R$ 297/mês) + `FAQPage` (as 5 perguntas). CNPJ e razão social entram só quando preenchidos. | SEO. |
 | D14 | Barra fixa | `position: fixed` no rodapé só abaixo de 720 px, com área segura do iPhone; o corpo ganha espaço embaixo para a barra não cobrir o rodapé. | Mesmo comportamento da referência, sem cobrir conteúdo. |
 | D15 | Botões | Todo "Testar 30 dias grátis" / "Testar grátis" leva ao cadastro (na referência apontavam para `#teste`). | Uma ação só, levando ao cadastro. |
 | D16 | Ano do rodapé | Calculado no build. | A página vai ao ar no lançamento, possivelmente em 2027. |
@@ -74,7 +74,7 @@ deploy/                       Caddyfile, checklist de publicação
 - **CA01.3** Com número de demonstração vazio, a página não tem cartão do WhatsApp nem link "Ver funcionando"; com número, tem botão `wa.me` e QR gerado do mesmo número.
 - **CA01.4** Com vídeo vazio, o cartão do vídeo não aparece; sem número e sem vídeo, a seção de demonstração não aparece.
 - **CA01.5** Com vídeo configurado, nenhum arquivo de vídeo é pedido antes do clique; no clique, o vídeo toca com legenda.
-- **CA01.6** Sem foto da Ju, o cartão da Ju aparece sem o espaço da foto; sem depoimento autorizado, o cartão do depoimento não aparece.
+- **CA01.6** Sem foto da equipe, o cartão da equipe aparece sem o espaço da foto; sem depoimento autorizado, o cartão do depoimento não aparece.
 - **CA01.7** Sem razão social ou CNPJ, o rodapé não mostra esses itens; o rodapé tem links para `/termos/` e `/privacidade/`.
 - **CA01.8** O HTML gerado não contém texto de espaço reservado; o build falha se contiver.
 - **CA01.9** O relatório mostra o selo "Exemplo ilustrativo" enquanto `relatorio.ilustrativo` for verdadeiro.

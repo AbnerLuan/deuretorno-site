@@ -69,7 +69,7 @@ export const demonstracao = {
   },
   video: {
     titulo: 'Ou veja em 60 segundos',
-    texto: 'A Ju mostra uma conversa do começo ao fim. O vídeo só toca se você clicar.',
+    texto: 'Uma conversa completa, do começo ao fim. O vídeo só toca se você clicar.',
   },
 };
 
@@ -155,10 +155,10 @@ export const comoFunciona = {
 
 export const quemAtende = {
   rotulo: 'Quem atende você',
-  titulo: 'Gente de Ponta Grossa, não uma central.',
-  ju: {
-    titulo: 'Você fala com a Ju',
-    texto: 'Ela configura a sua clínica, acompanha a primeira semana e responde no WhatsApp quando você precisar.',
+  titulo: 'Gente de verdade, não uma central.',
+  equipe: {
+    titulo: 'Você fala com a nossa equipe',
+    texto: 'A gente configura a sua clínica, acompanha a primeira semana e responde no WhatsApp quando você precisar. Somos de Ponta Grossa (PR) e atendemos clínicas de todo o Brasil, tudo a distância.',
   },
 };
 
@@ -189,9 +189,7 @@ export const perguntas = {
   itens: [
     { p: 'Por que pede cartão se o teste é grátis?', r: 'Porque cada clínica é configurada por uma pessoa, e o cartão garante que o teste é para valer. Nada é cobrado nos 30 dias. Se não quiser continuar, você cancela com uma mensagem antes do dia 31.' },
     { p: 'E se a IA atender mal?', r: 'Na primeira semana ela pode funcionar no modo acompanhado: só sugere a resposta e você aprova. E sempre passa para a sua equipe quando não sabe.' },
-    { p: 'O WhatsApp já não tem uma IA de graça?', r: 'Tem, e para dúvidas simples ela pode bastar. Ela não volta a falar com quem sumiu, não entrega relatório e ninguém configura para você. Se o seu problema é cliente de anúncio que esfria, é aqui.' },
     { p: 'Meu sistema já tem agenda. Preciso trocar?', r: 'Não. A Deu Retorno entra antes do sistema: responde, tira as dúvidas e entrega a avaliação marcada. Sua agenda continua a mesma.' },
-    { p: 'Meu número pode ser bloqueado?', r: 'Existe risco na conexão que usamos para começar rápido, e ele está no termo que você assina. Não fazemos envio em massa, que é o que mais causa bloqueio, e migramos você para a conexão oficial da Meta.' },
     { p: 'E os dados das minhas clientes?', r: 'São da sua clínica. A gente trata os dados em seu nome, com contrato, e apaga quando você pedir. A IA não registra histórico de saúde e não orienta sobre saúde.' },
     { p: 'Quanto tempo eu gasto?', r: 'Uns 15 minutos no formulário e 15 minutos na conversa de ativação. Depois, o tempo que você quiser para ler o relatório.' },
   ],

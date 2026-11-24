@@ -81,9 +81,9 @@ export interface ConfigNicho {
     capaAlt: string;
   };
   equipe: {
-    /** Foto da Ju em src/assets/, ex.: pessoas/ju.jpg. Vazio: o cartão aparece sem foto. */
-    fotoJu: string;
-    fotoJuAlt: string;
+    /** Foto da equipe em src/assets/, ex.: pessoas/equipe.jpg. Vazio: o cartão aparece sem foto. */
+    foto: string;
+    fotoAlt: string;
   };
   /** null enquanto não houver depoimento autorizado por escrito. */
   depoimento: Depoimento | null;

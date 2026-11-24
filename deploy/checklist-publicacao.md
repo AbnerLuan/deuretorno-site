@@ -7,7 +7,7 @@
 - [ ] **Endereço do cadastro** (Abner): conferir `estetica.cadastroUrl` em `src/config.ts`. Testar no celular: o botão abre o cadastro com `?nicho=estetica&origem=...` e os `utm_*` do anúncio.
 - [ ] **Número da demonstração** (Abner e Ju): `estetica.demonstracao.whatsapp` (só dígitos, com 55 e DDD). O QR é gerado sozinho. Testar o QR com a câmera de outro celular. *Opcional: sem número, o cartão some.*
 - [ ] **Vídeo de 60 s** (Ju): MP4 (H.264, até ~8 MB, 720p) em `public/video/`, legenda `.vtt` em português e capa em `src/assets/demonstracao/`; preencher `estetica.video`. *Opcional.*
-- [ ] **Foto da Ju** (Ju): JPG ou PNG quadrado (mín. 400×400) em `src/assets/pessoas/`; `estetica.equipe.fotoJu`. *Opcional.*
+- [ ] **Foto da equipe** (Ju): JPG ou PNG quadrado (mín. 400×400) em `src/assets/pessoas/`; `estetica.equipe.foto`. *Opcional.*
 - [ ] **Depoimento** (Ju): só com autorização por escrito arquivada e o número do relatório; `estetica.depoimento` com `autorizadoPorEscrito: true`. *Opcional.* Aprovar o desenho do cartão (pendências R10).
 - [ ] **Tela real do relatório** (Abner): quando o painel existir, trocar a tela e pôr `estetica.relatorio.ilustrativo = false`. Até lá, o selo "Exemplo ilustrativo" fica.
 - [ ] **Razão social, CNPJ e e-mail de contato** (Ju e contador): `site.empresa`.

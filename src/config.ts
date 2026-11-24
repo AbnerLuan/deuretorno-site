@@ -54,11 +54,11 @@ export const estetica: ConfigNicho = {
     arquivo: '',
     legenda: '',
     capa: '',
-    capaAlt: 'A Ju mostra uma conversa da Deu Retorno do começo ao fim',
+    capaAlt: 'Uma conversa da Deu Retorno do começo ao fim',
   },
   equipe: {
-    fotoJu: '',
-    fotoJuAlt: 'Foto da Ju, da Deu Retorno',
+    foto: '',
+    fotoAlt: 'Equipe da Deu Retorno',
   },
   depoimento: null,
   relatorio: {

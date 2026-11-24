@@ -46,12 +46,14 @@ describe('demonstração (CA01.3, CA01.4, CA01.5)', () => {
 });
 
 describe('quem atende (CA01.6)', () => {
-  const props = { ...t.quemAtende, fotoAlt: 'Ju', depoimento: null as Depoimento | null };
+  const props = { ...t.quemAtende, fotoAlt: 'Equipe', depoimento: null as Depoimento | null };
   const dep: Depoimento = { texto: 'Texto do depoimento', nome: 'Nome', clinica: 'Clínica', cidade: 'Cidade', numeroRelatorio: '7', autorizadoPorEscrito: true };
 
-  it('sem foto e sem depoimento: só o cartão da Ju, sem imagem', async () => {
+  it('sem foto e sem depoimento: só o cartão da equipe, sem imagem', async () => {
     const html = await c.renderToString(QuemAtende, { props });
-    expect(html).toContain('Você fala com a Ju');
+    expect(html).toContain('Você fala com a nossa equipe');
+    expect(html).toContain('atendemos clínicas de todo o Brasil');
+    expect(html).not.toMatch(/Ju/);
     expect(html).not.toMatch(/<img/);
     expect(html).not.toContain('data-cartao="depoimento"');
   });
@@ -79,10 +81,12 @@ describe('relatório (CA01.9)', () => {
 });
 
 describe('acessibilidade e contraste (CA01.11, CA01.12)', () => {
-  it('perguntas em <details>/<summary>, todas as 7', async () => {
+  it('perguntas em <details>/<summary>, todas as 5', async () => {
     const html = await c.renderToString(Perguntas, { props: t.perguntas });
-    expect(html.match(/<details/g)).toHaveLength(7);
-    expect(html.match(/<summary/g)).toHaveLength(7);
+    expect(html.match(/<details/g)).toHaveLength(5);
+    expect(html.match(/<summary/g)).toHaveLength(5);
+    expect(html).not.toContain('IA de graça');
+    expect(html).not.toContain('bloqueado');
   });
   it('fechamento coral usa botão petróleo (texto areia sobre petróleo, nunca branco sobre coral)', async () => {
     const html = await c.renderToString(Fechamento, { props: { cadastroUrl: 'https://x.com/c', ...t.fechamento } });
@@ -126,7 +130,7 @@ describe('página de estética com a configuração atual (CA01.1, CA01.8, CA01.
     const blocos = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
     expect(blocos.map((b) => b['@type'])).toEqual(['Organization', 'Service', 'FAQPage']);
     expect(blocos[1].offers.price).toBe('297.00');
-    expect(blocos[2].mainEntity).toHaveLength(7);
+    expect(blocos[2].mainEntity).toHaveLength(5);
     expect(blocos[0].legalName).toBeUndefined();
   });
 
