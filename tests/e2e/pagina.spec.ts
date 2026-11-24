@@ -115,8 +115,7 @@ test.describe('página de estética', () => {
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex, nofollow');
     const robots = await (await request.get('/robots.txt')).text();
     expect(robots).toContain('Disallow: /');
-    const sitemap = await (await request.get('/sitemap.xml')).text();
-    expect(sitemap).not.toContain('<loc>');
+    expect((await request.get('/sitemap.xml')).status()).toBe(404);
   });
 
   test('"/" leva à página de estética', async ({ page }) => {

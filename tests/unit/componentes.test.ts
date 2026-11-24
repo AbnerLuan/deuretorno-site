@@ -147,3 +147,10 @@ describe('página de estética com a configuração atual (CA01.1, CA01.8, CA01.
     expect(html).not.toMatch(/facebook|fbq|data-consentimento|umami|data-website-id/);
   });
 });
+
+describe('sitemap com indexação desligada (CA01.14)', () => {
+  it('não gera o arquivo', async () => {
+    const mapa = await import('../../src/pages/[mapa].xml');
+    expect(await (mapa.getStaticPaths as () => unknown)()).toEqual([]);
+  });
+});

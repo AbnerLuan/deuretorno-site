@@ -1,5 +1,6 @@
 // Roda o Lighthouse (perfil de celular: Moto G Power, 4G lento, CPU 4x mais lenta) contra a página local.
-// Uso: tsx scripts/lighthouse.ts [url] [--computador]
+// Uso: tsx scripts/lighthouse.ts [url] [--computador] [--sem-seo]
+// --sem-seo: ignora a nota de SEO (a página fica noindex até o lançamento).
 // Requer o servidor local (npm run preview). Salva HTML e JSON em relatorios/lighthouse/.
 import lighthouse from 'lighthouse';
 import * as chromeLauncher from 'chrome-launcher';
@@ -32,7 +33,15 @@ try {
   console.log(`  Peso total: ${a['total-byte-weight'].displayValue}`);
   const falhas = Object.values(lhr.categories).flatMap((c) => c.auditRefs)
     .map((r) => a[r.id]).filter((x) => x && x.score !== null && x.score < 0.9 && x.scoreDisplayMode !== 'informative' && x.scoreDisplayMode !== 'manual' && x.scoreDisplayMode !== 'notApplicable');
-  if (falhas.length) console.log(`  Abaixo de 90: ${[...new Set(falhas.map((f) => f.id))].join(', ')}`);
+  if (falhas.length) console.log(`  Auditorias abaixo de 90: ${[...new Set(falhas.map((f) => f.id))].join(', ')}`);
+  // CA01.20: categorias >= 90 (SEO só conta com indexação ligada) e LCP < 2,5 s.
+  const categorias = ['performance', 'accessibility', 'best-practices', ...(process.argv.includes('--sem-seo') ? [] : ['seo'])];
+  const baixas = categorias.filter((k) => nota(k) < 90);
+  const lcp = a['largest-contentful-paint'].numericValue ?? Infinity;
+  if (baixas.length || lcp >= 2500) {
+    console.error(`REPROVADO: ${baixas.join(', ') || ''}${lcp >= 2500 ? ` LCP ${Math.round(lcp)} ms` : ''}`);
+    process.exitCode = 1;
+  }
 } finally {
   chrome.kill();
 }

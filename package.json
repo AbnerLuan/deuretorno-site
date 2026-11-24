@@ -11,7 +11,8 @@
     "test": "vitest run",
     "test:e2e": "playwright test",
     "verificar": "npm run build && npm test && npm run test:e2e",
-    "lighthouse": "tsx scripts/lighthouse.ts",
+    "lighthouse": "tsx scripts/lighthouse.ts --sem-seo",
+    "lighthouse:lancamento": "tsx scripts/lighthouse.ts",
     "fontes": "python scripts/subset-fontes.py"
   },
   "dependencies": {
@@ -22,6 +23,7 @@
     "@astrojs/check": "^0.9.12",
     "@playwright/test": "^1.65.1",
     "@types/qrcode": "^1.5.6",
+    "chrome-launcher": "^1.2.3",
     "happy-dom": "^21.0.4",
     "lighthouse": "^13.6.0",
     "tsx": "^4.23.15",

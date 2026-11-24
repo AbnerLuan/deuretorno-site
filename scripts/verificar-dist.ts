@@ -28,6 +28,9 @@ for (const arquivo of lista) {
     if (m[0].includes('rel="canonical"') || m[1] === externoPermitido) continue;
     erros.push(`${rel}: recurso externo carregado no HTML: ${m[1]}`);
   }
+  for (const m of conteudo.matchAll(/<script\b([^>]*)>/g)) {
+    if (!/\bsrc=/.test(m[1]) && !/application\/ld\+json/.test(m[1])) erros.push(`${rel}: script embutido (a CSP bloqueia): ${m[0]}`);
+  }
   if (!/<title>[^<]{10,}<\/title>/.test(conteudo)) erros.push(`${rel}: sem <title>`);
   if (!/<meta name="description" content="[^"]{50,}"/.test(conteudo)) erros.push(`${rel}: sem descrição`);
   if (lancamento && rel.startsWith('estetica/') && /noindex/.test(conteudo)) erros.push(`${rel}: noindex no build de lançamento`);

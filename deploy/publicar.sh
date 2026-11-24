@@ -7,12 +7,27 @@ set -euo pipefail
 
 : "${VPS:?Defina VPS=usuario@ip}"
 SITES=/opt/caddy-sites
-COMPOSE="docker compose -f /opt/assistente-java/docker-compose.yml"
-CADDY_VALIDAR="$COMPOSE exec -T caddy caddy validate --config /etc/caddy/deploy/Caddyfile --adapter caddyfile"
-CADDY_RECARREGAR="$COMPOSE exec -T caddy caddy reload --config /etc/caddy/deploy/Caddyfile --adapter caddyfile"
+# Mesmo comando do assistente-java (deploy/vps/comum.sh): globais antes do subcomando.
+COMPOSE="docker compose --project-directory /opt/assistente-java --file /opt/assistente-java/deploy/vps/docker-compose.yml"
+CADDY_VALIDAR="$COMPOSE exec -T caddy caddy validate --config /etc/caddy/deploy/Caddyfile --adapter caddyfile </dev/null"
+CADDY_RECARREGAR="$COMPOSE exec -T caddy caddy reload --config /etc/caddy/deploy/Caddyfile --adapter caddyfile </dev/null"
 
 if [[ "${1:-}" == "--voltar" ]]; then
-  ssh "$VPS" "set -e; cd $SITES; test -d deuretorno-anterior; mv deuretorno deuretorno-desfeito-\$(date +%Y%m%d%H%M%S); mv deuretorno-anterior deuretorno; echo 'Versão anterior no ar.'"
+  # O script remoto vai pela entrada padrão; "</dev/null" impede o docker de consumir o resto dele.
+  ssh "$VPS" bash -s <<VOLTAR
+set -euo pipefail
+cd $SITES
+test -d deuretorno-anterior
+mv deuretorno deuretorno-desfeito-\$(date +%Y%m%d%H%M%S)
+mv deuretorno-anterior deuretorno
+if [ -f deuretorno.caddy.anterior ]; then
+  cp deuretorno.caddy deuretorno.caddy.desfeito
+  cp deuretorno.caddy.anterior deuretorno.caddy
+  $CADDY_VALIDAR || { cp deuretorno.caddy.desfeito deuretorno.caddy; echo "Caddy anterior inválido: mantido o atual."; }
+fi
+$CADDY_RECARREGAR
+echo 'Versão anterior no ar.'
+VOLTAR
   exit 0
 fi
 

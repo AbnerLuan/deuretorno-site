@@ -51,3 +51,7 @@ Ver `deploy/checklist-publicacao.md`. `npm run build:lancamento` recusa publicar
 ## 5. Git
 
 Repositório local, sem remoto. A entrega está na branch `feat/01-lp-estetica`; a `main` só tem o commit inicial. **[dono]** criar o repositório no GitHub (sugestão: `AbnerLuan/deuretorno-site`, privado) para abrir o PR.
+
+## 6. Revisão (agente revisor, 23/11)
+
+Corrigido: caminho do compose no `publicar.sh` (é `deploy/vps/docker-compose.yml` com `--project-directory`); `</dev/null` nos comandos do docker dentro do script remoto; script do consentimento saía embutido no HTML e seria bloqueado pela CSP (agora nenhum script é embutido e o `verificar-dist` reprova se houver); `sitemap.xml` só é gerado com `indexar` ligado; link "Saiba mais" com 44 px; `--voltar` restaura também o `.caddy`; Lighthouse reprova abaixo de 90 ou LCP ≥ 2,5 s. Testes novos: QR gerado do mesmo número e o ramo com indexação ligada.
