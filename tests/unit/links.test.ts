@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import { cadastroComCampanha, formatarTelefone, linkWhatsApp } from '../../src/lib/links';
 
-const CADASTRO = 'https://app.deuretorno.com.br/cadastro?nicho=estetica';
+const CADASTRO = 'https://app.deuretorno.com.br/admin/cadastro?nicho=estetica';
 
 describe('cadastro com campanha (CA01.2)', () => {
   it('repassa utm_*, fbclid e gclid e marca a origem', () => {
     const u = new URL(cadastroComCampanha(CADASTRO, '?utm_source=instagram&utm_campaign=lancamento&fbclid=abc&outro=x', 'topo'));
-    expect(u.origin + u.pathname).toBe('https://app.deuretorno.com.br/cadastro');
+    expect(u.origin + u.pathname).toBe('https://app.deuretorno.com.br/admin/cadastro');
     expect(u.searchParams.get('nicho')).toBe('estetica');
     expect(u.searchParams.get('utm_source')).toBe('instagram');
     expect(u.searchParams.get('utm_campaign')).toBe('lancamento');

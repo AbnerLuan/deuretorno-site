@@ -66,7 +66,7 @@ describe('botões de cadastro (CA01.2, CA01.16)', () => {
   it('reescreve o href com a campanha e mede o clique com o local', () => {
     window.history.replaceState(null, '', '/estetica/?utm_source=ig&gclid=g1');
     w.umami = { track: vi.fn() };
-    document.body.innerHTML = `<a href="https://app.deuretorno.com.br/cadastro?nicho=estetica" data-cta="topo" data-cadastro>Testar</a>
+    document.body.innerHTML = `<a href="https://app.deuretorno.com.br/admin/cadastro?nicho=estetica" data-cta="topo" data-cadastro>Testar</a>
       <a href="https://wa.me/1" data-evento="demo_whatsapp_clique">Abrir</a>`;
     iniciarCtas(document);
     const a = document.querySelector<HTMLAnchorElement>('a[data-cta]')!;

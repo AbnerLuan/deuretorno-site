@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { calcular, formatarNumero } from '../../src/lib/calculadora';
 
-const CADASTRO = 'https://app.deuretorno.com.br/cadastro';
+const CADASTRO = 'https://app.deuretorno.com.br/admin/cadastro';
 
 test.describe('página de estética', () => {
   test('carrega só recursos do próprio site (CA01.13) e sem espaço reservado visível (CA01.8)', async ({ page }) => {

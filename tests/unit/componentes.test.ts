@@ -37,7 +37,7 @@ describe('demonstração (CA01.3, CA01.4, CA01.5)', () => {
   });
 
   it('topo sem demonstração não tem o link "Ver funcionando"', async () => {
-    const base = { cadastroUrl: 'https://app.deuretorno.com.br/cadastro', ...t.topo };
+    const base = { cadastroUrl: 'https://app.deuretorno.com.br/admin/cadastro', ...t.topo };
     const sem = await c.renderToString(Topo, { props: { ...base, linkDemo: '' } });
     const com = await c.renderToString(Topo, { props: { ...base } });
     expect(sem).not.toContain('Ver funcionando');
@@ -125,7 +125,7 @@ describe('página de estética com a configuração atual (CA01.1, CA01.8, CA01.
   it('todo botão leva ao cadastro configurado', () => {
     const ctas = [...html.matchAll(/<a[^>]*data-cta="([^"]+)"[^>]*>/g)];
     expect(ctas.map((m) => m[1]).sort()).toEqual(['barra_fixa', 'cabecalho', 'calculadora', 'fechamento', 'plano', 'topo']);
-    for (const m of ctas) expect(m[0]).toContain('href="https://app.deuretorno.com.br/cadastro?nicho=estetica"');
+    for (const m of ctas) expect(m[0]).toContain('href="https://app.deuretorno.com.br/admin/cadastro?nicho=estetica"');
   });
 
   it('nenhum texto de espaço reservado e nenhum #teste como destino de botão', () => {

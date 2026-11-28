@@ -34,7 +34,7 @@ export const site: ConfigSite = {
 
 export const estetica: ConfigNicho = {
   slug: 'estetica',
-  cadastroUrl: 'https://app.deuretorno.com.br/cadastro?nicho=estetica',
+  cadastroUrl: 'https://app.deuretorno.com.br/admin/cadastro?nicho=estetica',
   seo: {
     titulo: 'Deu Retorno · Atendimento com IA no WhatsApp para clínicas de estética',
     descricao:
