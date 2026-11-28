@@ -165,7 +165,7 @@ test.describe('computador (1280 px)', () => {
 });
 
 test.describe('termos e privacidade (CA01.18)', () => {
-  for (const caminho of ['/termos/', '/privacidade/']) {
+  for (const caminho of ['/termos/', '/privacidade/', '/termos/contrato-de-servico/', '/termos/tratamento-de-dados/', '/termos/termo-do-teste/', '/termos/termo-de-risco-da-conexao/']) {
     test(`${caminho} em RASCUNHO e noindex`, async ({ page }) => {
       await page.goto(caminho);
       await expect(page.locator('.rascunho')).toContainText('RASCUNHO');
@@ -173,6 +173,23 @@ test.describe('termos e privacidade (CA01.18)', () => {
       await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex, nofollow');
     });
   }
+});
+
+test('termos: textos do app (v1), links entre documentos e nenhuma anotação interna', async ({ page }) => {
+  await page.goto('/termos/');
+  await expect(page.locator('h1')).toHaveText('Termos de uso');
+  const lista = page.locator('ul.outros a');
+  await expect(lista).toHaveCount(5);
+  await expect(page.locator('main')).not.toContainText('A CONFIRMAR');
+  await expect(page.locator('main')).not.toContainText('Nota interna');
+  // [[Política de privacidade]] virou link para a página
+  await expect(page.locator('main a[href="/privacidade/"]').first()).toBeVisible();
+  await lista.filter({ hasText: 'Contrato de serviço' }).click();
+  await expect(page).toHaveURL(/\/termos\/contrato-de-servico\/$/);
+  await expect(page.locator('h1')).toHaveText('Contrato de serviço');
+  await page.goto('/privacidade/');
+  await expect(page.locator('h1')).toHaveText('Política de privacidade');
+  await expect(page.locator('main')).toContainText('São Paulo');
 });
 
 test('endereço inexistente mostra a página 404 da marca', async ({ page }) => {

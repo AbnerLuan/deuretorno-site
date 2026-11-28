@@ -1,13 +1,14 @@
 /** sitemap.xml: só existe com site.indexar ligado (D11). Desligado, o arquivo nem é gerado. */
 import type { APIRoute, GetStaticPaths } from 'astro';
 import { site, nichos } from '../config';
+import { lerManifesto, caminhoDoDocumento } from '../lib/termos';
 
 export const getStaticPaths: GetStaticPaths = () => (site.indexar ? [{ params: { mapa: 'sitemap' } }] : []);
 
 export function paginasIndexaveis(): string[] {
   return [
     ...Object.values(nichos).map((n) => `/${n.slug}/`),
-    ...(site.juridico.rascunho ? [] : ['/termos/', '/privacidade/']),
+    ...(site.juridico.rascunho ? [] : lerManifesto().map((d) => caminhoDoDocumento(d.codigo))),
   ];
 }
 

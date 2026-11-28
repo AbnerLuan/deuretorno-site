@@ -1,56 +1,10 @@
 ---
-/** Política de privacidade — RASCUNHO até o texto do advogado (site.juridico.rascunho). */
+/** Política de privacidade (versão 1 do app, copiada por `npm run termos`). RASCUNHO via site.juridico.rascunho. */
 import Juridico from '../../layouts/Juridico.astro';
-import { site } from '../../config';
-const e = site.empresa;
-const responsavel = [e.razaoSocial.trim(), e.cnpj.trim() && `CNPJ ${e.cnpj.trim()}`].filter(Boolean).join(', ');
+import { carregarDocumentos, dadosDaEmpresa } from '../../lib/termos';
+const doc = carregarDocumentos(dadosDaEmpresa()).find((d) => d.codigo === 'privacidade')!;
 ---
-<Juridico titulo="Política de privacidade" descricao="Como a Deu Retorno trata dados pessoais no site e no serviço.">
-  <h2>1. Quem somos</h2>
-  <p>
-    A Deu Retorno{responsavel && <> ({responsavel})</>}, com sede em {e.cidade}, oferece atendimento com IA no WhatsApp para pequenos negócios.
-    Esta política explica como tratamos dados pessoais neste site e no serviço, conforme a Lei Geral de Proteção de Dados (Lei 13.709/2018).
-  </p>
-
-  <h2>2. Dados tratados neste site</h2>
-  <ul>
-    <li><strong>Medição de visitas:</strong> contamos visitas e cliques (por exemplo, no botão de teste, na calculadora e na demonstração) de forma agregada, sem cookies e sem identificar você.</li>
-    <li><strong>Calculadora:</strong> os números que você informa ficam só no seu navegador. Não são enviados para nós.</li>
-    <li><strong>Cookies de anúncios (Meta):</strong> só são usados se você aceitar no aviso exibido na página. Você pode recusar e o site funciona do mesmo jeito.</li>
-    <li><strong>Demonstração no WhatsApp:</strong> se você conversar com o número de demonstração, as mensagens são tratadas para responder e para melhorar o atendimento de demonstração.</li>
-  </ul>
-
-  <h2>3. Dados do cadastro e da assinatura</h2>
-  <p>
-    No cadastro, tratamos nome, e-mail, telefone, dados do negócio e o aceite dos termos, para criar a conta, ativar o serviço e cobrar a assinatura.
-    O pagamento é processado pelo intermediador de pagamento; não guardamos o número completo do seu cartão.
-  </p>
-
-  <h2>4. Dados das clientes da sua clínica</h2>
-  <p>
-    As conversas e os dados das pessoas que falam com a sua clínica são da clínica. Nesses dados, a clínica é a controladora e a Deu Retorno é operadora:
-    tratamos em nome da clínica, conforme contrato, e apagamos quando a clínica pedir. A IA não registra histórico de saúde e não orienta sobre saúde.
-  </p>
-
-  <h2>5. Com quem compartilhamos</h2>
-  <p>
-    Com fornecedores necessários para o serviço funcionar: hospedagem, provedores de inteligência artificial, intermediador de pagamento e a Meta (WhatsApp).
-    Não vendemos dados pessoais.
-  </p>
-
-  <h2>6. Por quanto tempo guardamos</h2>
-  <p>Pelo tempo necessário para prestar o serviço e cumprir obrigações legais. Depois disso, os dados são apagados ou anonimizados.</p>
-
-  <h2>7. Seus direitos</h2>
-  <p>
-    Você pode pedir confirmação do tratamento, acesso, correção, anonimização, portabilidade, eliminação, informação sobre compartilhamento e revisão do consentimento (art. 18 da LGPD).
-  </p>
-
-  <h2>8. Contato</h2>
-  {e.emailContato.trim()
-    ? <p>Encarregado de dados e pedidos de privacidade: <a href={`mailto:${e.emailContato.trim()}`}>{e.emailContato.trim()}</a>.</p>
-    : <p>Pedidos de privacidade: fale com a gente pelo Instagram <a href={`https://www.instagram.com/${e.instagram}/`}>@{e.instagram}</a>.</p>}
-
-  <h2>9. Mudanças</h2>
-  <p>Quando esta política mudar, a nova versão será publicada nesta página, com a data.</p>
+<Juridico titulo={doc.titulo} descricao="Como a Deu Retorno trata dados pessoais no site e no serviço de atendimento com IA no WhatsApp.">
+  <Fragment set:html={doc.html} />
+  <p><a href="/termos/">Termos de uso e demais documentos</a></p>
 </Juridico>

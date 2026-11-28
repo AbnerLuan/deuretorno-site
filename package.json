@@ -13,7 +13,8 @@
     "verificar": "npm run build && npm test && npm run test:e2e",
     "lighthouse": "tsx scripts/lighthouse.ts --sem-seo",
     "lighthouse:lancamento": "tsx scripts/lighthouse.ts",
-    "fontes": "python scripts/subset-fontes.py"
+    "fontes": "python scripts/subset-fontes.py",
+    "termos": "tsx scripts/termos.ts"
   },
   "dependencies": {
     "astro": "^7.4.13",

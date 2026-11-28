@@ -23,6 +23,7 @@ for (const arquivo of lista) {
   const conteudo = readFileSync(arquivo, 'utf8');
   const rel = relative(raiz, arquivo).split('\\').join('/');
   if (/http-equiv="refresh"/.test(conteudo)) continue; // redirecionamento gerado pelo Astro
+  if (/\[A CONFIRMAR|Nota interna/.test(conteudo)) erros.push(`${rel}: anotação interna dos termos ([A CONFIRMAR] ou nota interna) no HTML`);
   for (const a of encontrarReservados(conteudo)) erros.push(`${rel}: espaço reservado (${a.padrao}): "${a.trecho}"`);
   for (const m of conteudo.matchAll(/<(?:link|script)\b[^>]*?(?:href|src)="(https?:\/\/[^"]+)"[^>]*>/g)) {
     if (m[0].includes('rel="canonical"') || m[1] === externoPermitido) continue;

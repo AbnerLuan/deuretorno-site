@@ -1,55 +1,15 @@
 ---
-/** Termos de uso — RASCUNHO até o texto do advogado (site.juridico.rascunho). */
+/** Termos de uso (versão 1 do app, copiada por `npm run termos`) + lista dos demais documentos. RASCUNHO via site.juridico.rascunho. */
 import Juridico from '../../layouts/Juridico.astro';
-import { site, estetica } from '../../config';
-import { formatarReais } from '../../lib/calculadora';
-const e = site.empresa;
-const responsavel = [e.razaoSocial.trim(), e.cnpj.trim() && `CNPJ ${e.cnpj.trim()}`].filter(Boolean).join(', ');
+import { carregarDocumentos, dadosDaEmpresa } from '../../lib/termos';
+const docs = carregarDocumentos(dadosDaEmpresa());
+const termos = docs.find((d) => d.codigo === 'termos-de-uso')!;
+const outros = docs.filter((d) => d.codigo !== 'termos-de-uso');
 ---
-<Juridico titulo="Termos de uso" descricao="Condições do teste e da assinatura da Deu Retorno.">
-  <h2>1. O serviço</h2>
-  <p>
-    A Deu Retorno{responsavel && <> ({responsavel})</>} atende o WhatsApp do seu negócio com IA: responde, marca o próximo passo,
-    volta a falar com quem sumiu e envia relatório. A configuração é feita pela nossa equipe.
-  </p>
-
-  <h2>2. Teste de 30 dias</h2>
-  <ul>
-    <li>O teste é gratuito por 30 dias. Pedimos o cartão no cadastro; a primeira cobrança acontece no dia 31.</li>
-    <li>Para não ser cobrado, basta cancelar com uma mensagem antes do dia 31. Não há multa.</li>
-    <li>A ativação depende de aprovação, do formulário preenchido e de uma conversa de 15 minutos. Ativamos no máximo 5 negócios por semana; se a semana estiver cheia, a ativação fica para a seguinte.</li>
+<Juridico titulo={termos.titulo} descricao="Condições de uso do site, do painel e do serviço de atendimento com IA da Deu Retorno.">
+  <Fragment set:html={termos.html} />
+  <h2>Outros documentos</h2>
+  <ul class="outros">
+    {outros.map((d) => <li><a href={d.caminho}>{d.titulo}</a></li>)}
   </ul>
-
-  <h2>3. Preço e cobrança</h2>
-  <ul>
-    <li>Plano para clínicas de estética: {formatarReais(estetica.preco.mensal)} por mês, cobrado no cartão de forma recorrente.</li>
-    <li>Plano anual: 12x de {formatarReais(estetica.preco.anualParcelaCartao)} no cartão, ou {formatarReais(estetica.preco.anualVista)} à vista.</li>
-    <li>O plano inclui até 3.000 respostas da IA por mês. Acima disso, há pacotes adicionais.</li>
-    <li>Na conexão oficial da Meta, a tarifa de mensagens da Meta é paga por você, direto a ela, fora da mensalidade.</li>
-    <li>Se a cobrança falhar, avisamos e tentamos de novo. No 5º dia de atraso, a IA é suspensa até o pagamento.</li>
-  </ul>
-
-  <h2>4. Cancelamento</h2>
-  <p>
-    O plano mensal pode ser cancelado a qualquer momento, com uma mensagem, sem multa. No plano anual, a devolução é proporcional ao período não usado, descontado o desconto recebido.
-  </p>
-
-  <h2>5. Conexão com o WhatsApp</h2>
-  <p>
-    Para começar rápido, podemos usar uma conexão não oficial com o WhatsApp. Ela tem risco de bloqueio do número, que você aceita ao contratar.
-    Não fazemos envio em massa e pedimos a migração para a conexão oficial da Meta.
-  </p>
-
-  <h2>6. O que a IA não faz</h2>
-  <p>A IA não dá orientação de saúde, não promete resultado de procedimento e passa a conversa para a sua equipe quando não sabe responder.</p>
-
-  <h2>7. Suas responsabilidades</h2>
-  <ul>
-    <li>Manter corretas as informações da clínica (serviços, preços, horários e política de preço).</li>
-    <li>Usar o serviço de acordo com a lei e com as regras do WhatsApp.</li>
-    <li>Tratar os dados das suas clientes conforme a LGPD; a Deu Retorno atua como operadora (veja a <a href="/privacidade/">política de privacidade</a>).</li>
-  </ul>
-
-  <h2>8. Foro</h2>
-  <p>Fica eleito o foro da comarca de {e.cidade.split(',')[0]} para resolver questões destes termos.</p>
 </Juridico>

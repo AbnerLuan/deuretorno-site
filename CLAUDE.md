@@ -42,3 +42,6 @@ Só no lançamento, pelo dono: `deploy/checklist-publicacao.md` e `deploy/public
 
 ## Novo nicho
 1. Bloco do nicho em `src/config.ts` (e em `nichos`). 2. Texto em `src/conteudo/<nicho>.ts`. 3. `src/pages/<nicho>/index.astro` compondo as mesmas seções. 4. Testes de ordem e de blocos ocultos para o nicho.
+
+## Termos e privacidade
+Os textos vêm do app (versão 1) e são copiados por `npm run termos -- <caminho do assistente-java>`; nunca editar `src/termos/*.md` à mão. Lógica em `src/lib/termos.ts`; marcadores retirados em `docs/termos-marcadores-removidos.md` (gerado).

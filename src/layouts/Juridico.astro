@@ -39,5 +39,13 @@ const rascunho = site.juridico.rascunho;
   .doc :global(h2) { font-family: var(--fonte-titulo); font-weight: 700; font-size: 22px; line-height: 30px; margin-top: 36px; }
   .doc :global(p), .doc :global(li) { font-size: 16px; line-height: 26px; color: var(--dr-petroleo); }
   .doc :global(p) { margin-top: 12px; }
-  .doc :global(ul) { padding-left: 22px; margin: 12px 0 0; }
+  .doc :global(h3) { font-family: var(--fonte-titulo); font-weight: 700; font-size: 18px; line-height: 26px; margin-top: 24px; }
+  .doc :global(ul), .doc :global(ol) { padding-left: 22px; margin: 12px 0 0; }
+  .doc :global(a) { color: var(--dr-petroleo); text-decoration: underline; }
+  .doc :global(blockquote) { background: var(--dr-aviso-fundo); color: var(--dr-aviso-texto); border-radius: 16px; padding: 4px 18px 16px; margin: 20px 0 0; }
+  .doc :global(blockquote p), .doc :global(blockquote li) { color: var(--dr-aviso-texto); }
+  .doc :global(hr) { border: 0; border-top: 1px solid var(--dr-cinza-petroleo); opacity: 0.3; margin: 32px 0 0; }
+  .doc :global(.tabela) { overflow-x: auto; margin-top: 16px; }
+  .doc :global(table) { border-collapse: collapse; min-width: 560px; font-size: 15px; line-height: 22px; color: var(--dr-petroleo); }
+  .doc :global(th), .doc :global(td) { text-align: left; vertical-align: top; padding: 8px 12px; border-bottom: 1px solid var(--dr-cinza-petroleo); }
 </style>
