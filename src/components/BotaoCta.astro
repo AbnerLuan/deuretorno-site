@@ -16,7 +16,7 @@ interface Props {
 const { href, local, texto = 'Testar 30 dias grátis', variante = 'coral', tamanho = 'grande', seta = tamanho === 'grande' } = Astro.props;
 ---
 <a class:list={['botao', `botao-${variante}`, `botao-${tamanho}`]} href={href} data-cta={local} data-cadastro>
-  <slot>{texto}</slot>{seta && <Seta />}
+  <span class="rotulo"><slot>{texto}</slot></span>{seta && <Seta />}
 </a>
 
 <style>
@@ -32,6 +32,8 @@ const { href, local, texto = 'Testar 30 dias grátis', variante = 'coral', taman
     white-space: nowrap;
     transition: transform .15s ease, filter .15s ease;
   }
+  /* O texto é um item só do flex: um <span> dentro dele (ex.: "30 dias") não ganha o gap. */
+  .rotulo { display: inline; }
   .botao:hover { filter: brightness(1.04); transform: translateY(-1px); }
   @media (prefers-reduced-motion: reduce) { .botao, .botao:hover { transition: none; transform: none; } }
   .botao-coral, .botao-coral:hover { background: var(--dr-coral); color: var(--dr-petroleo); }
