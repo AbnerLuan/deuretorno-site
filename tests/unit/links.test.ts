@@ -61,6 +61,9 @@ describe('origem da visita (CA02.12)', () => {
     expect(dominioDeOrigem('', 'deuretorno.com.br')).toBe('');
     expect(dominioDeOrigem('https://www.deuretorno.com.br/termos/', 'deuretorno.com.br')).toBe('');
     expect(dominioDeOrigem('nao é endereço', 'deuretorno.com.br')).toBe('');
+    // quem volta do app (subdomínio) não é origem externa
+    expect(dominioDeOrigem('https://app.deuretorno.com.br/admin/', 'deuretorno.com.br')).toBe('');
+    expect(dominioDeOrigem('https://deuretorno.com.br.golpe.com/', 'deuretorno.com.br')).toBe('deuretorno.com.br.golpe.com');
   });
 
   it('fonte: utm_source, depois clique de anúncio, depois domínio, depois "direto"', () => {

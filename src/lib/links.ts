@@ -23,13 +23,15 @@ export function cadastroComCampanha(cadastroUrl: string, buscaDaPagina: string, 
 
 /**
  * Domínio de onde a pessoa veio (document.referrer), sem "www.".
- * Vazio quando veio direto, do próprio site ou de endereço inválido.
+ * Vazio quando veio direto, do próprio site (ou de um subdomínio dele, como o app) ou de endereço inválido.
  */
 export function dominioDeOrigem(referenciador: string, hostAtual: string): string {
   if (!referenciador) return '';
   try {
     const host = new URL(referenciador).hostname.replace(/^www\./, '');
-    return host && host !== hostAtual.replace(/^www\./, '') ? host : '';
+    const atual = hostAtual.replace(/^www\./, '');
+    const interno = host === atual || (atual !== '' && host.endsWith(`.${atual}`));
+    return host && !interno ? host : '';
   } catch {
     return '';
   }
