@@ -203,6 +203,25 @@ test.describe('computador (1280 px)', () => {
     expect(noCentro).toBe(true);
   });
 
+  test('texto dos botões é um item só do flex, sem espaço extra entre as palavras', async ({ page }) => {
+    await page.goto('/estetica/');
+    const quebrados = await page.locator('a.botao').evaluateAll((els) => els
+      .filter((el) => [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent!.trim()))
+      .map((el) => el.textContent!.trim()));
+    expect(quebrados).toEqual([]);
+    // o rótulo do cabeçalho ocupa a mesma largura que o mesmo texto corrido
+    const [rotulo, corrido] = await page.locator('header a.botao .rotulo').evaluate((el) => {
+      const copia = document.createElement('span');
+      copia.textContent = el.textContent!.replace(/\s+/g, ' ').trim();
+      copia.style.cssText = `font:${getComputedStyle(el).font};white-space:nowrap;position:absolute`;
+      document.body.append(copia);
+      const r = [el.getBoundingClientRect().width, copia.getBoundingClientRect().width];
+      copia.remove();
+      return r;
+    });
+    expect(Math.abs(rotulo - corrido)).toBeLessThan(2);
+  });
+
   test('termos sem cabeçalho fixo não ganham folga de âncora', async ({ page }) => {
     await page.goto('/termos/');
     expect(await page.evaluate(() => getComputedStyle(document.documentElement).scrollPaddingTop)).toBe('auto');
