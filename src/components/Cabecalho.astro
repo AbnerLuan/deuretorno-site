@@ -1,5 +1,8 @@
 ---
-/** Cabeçalho escuro: logo + botão curto. Igual em todas as páginas de nicho. */
+/**
+ * Cabeçalho escuro: logo + botão. Igual em todas as páginas de nicho.
+ * Acima de 720 px fica fixo no topo ao rolar (X18); no celular quem fica fixa é a barra de baixo.
+ */
 import Logo from './Logo.astro';
 import BotaoCta from './BotaoCta.astro';
 
@@ -7,10 +10,10 @@ interface Props { cadastroUrl: string; inicio?: string }
 const { cadastroUrl, inicio = '/' } = Astro.props;
 ---
 <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
-<header class="cabecalho escuro">
+<header class="cabecalho escuro" data-cabecalho>
   <div class="container linha">
     <a href={inicio} class="logo" aria-label="Deu Retorno, página inicial"><Logo variante="negativo" altura={27} /></a>
-    <BotaoCta href={cadastroUrl} local="cabecalho" texto="Testar grátis" variante="areia" tamanho="cabecalho" />
+    <BotaoCta href={cadastroUrl} local="cabecalho" variante="areia" tamanho="cabecalho">Testar <span class="so-largo">30 dias </span>grátis</BotaoCta>
   </div>
 </header>
 
@@ -19,6 +22,12 @@ const { cadastroUrl, inicio = '/' } = Astro.props;
   .linha {
     padding-top: 24px;
     display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  }
+  /* No celular o botão do cabeçalho fica curto ("Testar grátis") para caber ao lado do logo. */
+  @media (max-width: 720px) { .so-largo { display: none; } }
+  @media (min-width: 721px) {
+    .cabecalho { position: sticky; top: 0; z-index: 20; }
+    .linha { padding-top: 16px; padding-bottom: 16px; }
   }
   .logo { display: inline-flex; align-items: center; min-height: 44px; }
 </style>

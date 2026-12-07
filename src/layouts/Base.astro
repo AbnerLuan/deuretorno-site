@@ -6,6 +6,7 @@
 import '../styles/global.css';
 import { site } from '../config';
 import Consentimento from '../components/Consentimento.astro';
+import { umamiAtivo, idDoPixel } from '../lib/medicao';
 
 interface Props {
   titulo: string;
@@ -19,9 +20,8 @@ const { titulo, descricao, imagem = '/marca/og-deu-retorno-1200x630.png', semInd
 const canonica = new URL(Astro.url.pathname, site.dominio).toString();
 const imagemAbsoluta = new URL(imagem, site.dominio).toString();
 const indexar = site.indexar && !semIndexar;
-const { medicao } = site;
-const umami = medicao.provedor === 'umami' && medicao.umami.scriptUrl && medicao.umami.websiteId ? medicao.umami : null;
-const pixel = medicao.metaPixel.ligado && /^\d+$/.test(medicao.metaPixel.id) ? medicao.metaPixel.id : '';
+const umami = umamiAtivo(site.medicao);
+const pixel = idDoPixel(site.medicao);
 // JSON-LD seguro dentro de <script>: escapa "<".
 const ld = (obj: unknown) => JSON.stringify(obj).replace(/</g, '\\u003c');
 ---

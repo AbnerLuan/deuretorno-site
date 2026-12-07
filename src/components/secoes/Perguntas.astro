@@ -1,7 +1,9 @@
 ---
 /** Perguntas frequentes em sanfona (<details>). */
 import CabecalhoSecao from '../CabecalhoSecao.astro';
-interface Props { rotulo: string; titulo: string; itens: { p: string; r: string }[] }
+import LinkSuporte from '../LinkSuporte.astro';
+/** suporte: a resposta fala em cancelar com uma mensagem e ganha o link do WhatsApp de suporte. */
+interface Props { rotulo: string; titulo: string; itens: { p: string; r: string; suporte?: boolean }[] }
 const { rotulo, titulo, itens } = Astro.props;
 ---
 <section class="fundo-areia-200" aria-labelledby="titulo-perguntas">
@@ -12,6 +14,7 @@ const { rotulo, titulo, itens } = Astro.props;
         <details>
           <summary>{i.p}</summary>
           <p>{i.r}</p>
+          {i.suporte && <div class="suporte-linha"><LinkSuporte local="perguntas" /></div>}
         </details>
       ))}
     </div>
@@ -27,5 +30,6 @@ const { rotulo, titulo, itens } = Astro.props;
     cursor: pointer; display: list-item; padding: 22px 26px; border-radius: 20px;
   }
   summary::marker { color: var(--dr-coral); }
+  .suporte-linha { margin-top: -18px; padding: 0 26px 12px; }
   details p { margin: -10px 0 0; padding: 0 26px 22px; font-size: 16px; line-height: 25px; color: var(--dr-cinza-petroleo); }
 </style>

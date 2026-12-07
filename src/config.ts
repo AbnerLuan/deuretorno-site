@@ -19,7 +19,8 @@ export const site: ConfigSite = {
     cnpj: '',
     cidade: 'Ponta Grossa, PR',
     instagram: 'deuretorno',
-    emailContato: '',
+    emailContato: 'contato@deuretorno.com.br',
+    whatsappSuporte: '5542999332773',
   },
   medicao: {
     provedor: 'nenhum',

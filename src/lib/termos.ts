@@ -6,6 +6,7 @@
 import { readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { site } from '../config';
+import { formatarTelefone, somenteDigitos } from './links';
 
 export interface DocumentoManifesto { codigo: string; titulo: string; versao: string; sha256: string }
 export interface Marcador { documento: string; trecho: string; marcador: string }
@@ -16,7 +17,8 @@ export interface Limpeza { markdown: string; marcadores: Marcador[]; campos: Sub
 /** Dados da empresa para os campos entre colchetes; a configuração só tem parte deles. */
 export function dadosDaEmpresa(): DadosDaEmpresa {
   const e = site.empresa;
-  return { razaoSocial: e.razaoSocial, cnpj: e.cnpj, endereco: '', email: e.emailContato, telefone: '', encarregado: e.emailContato };
+  const telefone = somenteDigitos(e.whatsappSuporte) ? formatarTelefone(e.whatsappSuporte) : '';
+  return { razaoSocial: e.razaoSocial, cnpj: e.cnpj, endereco: '', email: e.emailContato, telefone, encarregado: e.emailContato };
 }
 
 /** O build empacota este módulo (import.meta.dirname apontaria para dist/): parte da raiz do projeto, onde o npm roda. */

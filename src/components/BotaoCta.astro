@@ -16,7 +16,7 @@ interface Props {
 const { href, local, texto = 'Testar 30 dias grátis', variante = 'coral', tamanho = 'grande', seta = tamanho === 'grande' } = Astro.props;
 ---
 <a class:list={['botao', `botao-${variante}`, `botao-${tamanho}`]} href={href} data-cta={local} data-cadastro>
-  {texto}{seta && <Seta />}
+  <slot>{texto}</slot>{seta && <Seta />}
 </a>
 
 <style>

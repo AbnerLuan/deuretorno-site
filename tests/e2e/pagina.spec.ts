@@ -86,7 +86,7 @@ test.describe('página de estética', () => {
       const s = getComputedStyle(el);
       return { texto: el.textContent?.trim(), outline: s.outlineStyle, largura: s.outlineWidth };
     });
-    expect(estilo.texto).toBe('Testar grátis');
+    expect(estilo.texto).toBe('Testar 30 dias grátis');
     expect(estilo.outline).toBe('solid');
     expect(estilo.largura).toBe('3px');
   });
@@ -154,6 +154,22 @@ test.describe('celular (390 px)', () => {
     const largura = await page.evaluate(() => document.documentElement.scrollWidth);
     expect(largura).toBeLessThanOrEqual(390);
   });
+
+  test('no celular o cabeçalho rola com a página e a barra de baixo fica (CA02.7)', async ({ page }) => {
+    await page.goto('/estetica/');
+    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight / 2));
+    await expect(page.locator('[data-cabecalho]')).not.toBeInViewport();
+    await expect(page.locator('[data-barra-fixa]')).toBeInViewport();
+  });
+
+  test('botão do cabeçalho curto no celular, na mesma linha do logo (CA02.7)', async ({ page }) => {
+    await page.goto('/estetica/');
+    const botao = page.locator('header [data-cta="cabecalho"]');
+    await expect(botao).toHaveText('Testar grátis', { useInnerText: true });
+    const logo = await page.locator('header .logo').boundingBox();
+    const b = await botao.boundingBox();
+    expect(Math.abs((b!.y + b!.height / 2) - (logo!.y + logo!.height / 2))).toBeLessThan(4);
+  });
 });
 
 test.describe('computador (1280 px)', () => {
@@ -161,6 +177,44 @@ test.describe('computador (1280 px)', () => {
   test('barra fixa escondida (CA01.11)', async ({ page }) => {
     await page.goto('/estetica/');
     await expect(page.locator('[data-barra-fixa]')).toBeHidden();
+  });
+
+  test('cabeçalho com "Testar 30 dias grátis" fixo no topo ao rolar (CA02.7)', async ({ page }) => {
+    await page.goto('/estetica/');
+    await page.locator('#plano').scrollIntoViewIfNeeded();
+    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight / 2));
+    const botao = page.locator('header [data-cta="cabecalho"]');
+    await expect(botao).toHaveText('Testar 30 dias grátis');
+    await expect(botao).toBeInViewport();
+    const topo = await page.locator('[data-cabecalho]').boundingBox();
+    expect(topo!.y).toBe(0);
+  });
+
+  test('âncora não fica escondida atrás do cabeçalho fixo (CA02.7)', async ({ page }) => {
+    await page.goto('/estetica/#plano');
+    const cabecalho = await page.locator('[data-cabecalho]').boundingBox();
+    const titulo = await page.locator('#titulo-plano').boundingBox();
+    expect(titulo!.y).toBeGreaterThanOrEqual(cabecalho!.y + cabecalho!.height);
+  });
+});
+
+test.describe('suporte e medição (CA02.6, CA02.10)', () => {
+  test('links de suporte abrem o WhatsApp do suporte em nova aba', async ({ page }) => {
+    await page.goto('/estetica/');
+    const links = page.locator('a[data-suporte]');
+    await expect(links).toHaveCount(5);
+    for (const href of await links.evaluateAll((els) => els.map((e) => (e as HTMLAnchorElement).href))) {
+      expect(href).toBe('https://wa.me/5542999332773');
+    }
+    await expect(page.locator('footer')).toContainText('WhatsApp +55 42 99933-2773');
+  });
+
+  test('medição desligada: sem script de medição e sem aviso de cookies', async ({ page }) => {
+    await page.goto('/estetica/');
+    const scripts = await page.locator('script[src]').evaluateAll((els) => els.map((e) => (e as HTMLScriptElement).src));
+    expect(scripts.filter((s) => !s.startsWith('http://127.0.0.1:4321/'))).toEqual([]);
+    await expect(page.locator('[data-consentimento]')).toHaveCount(0);
+    await expect(page.locator('[data-abrir-consentimento]')).toHaveCount(0);
   });
 });
 

@@ -15,7 +15,7 @@ export const topo = {
   titulo: 'Quem chama no WhatsApp recebe resposta em',
   tituloDestaque: '1 minuto.',
   subtitulo:
-    'Até às 21h de sábado. A gente atende o WhatsApp da sua clínica com IA, marca a avaliação e volta a falar com quem sumiu. Você não configura nada.',
+    'Inclusive às 21h de sábado. A gente atende o WhatsApp da sua clínica com IA, marca a avaliação e volta a falar com quem sumiu. Você não configura nada.',
   // A pedido do dono (23/11), o topo não fala do cartão; o cartão segue no plano, no fechamento e nas perguntas.
   condicao: 'Cancela com uma mensagem, sem multa.',
   linkDemo: 'Ver funcionando no WhatsApp',
@@ -55,7 +55,7 @@ export const problema = {
       { hora: '20:13', texto: 'A IA responde e propõe a avaliação.' },
       { hora: '20:15', texto: 'Avaliação marcada para quinta, 14h.', forte: true },
     ],
-    rodape: 'De manhã, a sua equipe já encontra o horário na agenda.',
+    rodape: 'De manhã, a sua equipe já encontra o horário na agenda do Deu Retorno.',
   },
 };
 
@@ -88,7 +88,7 @@ export const recebe = {
     texto: 'Quem perguntou o preço e parou de responder recebe uma nova mensagem.',
   },
   cartoes: [
-    { etiqueta: 'Quinta, 14h · avaliação', tom: 'sucesso', titulo: 'Marca a avaliação', texto: 'O horário entra na agenda da clínica. O seu sistema continua o mesmo.' },
+    { etiqueta: 'Quinta, 14h · avaliação', tom: 'sucesso', titulo: 'Marca a avaliação', texto: 'O horário entra na agenda do Deu Retorno, que a sua equipe vê no painel. O seu sistema continua o mesmo.' },
     { etiqueta: 'Passou para a recepção', tom: 'info', titulo: 'Chama a sua equipe', texto: 'Quando não sabe responder, passa a conversa para uma pessoa. E não orienta sobre saúde.' },
     { etiqueta: 'Relatório do mês', tom: 'coral', titulo: 'Mostra o resultado', texto: 'Todo mês: tempo de resposta, conversas fora do horário, retomadas e avaliações marcadas.' },
   ] as const,
@@ -145,7 +145,7 @@ export const comoFunciona = {
   passos: [
     { titulo: 'Cadastro em 2 minutos', texto: 'Com Google ou e-mail. Você informa o cartão, mas nada é cobrado nos primeiros 30 dias.' },
     { titulo: 'Formulário de 15 minutos', texto: 'Serviços, horários, política de preço e as perguntas que mais chegam.' },
-    { titulo: 'Conversa de 15 minutos', texto: 'A gente configura, conecta o WhatsApp da clínica e testa junto com você.' },
+    { titulo: 'Conversa de 15 minutos', texto: 'A gente configura e conecta o WhatsApp junto com você.' },
     { titulo: 'A IA começa a atender', texto: 'Na primeira semana ela pode só sugerir e você aprova. Depois, você recebe o relatório.' },
   ],
   limite: {
@@ -175,12 +175,14 @@ export const plano = {
   incluido: [
     'Resposta em 1 minuto, a qualquer hora, no WhatsApp da clínica',
     'Nova mensagem para quem sumiu, em 1, 3 e 7 dias',
-    'Avaliação marcada na sua agenda (Google Agenda)',
+    'Avaliação marcada na agenda do Deu Retorno, que a sua equipe vê no painel',
     'Passagem para a sua equipe quando precisar de uma pessoa',
     'Relatório do mês com os números da clínica',
     'Configuração feita por nós e primeira semana acompanhada',
     'Até 3.000 respostas da IA por mês',
   ],
+  // X17: a resposta em 1 minuto é meta, como nos Termos.
+  metaResposta: 'Resposta em 1 minuto: meta de resposta; depende do WhatsApp e da conexão.',
   tarifaMeta: 'Na conexão oficial da Meta, a tarifa de mensagens da Meta é paga por você, direto a ela.',
 };
 
@@ -188,9 +190,9 @@ export const perguntas = {
   rotulo: 'Perguntas que as clínicas fazem',
   titulo: 'Antes de testar, você quer saber.',
   itens: [
-    { p: 'Por que pede cartão se o teste é grátis?', r: 'Porque cada clínica é configurada por uma pessoa, e o cartão garante que o teste é para valer. Nada é cobrado nos 30 dias. Se não quiser continuar, você cancela com uma mensagem antes do dia 31.' },
+    { p: 'Por que pede cartão se o teste é grátis?', r: 'Porque cada clínica é configurada por uma pessoa, e o cartão garante que o teste é para valer. Nada é cobrado nos 30 dias. Se não quiser continuar, você cancela com uma mensagem antes do dia 31.', suporte: true },
     { p: 'E se a IA atender mal?', r: 'Na primeira semana ela pode funcionar no modo acompanhado: só sugere a resposta e você aprova. E sempre passa para a sua equipe quando não sabe.' },
-    { p: 'Meu sistema já tem agenda. Preciso trocar?', r: 'Não. A Deu Retorno entra antes do sistema: responde, tira as dúvidas e entrega a avaliação marcada. Sua agenda continua a mesma.' },
+    { p: 'Meu sistema já tem agenda. Preciso trocar?', r: 'Não. A Deu Retorno entra antes do sistema: responde, tira as dúvidas e marca a avaliação na agenda do Deu Retorno, que a sua equipe vê no painel. O seu sistema continua o mesmo.' },
     { p: 'E os dados das minhas clientes?', r: 'São da sua clínica. A gente trata os dados em seu nome, com contrato, e apaga quando você pedir. A IA não registra histórico de saúde e não orienta sobre saúde.' },
     { p: 'Quanto tempo eu gasto?', r: 'Uns 15 minutos no formulário e 15 minutos na conversa de ativação. Depois, o tempo que você quiser para ler o relatório.' },
   ],

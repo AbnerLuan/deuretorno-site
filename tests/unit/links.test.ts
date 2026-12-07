@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { cadastroComCampanha, formatarTelefone, linkWhatsApp } from '../../src/lib/links';
+import { cadastroComCampanha, dominioDeOrigem, formatarTelefone, linkWhatsApp, origemDaVisita } from '../../src/lib/links';
 
 const CADASTRO = 'https://app.deuretorno.com.br/admin/cadastro?nicho=estetica';
 
@@ -45,5 +45,31 @@ describe('WhatsApp da demonstração (CA01.3)', () => {
     expect(formatarTelefone('5542900000000')).toBe('+55 42 90000-0000');
     expect(formatarTelefone('554230000000')).toBe('+55 42 3000-0000');
     expect(formatarTelefone('14155550000')).toBe('+14155550000');
+  });
+});
+
+describe('origem da visita (CA02.12)', () => {
+  it('cadastro recebe "ref" com o domínio de origem, sem sobrescrever o que já existe', () => {
+    expect(new URL(cadastroComCampanha(CADASTRO, '', 'topo', 'instagram.com')).searchParams.get('ref')).toBe('instagram.com');
+    expect(new URL(cadastroComCampanha(`${CADASTRO}&ref=x`, '', 'topo', 'instagram.com')).searchParams.get('ref')).toBe('x');
+    expect(new URL(cadastroComCampanha(CADASTRO, '', 'topo', '')).searchParams.has('ref')).toBe(false);
+  });
+
+  it('domínio de origem: externo sem www; vazio quando direto, do próprio site ou inválido', () => {
+    expect(dominioDeOrigem('https://www.google.com/search?q=x', 'deuretorno.com.br')).toBe('google.com');
+    expect(dominioDeOrigem('https://l.instagram.com/', 'deuretorno.com.br')).toBe('l.instagram.com');
+    expect(dominioDeOrigem('', 'deuretorno.com.br')).toBe('');
+    expect(dominioDeOrigem('https://www.deuretorno.com.br/termos/', 'deuretorno.com.br')).toBe('');
+    expect(dominioDeOrigem('nao é endereço', 'deuretorno.com.br')).toBe('');
+  });
+
+  it('fonte: utm_source, depois clique de anúncio, depois domínio, depois "direto"', () => {
+    expect(origemDaVisita('?utm_source=ig&utm_medium=pago&utm_campaign=dez', '', 'deuretorno.com.br'))
+      .toEqual({ fonte: 'ig', meio: 'pago', campanha: 'dez' });
+    expect(origemDaVisita('?fbclid=abc', 'https://google.com/', 'deuretorno.com.br')).toEqual({ fonte: 'meta' });
+    expect(origemDaVisita('?gclid=abc', '', 'deuretorno.com.br')).toEqual({ fonte: 'google' });
+    expect(origemDaVisita('', 'https://www.bing.com/', 'deuretorno.com.br')).toEqual({ fonte: 'bing.com' });
+    expect(origemDaVisita('', '', 'deuretorno.com.br')).toEqual({ fonte: 'direto' });
+    expect(origemDaVisita('?utm_source=%20', '', 'deuretorno.com.br')).toEqual({ fonte: 'direto' });
   });
 });
