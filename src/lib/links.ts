@@ -9,7 +9,7 @@ export const PARAMETROS_REPASSADOS = [
  * Junta ao endereço do cadastro os parâmetros de campanha da página atual.
  * Não sobrescreve parâmetros que o endereço do cadastro já tem (ex.: nicho).
  */
-export function cadastroComCampanha(cadastroUrl: string, buscaDaPagina: string, local?: string): string {
+export function cadastroComCampanha(cadastroUrl: string, buscaDaPagina: string, local?: string, ref?: string): string {
   const destino = new URL(cadastroUrl);
   const origem = new URLSearchParams(buscaDaPagina);
   for (const nome of PARAMETROS_REPASSADOS) {
@@ -17,7 +17,43 @@ export function cadastroComCampanha(cadastroUrl: string, buscaDaPagina: string, 
     if (valor && !destino.searchParams.has(nome)) destino.searchParams.set(nome, valor);
   }
   if (local && !destino.searchParams.has('origem')) destino.searchParams.set('origem', local);
+  if (ref && !destino.searchParams.has('ref')) destino.searchParams.set('ref', ref);
   return destino.toString();
+}
+
+/**
+ * Domínio de onde a pessoa veio (document.referrer), sem "www.".
+ * Vazio quando veio direto, do próprio site (ou de um subdomínio dele, como o app) ou de endereço inválido.
+ */
+export function dominioDeOrigem(referenciador: string, hostAtual: string): string {
+  if (!referenciador) return '';
+  try {
+    const host = new URL(referenciador).hostname.replace(/^www\./, '');
+    const atual = hostAtual.replace(/^www\./, '');
+    const interno = host === atual || (atual !== '' && host.endsWith(`.${atual}`));
+    return host && !interno ? host : '';
+  } catch {
+    return '';
+  }
+}
+
+/**
+ * Origem da visita para os eventos de medição (X19): fonte, meio e campanha.
+ * Fonte: utm_source; sem ela, o clique de anúncio (fbclid = meta, gclid = google), o domínio de origem ou "direto".
+ */
+export function origemDaVisita(buscaDaPagina: string, referenciador: string, hostAtual: string): Record<string, string> {
+  const q = new URLSearchParams(buscaDaPagina);
+  const fonte = q.get('utm_source')?.trim()
+    || (q.get('fbclid') ? 'meta' : '')
+    || (q.get('gclid') ? 'google' : '')
+    || dominioDeOrigem(referenciador, hostAtual)
+    || 'direto';
+  const origem: Record<string, string> = { fonte };
+  const meio = q.get('utm_medium')?.trim();
+  const campanha = q.get('utm_campaign')?.trim();
+  if (meio) origem.meio = meio;
+  if (campanha) origem.campanha = campanha;
+  return origem;
 }
 
 /** Só dígitos; aceita "+55 (42) 99999-9999". */

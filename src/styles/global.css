@@ -45,6 +45,8 @@
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+/* Cabeçalho fixo acima de 720 px: o destino de um link #âncora não fica escondido atrás dele. */
+@media (min-width: 721px) { html:has([data-cabecalho]) { scroll-padding-top: 88px; } }
 body {
   margin: 0;
   background: var(--dr-areia);
@@ -130,7 +132,7 @@ a:hover { color: #8F260A; }
 }
 
 .pular-conteudo {
-  position: absolute; left: 16px; top: -100px; z-index: 20;
+  position: absolute; left: 16px; top: -100px; z-index: 30; /* acima do cabeçalho fixo (z-index 20) */
   background: var(--dr-areia); color: var(--dr-petroleo);
   padding: 12px 18px; border-radius: 12px; font-weight: 700;
 }

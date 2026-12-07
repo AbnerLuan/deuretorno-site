@@ -75,5 +75,22 @@ Os 6 documentos jurídicos da LP são os mesmos textos aprovados que o app usa n
 - Sincronização: `npm run termos -- <caminho do assistente-java>` (ou `TERMOS_ORIGEM`). Quando o app mudar o texto, rodar o script, `npm test` e `npm run build`. Nunca editar `src/termos/*.md` à mão.
 - Páginas: `/termos/` (Termos de uso + lista dos outros), `/privacidade/`, `/termos/<codigo>/` para contrato, tratamento de dados, termo do teste e termo de risco. A faixa RASCUNHO e o noindex continuam por `site.juridico.rascunho` (valor não mudou).
 - Render no build, sem JS: a nota interna sai; `[[Nome]]` vira link; `[A CONFIRMAR: ...]` sai da página pública e é listado em `docs/termos-marcadores-removidos.md` (gerado pelo script, conferido por teste). `verificar-dist` reprova se algum chegar ao `dist/`.
-- Dados da empresa que o texto do app deixa entre colchetes (`[RAZÃO SOCIAL]`, `[CNPJ]`, `[E-MAIL]`...) saem de `site.empresa`; o que a configuração não tem (endereço, telefone, encarregado, nome) e os campos vazios aparecem como "(a informar)". **[dono]** preencher antes de tirar o RASCUNHO; endereço, telefone e encarregado ainda não têm campo em `src/config.ts`.
+- Dados da empresa que o texto do app deixa entre colchetes (`[RAZÃO SOCIAL]`, `[CNPJ]`, `[E-MAIL]`...) saem de `site.empresa`; o que a configuração não tem (endereço e nome do encarregado) e os campos vazios aparecem como "(a informar)". Desde o Lote 5 (§10), e-mail, e-mail do encarregado e telefone (WhatsApp de suporte) vêm de `emailContato` e `whatsappSuporte`. **[dono]** preencher razão social, CNPJ, endereço e nome do encarregado antes de tirar o RASCUNHO.
 - **[dono]** os `[A CONFIRMAR]` precisam de resposta no app (não aqui); o caso mais visível é o prazo de apagar conversas (Acordo de tratamento de dados 9.1), que sem o marcador ficou "(a informar)".
+
+## 10. Lote 5 da vistoria (X17, X18, X19) — 07/12
+
+Spec: `docs/spec-02-vistoria-lote5.md`. Decisões do dono nesta entrega: e-mail `contato@deuretorno.com.br` (também do encarregado), WhatsApp de suporte `42999332773` (gravado como `5542999332773`: o `wa.me` exige o DDI), medição Umami + pixel da Meta (instalada e desligada), repositório no GitHub criado para o PR, eventos do app depois.
+
+Decisões tomadas por recomendação (registrar objeção, se houver):
+- Cabeçalho fixo com "Testar 30 dias grátis" só a partir de 721 px; no celular a barra de baixo já cumpre o papel e o botão do cabeçalho continua "Testar grátis" para caber ao lado do logo.
+- Além da letra do X17, o cartão "Marca a avaliação", o rodapé de "Com a Deu Retorno" e a resposta "Meu sistema já tem agenda" passaram a falar da agenda do Deu Retorno: diziam que o horário entrava na agenda da clínica, o que não existe.
+- "Resposta em 1 minuto: meta de resposta; depende do WhatsApp e da conexão." fica em nota no cartão "O que está incluído", logo acima da tarifa da Meta.
+- O link "Falar no WhatsApp" entra ao lado de cada "Cancela com uma mensagem" (topo, plano, 1ª pergunta e fechamento) sem mudar o texto da frase.
+- Com o pixel ligado, "Cookies" no rodapé reabre o aviso; recusar depois de aceitar apaga `_fbp`/`_fbc` e recarrega a página.
+
+Pendente:
+- **[dono]** "Gente de verdade": confirmar quem aparece e mandar a foto (X18). Sem seção de depoimento (decisão 7).
+- **[assistente-java]** eventos "criou conta" e "confirmou e-mail" (X19) no cadastro do app, com a origem que o site repassa: `utm_*`, `fbclid`, `gclid`, `origem` (botão clicado) e `ref` (domínio de onde a pessoa veio). Sugestão de nomes no Umami: `cadastro_criado` e `email_confirmado`; no pixel, `CompleteRegistration`.
+- **[dono]** para ligar a medição: subir o Umami (a CSP do Caddy já libera `metricas.deuretorno.com.br`), preencher `site.medicao.umami` e `provedor: 'umami'`; criar o pixel e preencher `metaPixel.id` com `ligado: true`. A Política de privacidade ainda tem o marcador "[A CONFIRMAR: quais ferramentas de análise e de cookies o site usa]" (texto do app, mudar lá).
+- Razão social, CNPJ, sede, nome do encarregado e a retirada do RASCUNHO seguem para o CNPJ.

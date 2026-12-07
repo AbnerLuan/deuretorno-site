@@ -2,6 +2,7 @@
 /** Cartão do plano + o que está incluído. Preços vêm de src/config.ts. */
 import CabecalhoSecao from '../CabecalhoSecao.astro';
 import BotaoCta from '../BotaoCta.astro';
+import LinkSuporte from '../LinkSuporte.astro';
 
 interface Props {
   cadastroUrl: string;
@@ -14,6 +15,7 @@ interface Props {
   condicao: string;
   incluidoTitulo: string;
   incluido: string[];
+  metaResposta: string;
   tarifaMeta: string;
 }
 const p = Astro.props;
@@ -28,7 +30,10 @@ const p = Astro.props;
         <p class="anual">{p.anual}</p>
       </div>
       <BotaoCta href={p.cadastroUrl} local="plano" />
-      <p class="condicao">{p.condicao}</p>
+      <div class="condicao-linha">
+        <p class="condicao">{p.condicao}</p>
+        <LinkSuporte local="plano" />
+      </div>
     </div>
     <div class="cartao incluido">
       <h3 class="titulo-cartao">{p.incluidoTitulo}</h3>
@@ -40,6 +45,7 @@ const p = Astro.props;
           </li>
         ))}
       </ul>
+      <p class="tarifa" data-meta-resposta>{p.metaResposta}</p>
       <p class="tarifa">{p.tarifaMeta}</p>
     </div>
   </div>
@@ -59,6 +65,7 @@ const p = Astro.props;
   .preco { font-family: var(--fonte-titulo); font-size: clamp(52px, 7vw, 80px); line-height: 1; font-weight: 800; letter-spacing: -0.045em; color: var(--dr-petroleo); }
   .nota { font-size: 18px; line-height: 26px; color: var(--dr-cinza-petroleo); }
   .anual { font-size: 15px; line-height: 22px; color: var(--dr-cinza-petroleo); }
+  .condicao-linha { display: flex; flex-wrap: wrap; align-items: center; column-gap: 12px; margin-top: -12px; }
   .condicao { font-size: 14px; line-height: 20px; color: var(--dr-cinza-petroleo); }
   .incluido { padding: clamp(24px, 3vw, 40px); display: flex; flex-direction: column; gap: 14px; }
   ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }

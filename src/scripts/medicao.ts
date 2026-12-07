@@ -1,6 +1,8 @@
 /**
  * Medição sem cookies (Umami) e pixel da Meta (só com consentimento).
- * Eventos: cta_clique {local}, calculadora_uso, demo_whatsapp_clique, video_play.
+ * Eventos: cta_clique {local, fonte, meio, campanha}, calculadora_uso, demo_whatsapp_clique,
+ * suporte_whatsapp_clique {local}, video_play.
+ * "Criou conta" e "confirmou e-mail" são do app (cadastro), não do site: ver docs/pendencias.md.
  */
 type Props = Record<string, string | number>;
 
@@ -13,6 +15,7 @@ interface JanelaComMedicao {
 const EVENTOS_META: Record<string, string> = {
   cta_clique: 'Lead',
   demo_whatsapp_clique: 'Contact',
+  suporte_whatsapp_clique: 'Contact',
 };
 
 export function medir(evento: string, dados?: Props): void {

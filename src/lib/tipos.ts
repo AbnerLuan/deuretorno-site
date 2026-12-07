@@ -10,6 +10,8 @@ export interface ConfigEmpresa {
   instagram: string;
   /** E-mail de contato e do encarregado de dados (privacidade). Vazio: some das páginas jurídicas. */
   emailContato: string;
+  /** WhatsApp de suporte (o mesmo do painel), só dígitos com DDI e DDD: 5542999999999. Vazio: os links de suporte somem. */
+  whatsappSuporte: string;
 }
 
 export interface ConfigMedicao {

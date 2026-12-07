@@ -76,11 +76,23 @@ describe('botões de cadastro (CA01.2, CA01.16)', () => {
     expect(u.searchParams.get('origem')).toBe('topo');
     a.addEventListener('click', (e) => e.preventDefault());
     a.click();
-    expect(w.umami.track).toHaveBeenCalledWith('cta_clique', { local: 'topo' });
+    // CA02.12: o clique leva a origem da visita
+    expect(w.umami.track).toHaveBeenCalledWith('cta_clique', { local: 'topo', fonte: 'ig' });
     const demo = document.querySelector<HTMLAnchorElement>('a[data-evento]')!;
     demo.addEventListener('click', (e) => e.preventDefault());
     demo.click();
     expect(w.umami.track).toHaveBeenCalledWith('demo_whatsapp_clique', undefined);
+  });
+
+  it('CA02.12 clique com campanha completa e link de suporte com o local', () => {
+    window.history.replaceState(null, '', '/estetica/?utm_source=meta&utm_medium=pago&utm_campaign=dez');
+    w.umami = { track: vi.fn() };
+    document.body.innerHTML = `<a href="https://app.deuretorno.com.br/admin/cadastro" data-cta="plano" data-cadastro>Testar</a>
+      <a href="https://wa.me/5500000000000" data-evento="suporte_whatsapp_clique" data-local="rodape">WhatsApp</a>`;
+    iniciarCtas(document);
+    for (const a of document.querySelectorAll('a')) { a.addEventListener('click', (e) => e.preventDefault()); a.click(); }
+    expect(w.umami.track).toHaveBeenCalledWith('cta_clique', { local: 'plano', fonte: 'meta', meio: 'pago', campanha: 'dez' });
+    expect(w.umami.track).toHaveBeenCalledWith('suporte_whatsapp_clique', { local: 'rodape' });
   });
 });
 
@@ -149,5 +161,42 @@ describe('consentimento do pixel (CA01.17)', () => {
     iniciarConsentimento(document);
     expect((document.querySelector('[data-consentimento]') as HTMLElement).hidden).toBe(true);
     expect(scriptsMeta()).toBe(0);
+  });
+
+  it('CA02.11 "Cookies" no rodapé reabre o aviso; aceitar depois de recusar carrega o pixel', () => {
+    montar();
+    document.body.insertAdjacentHTML('beforeend', '<button data-abrir-consentimento>Cookies</button>');
+    localStorage.setItem('dr-consentimento-meta', 'recusar');
+    iniciarConsentimento(document);
+    const caixa = document.querySelector('[data-consentimento]') as HTMLElement;
+    expect(caixa.hidden).toBe(true);
+    (document.querySelector('[data-abrir-consentimento]') as HTMLButtonElement).click();
+    expect(caixa.hidden).toBe(false);
+    (document.querySelector('[data-escolha="aceitar"]') as HTMLButtonElement).click();
+    expect(scriptsMeta()).toBe(1);
+    expect(localStorage.getItem('dr-consentimento-meta')).toBe('aceitar');
+  });
+
+  it('CA02.11 recusar depois de aceitar apaga os cookies da Meta e recarrega a página', () => {
+    montar();
+    document.body.insertAdjacentHTML('beforeend', '<button data-abrir-consentimento>Cookies</button>');
+    localStorage.setItem('dr-consentimento-meta', 'aceitar');
+    document.cookie = '_fbp=fb.1.123; path=/';
+    const recarregar = vi.fn();
+    iniciarConsentimento(document, recarregar);
+    expect(scriptsMeta()).toBe(1);
+    (document.querySelector('[data-abrir-consentimento]') as HTMLButtonElement).click();
+    (document.querySelector('[data-escolha="recusar"]') as HTMLButtonElement).click();
+    expect(localStorage.getItem('dr-consentimento-meta')).toBe('recusar');
+    expect(document.cookie).not.toContain('_fbp=');
+    expect(recarregar).toHaveBeenCalledTimes(1);
+  });
+
+  it('recusar sem ter aceitado antes não recarrega', () => {
+    montar();
+    const recarregar = vi.fn();
+    iniciarConsentimento(document, recarregar);
+    (document.querySelector('[data-escolha="recusar"]') as HTMLButtonElement).click();
+    expect(recarregar).not.toHaveBeenCalled();
   });
 });

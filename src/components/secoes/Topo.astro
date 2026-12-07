@@ -3,6 +3,7 @@
 import BotaoCta from '../BotaoCta.astro';
 import Etiqueta from '../Etiqueta.astro';
 import SetaFundo from '../SetaFundo.astro';
+import LinkSuporte from '../LinkSuporte.astro';
 
 interface Mensagem { de: 'cliente' | 'clinica'; texto: string; hora: string }
 interface Props {
@@ -29,7 +30,10 @@ const p = Astro.props;
       <p class="sub">{p.subtitulo}</p>
       <div class="acoes">
         <BotaoCta href={p.cadastroUrl} local="topo" />
-        <p class="condicao">{p.condicao}</p>
+        <div class="condicao-linha">
+          <p class="condicao">{p.condicao}</p>
+          <LinkSuporte local="topo" tom="escuro" />
+        </div>
         {p.linkDemo && <a class="link-demo" href="#demo" data-evento="demo_link_topo">{p.linkDemo}</a>}
       </div>
     </div>
@@ -80,6 +84,7 @@ const p = Astro.props;
   .destaque { color: var(--dr-coral); }
   .sub { font-size: clamp(18px, 1.7vw, 21px); line-height: 1.5; color: var(--dr-apoio-escuro); max-width: 540px; }
   .acoes { display: flex; flex-direction: column; gap: 14px; align-items: flex-start; }
+  .condicao-linha { display: flex; flex-wrap: wrap; align-items: center; column-gap: 12px; }
   .condicao { font-size: 14px; line-height: 20px; color: var(--dr-apoio-escuro); }
   .link-demo {
     font-size: 16px; line-height: 24px; font-weight: 600; color: var(--dr-areia);

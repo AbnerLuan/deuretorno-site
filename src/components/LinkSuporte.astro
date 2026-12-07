@@ -1,0 +1,37 @@
+---
+/**
+ * Link para o WhatsApp de suporte (o mesmo do painel), ao lado de "Cancela com uma mensagem" e no rodapé.
+ * Sem número em site.empresa.whatsappSuporte, não renderiza nada.
+ */
+import { site } from '../config';
+import { linkWhatsApp } from '../lib/links';
+
+interface Props {
+  /** Onde está o link: vai no evento de medição (suporte_whatsapp_clique). */
+  local: string;
+  texto?: string;
+  /** escuro: fundo petróleo; claro: fundo branco ou areia; coral: fundo coral. */
+  tom?: 'escuro' | 'claro' | 'coral';
+  /** Padrão: site.empresa.whatsappSuporte. */
+  numero?: string;
+}
+const { local, texto = 'Falar no WhatsApp', tom = 'claro', numero = site.empresa.whatsappSuporte } = Astro.props;
+const href = linkWhatsApp(numero, '');
+---
+{href && (
+  <a class:list={['suporte', `suporte-${tom}`]} href={href} target="_blank" rel="noopener" data-evento="suporte_whatsapp_clique" data-local={local} data-suporte>
+    {texto}<span class="visualmente-oculto"> (abre o WhatsApp)</span>
+  </a>
+)}
+
+<style>
+  .suporte {
+    font-size: 14px; line-height: 20px; font-weight: 600;
+    text-decoration: underline; text-underline-offset: 3px;
+    display: inline-flex; align-items: center; min-height: 44px;
+  }
+  .suporte:hover { text-decoration-thickness: 2px; }
+  .suporte-escuro, .suporte-escuro:hover { color: var(--dr-areia); }
+  .suporte-claro, .suporte-claro:hover { color: var(--dr-petroleo); }
+  .suporte-coral, .suporte-coral:hover { color: var(--dr-petroleo); }
+</style>
