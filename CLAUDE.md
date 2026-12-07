@@ -37,6 +37,9 @@ npm run build:lancamento   # recusa se faltar algo obrigatório para publicar
 ```
 Testes nunca falam com rede ou serviços reais. Nunca enviar mensagem de WhatsApp de verdade (o número da demonstração só vira link).
 
+## Esteira
+`.github/workflows/ci.yml` roda `npm ci`, build, `npm test` e `npm run test:e2e` em todo PR e na `main`. Tudo chega à `main` por PR com a esteira verde (o push direto na `main` é bloqueado). A esteira não publica.
+
 ## Publicação
 Só no lançamento, pelo dono: `deploy/checklist-publicacao.md` e `deploy/publicar.sh`. O bloco do Caddy é `deploy/deuretorno.caddy` (vai para `/opt/caddy-sites/` da VPS). Nunca push forçado nem direto na `main`.
 

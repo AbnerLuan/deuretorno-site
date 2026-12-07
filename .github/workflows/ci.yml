@@ -1,0 +1,43 @@
+# Esteira do site: build (com verificação do HTML), testes de unidade e de ponta a ponta.
+# Roda em todo PR e em todo push na main. Não publica nada: a publicação é manual (deploy/publicar.sh).
+name: Esteira
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: esteira-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Build e verificação do HTML
+        run: npm run build
+      - name: Testes de unidade e componentes
+        run: npm test
+      # O Playwright usa o Chrome instalado (channel: chrome); o ubuntu-latest já traz o Chrome.
+      - name: Chrome instalado
+        run: google-chrome --version
+      - name: Testes de ponta a ponta
+        run: npm run test:e2e
+      - name: Rastro dos testes que falharam
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rastro-playwright
+          path: test-results/
+          retention-days: 7
