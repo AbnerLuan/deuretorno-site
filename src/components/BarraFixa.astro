@@ -1,0 +1,24 @@
+---
+/** Barra fixa com o botão, só no celular (até 720 px). */
+import BotaoCta from './BotaoCta.astro';
+interface Props { cadastroUrl: string; texto: string; botao: string }
+const { cadastroUrl, texto, botao } = Astro.props;
+---
+<div class="barra-fixa escuro" data-barra-fixa>
+  <p class="texto">{texto}</p>
+  <BotaoCta href={cadastroUrl} local="barra_fixa" texto={botao} tamanho="barra" />
+</div>
+
+<style>
+  .barra-fixa { display: none; }
+  @media (max-width: 720px) {
+    :global(body) { --barra-fixa: calc(69px + env(safe-area-inset-bottom, 0px)); }
+    .barra-fixa {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 10;
+      background: var(--dr-petroleo); border-top: 1px solid var(--dr-petroleo-linha);
+      padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px));
+    }
+  }
+  .texto { font-size: 13px; line-height: 18px; color: var(--dr-apoio-escuro); }
+</style>

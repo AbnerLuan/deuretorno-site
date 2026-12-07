@@ -1,0 +1,43 @@
+---
+/**
+ * Botão da ação única da página: "Testar 30 dias grátis", levando ao cadastro.
+ * `local` identifica o botão na medição (evento cta_clique) e no parâmetro "origem" do cadastro.
+ */
+import Seta from './Seta.astro';
+
+interface Props {
+  href: string;
+  local: string;
+  texto?: string;
+  variante?: 'coral' | 'petroleo' | 'areia';
+  tamanho?: 'grande' | 'cabecalho' | 'barra';
+  seta?: boolean;
+}
+const { href, local, texto = 'Testar 30 dias grátis', variante = 'coral', tamanho = 'grande', seta = tamanho === 'grande' } = Astro.props;
+---
+<a class:list={['botao', `botao-${variante}`, `botao-${tamanho}`]} href={href} data-cta={local} data-cadastro>
+  {texto}{seta && <Seta />}
+</a>
+
+<style>
+  .botao {
+    font-family: var(--fonte-texto);
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    border-radius: var(--raio-pilula);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: transform .15s ease, filter .15s ease;
+  }
+  .botao:hover { filter: brightness(1.04); transform: translateY(-1px); }
+  @media (prefers-reduced-motion: reduce) { .botao, .botao:hover { transition: none; transform: none; } }
+  .botao-coral, .botao-coral:hover { background: var(--dr-coral); color: var(--dr-petroleo); }
+  .botao-petroleo, .botao-petroleo:hover { background: var(--dr-petroleo); color: var(--dr-areia); }
+  .botao-areia, .botao-areia:hover { background: var(--dr-areia); color: var(--dr-petroleo); }
+  .botao-grande { font-size: 18px; line-height: 24px; height: 60px; padding: 0 30px; }
+  .botao-cabecalho { font-size: 15px; line-height: 20px; font-weight: 600; height: 44px; padding: 0 20px; }
+  .botao-barra { font-size: 16px; line-height: 22px; height: 48px; padding: 0 22px; }
+</style>

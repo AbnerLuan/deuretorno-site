@@ -1,0 +1,8 @@
+---
+/** Logo do kit (arquivo SVG com o nome desenhado; manual §2: não redigitar). */
+interface Props { variante?: 'negativo' | 'cor'; altura?: number }
+const { variante = 'negativo', altura = 27 } = Astro.props;
+// Proporção do arquivo do kit: 7209 x 1200.
+const largura = Math.round((altura * 7209) / 1200);
+---
+<img src={`/marca/deu-retorno-logo-horizontal-${variante}.svg`} width={largura} height={altura} alt="Deu Retorno" decoding="async" />

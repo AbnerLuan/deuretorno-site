@@ -1,0 +1,93 @@
+---
+/**
+ * Demonstração: conversar no WhatsApp (botão + QR) e/ou vídeo de 60 s.
+ * Cada cartão só aparece se estiver configurado; sem nenhum, a página não renderiza esta seção.
+ */
+import type { ImageMetadata } from 'astro';
+import { Picture } from 'astro:assets';
+import CabecalhoSecao from '../CabecalhoSecao.astro';
+import Seta from '../Seta.astro';
+
+interface Props {
+  rotulo: string;
+  titulo: string;
+  texto: string;
+  whatsapp?: { titulo: string; texto: string; botao: string; link: string; telefone: string; qrSvg: string } | null;
+  video?: { titulo: string; texto: string; arquivo: string; legenda: string; capa?: ImageMetadata; capaAlt: string } | null;
+}
+const { rotulo, titulo, texto, whatsapp, video } = Astro.props;
+---
+<section id="demo" class="demo escuro" aria-labelledby="titulo-demo">
+  <div class="container secao">
+    <CabecalhoSecao rotulo={rotulo} titulo={titulo} texto={texto} id="titulo-demo" />
+    <div class="grade" style="--min:340px">
+      {whatsapp && (
+        <div class="cartao-demo" data-cartao="whatsapp">
+          <div class="cab">
+            <h3 class="titulo-demo">{whatsapp.titulo}</h3>
+            <p class="texto-apoio">{whatsapp.texto}</p>
+          </div>
+          <div class="acao">
+            <div class="qr" role="img" aria-label="Código QR que abre a conversa de demonstração no WhatsApp" set:html={whatsapp.qrSvg} />
+            <a class="botao-demo" href={whatsapp.link} target="_blank" rel="noopener" data-evento="demo_whatsapp_clique">
+              {whatsapp.botao}<Seta />
+              <span class="visualmente-oculto"> (abre o WhatsApp)</span>
+            </a>
+          </div>
+          <p class="numero tabular">{whatsapp.telefone}</p>
+        </div>
+      )}
+      {video && (
+        <div class="cartao-demo" data-cartao="video">
+          <div class="cab">
+            <h3 class="titulo-demo">{video.titulo}</h3>
+            <p class="texto-apoio">{video.texto}</p>
+          </div>
+          <div class="video-area" data-video-area>
+            <button type="button" class="capa" data-video={video.arquivo} data-legenda={video.legenda} aria-label={`Tocar o vídeo: ${video.capaAlt}`}>
+              {video.capa
+                ? <Picture src={video.capa} formats={['avif', 'webp']} widths={[480, 960]} sizes="(max-width: 720px) 100vw, 540px" alt="" class="capa-img" loading="lazy" decoding="async" />
+                : <span class="capa-vazia" aria-hidden="true"></span>}
+              <span class="play" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#0F2A30"></path></svg></span>
+            </button>
+          </div>
+        </div>
+      )}
+    </div>
+  </div>
+</section>
+
+<script>
+  import { iniciarVideos } from '../../scripts/video';
+  iniciarVideos(document);
+</script>
+
+<style>
+  .demo { background: var(--dr-petroleo); }
+  .cartao-demo {
+    background: var(--dr-petroleo-800); border: 1px solid var(--dr-petroleo-linha); border-radius: var(--raio-bloco);
+    padding: clamp(24px, 3vw, 36px); display: flex; flex-direction: column; gap: 20px; justify-content: space-between;
+  }
+  .cab { display: flex; flex-direction: column; gap: 10px; }
+  .titulo-demo { font-family: var(--fonte-titulo); font-size: 24px; line-height: 1.2; font-weight: 700; letter-spacing: -0.02em; color: var(--dr-areia); }
+  .acao { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
+  .qr { width: 132px; height: 132px; flex: none; background: var(--dr-branco); border-radius: 20px; padding: 10px; }
+  .qr :global(svg) { width: 100%; height: 100%; }
+  .botao-demo {
+    font-size: 17px; line-height: 24px; font-weight: 700;
+    display: inline-flex; align-items: center; gap: 10px; min-height: 56px; padding: 0 26px;
+    border-radius: var(--raio-pilula); background: var(--dr-areia); color: var(--dr-petroleo); text-decoration: none;
+  }
+  .botao-demo:hover { color: var(--dr-petroleo); filter: brightness(1.03); }
+  .numero { font-size: 14px; line-height: 20px; color: var(--dr-apoio-escuro-2); }
+  .video-area { position: relative; border-radius: 20px; overflow: hidden; aspect-ratio: 16 / 9; background: var(--dr-petroleo); }
+  .capa { all: unset; cursor: pointer; display: block; position: absolute; inset: 0; }
+  .capa:focus-visible { outline: 3px solid var(--dr-coral); outline-offset: -3px; }
+  .capa :global(.capa-img), .capa :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .capa-vazia { position: absolute; inset: 0; background: var(--dr-petroleo); }
+  .play {
+    position: absolute; left: 20px; bottom: 20px; width: 56px; height: 56px; border-radius: 50%;
+    background: var(--dr-coral); display: flex; align-items: center; justify-content: center;
+  }
+  .video-area :global(video) { width: 100%; height: 100%; background: #000; }
+</style>

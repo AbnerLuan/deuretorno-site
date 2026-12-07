@@ -1,0 +1,79 @@
+# Pendências e decisões — site Deu Retorno
+
+Atualizado em 23/11/2026. O dono autorizou seguir sem perguntar ("decida e documente"); tudo o que foi decidido está aqui para revisão. Itens marcados **[dono]** precisam de resposta antes do lançamento.
+
+## 1. Contradições encontradas (página × plano × produto)
+
+| # | O que a página diz | O que os documentos dizem | O que fiz | Recomendação |
+|---|---|---|---|---|
+| C1 **[dono]** | "O horário entra na agenda da clínica. O seu sistema continua o mesmo." e, nas perguntas, "Sua agenda continua a mesma." | Plano §2 (Agenda): "Google Agenda primeiro. Clínica que já usa agenda de sistema: **só pré-agendamento com aviso**." | Mantive o texto aprovado. | Para quem usa sistema próprio, a avaliação não entra sozinha na agenda. Sugestão: "Com Google Agenda, o horário entra direto. Se a clínica usa outro sistema, a avaliação chega pré-marcada para a recepção confirmar." |
+| C2 **[dono]** | Cartão do plano mostra o anual (12x de R$ 237 ou R$ 2.673). | Playbook §3: "Empurrar o anual: oferecer **só no dia 20 do teste**, junto com o relatório." | Mantive (os valores batem com o playbook: R$ 2.844 em 12x = R$ 237; R$ 2.673 à vista). | Decidir se o anual fica na página. Se ficar, o playbook deve mudar. |
+| C3 **[dono]** | Só cartão: "Pede cartão, mas só cobra no dia 31." | Plano §2 e playbook §1: alternativa de **Pix de R$ 97** abatido da 1ª mensalidade. Ferramenta §4.3: "Pix e boleto só no anual". | Página segue a ferramenta (só cartão). | Alinhar plano/playbook com a ferramenta, ou incluir o Pix de ativação na página e no cadastro. |
+| C4 **[dono]** | Passo 1: cadastro + cartão; passo 2: formulário. | Ferramenta §4.2: cadastro → **formulário** → cartão → aguardando ativação. | Mantive a ordem da página. | Alinhar a ordem com o que o cadastro fizer. E definir **quando começam os 30 dias**: se for no cadastro do cartão e a ativação esperar até uma semana ("5 por semana"), a cliente perde dias de teste. Recomendo contar a partir da ativação. |
+| C5 **[dono]** | "A IA não registra histórico de saúde." | Ferramenta: as conversas ficam guardadas; se a cliente contar algo de saúde, fica no histórico da conversa. | Mantive. | Confirmar com o produto. Se não houver filtro, trocar por "A IA não pede nem orienta sobre saúde". |
+| C6 | Subtítulo: "Até às 21h de sábado." | — | Mantive. | Pode ser lido como "só até as 21h", contra o "24 horas" da faixa de fatos. Sugestão: "Mesmo às 21h de um sábado." |
+| C7 | "Até 3.000 respostas da IA por mês." | Playbook: franquia de 3.000 e **excedente em pacotes**. | Página igual à referência; o excedente está no rascunho dos termos. | Ok assim, se os termos finais mantiverem o excedente. |
+
+## 2. Diferenças da referência (decididas por regra da marca)
+
+| # | Diferença | Por quê |
+|---|---|---|
+| R1 | Texto "Conversa de exemplo" abaixo da conversa do topo. | Manual §5: conversa com nome ("Marina") vai marcada como exemplo. |
+| R2 | Relatório: "Sua clínica" no lugar de "[Logo e nome da sua clínica]"; quadrado do logo sem tracejado. | Nunca publicar colchetes; tracejado é marca de espaço reservado. Selo "Exemplo ilustrativo" mantido. |
+| R3 | Logo é o arquivo SVG do kit (`<img>`), não texto digitado em Sora. | Manual §2: o nome no logo é desenho; não se redigita. Visual igual. |
+| R4 | Botões apontam para o cadastro (na referência, `#teste`). | Pedido: uma ação só, levando ao cadastro. |
+| R5 | Link "Ver funcionando no WhatsApp" só aparece com número de demonstração. | Sem número, o link levaria a lugar nenhum. |
+| R6 | Barra do celular é `position: fixed`, com espaço no fim da página. | Na referência ela é `sticky` no fim do documento; `fixed` garante que apareça sempre e não cubra o rodapé. |
+| R7 | Sanfonas: espaçamento dentro do `<summary>`. | O cartão inteiro vira área de toque (≥ 44 px) e a altura fica igual à referência. |
+| R8 | Rodapé: sem razão social, mostra "© ano Deu Retorno"; links com 44 px de altura. | Configuração vazia some; alvo de toque. |
+| R9 | Cartão "Quem atende você" sozinho ocupa a largura toda enquanto não houver depoimento. | Consequência de esconder o depoimento. |
+| R10 | Cartão do depoimento foi desenhado por mim (citação em Sora 600, nome, clínica, nº do relatório). | A referência só tinha o espaço reservado. **[dono]** aprovar quando houver depoimento. |
+| R11 | Página 404 com a marca. | Não existia; o Caddy precisa de uma. |
+
+## 3. Decisões técnicas
+
+| # | Decisão | Alternativa descartada |
+|---|---|---|
+| T1 | **Astro 7** (estático). Componentes reaproveitados entre nichos; texto de cada nicho em `src/conteudo/<nicho>.ts`. | HTML puro: copiaria cabeçalho/rodapé/seções em cada página ou exigiria gerador próprio. |
+| T2 | Fontes: subconjunto latino dos woff2 do kit (857 KB → 111 KB), gerado por `scripts/subset-fontes.py`. | Usar os woff2 inteiros (Inter tem 140 KB por peso). |
+| T3 | Medição: **Umami** na própria VPS, em `metricas.deuretorno.com.br` (sem cookies, sem aviso de consentimento, dados ficam conosco). Já previsto no CSP do Caddy. | Plausible Cloud (pago, simples, também sem cookies) é a alternativa se não quiser manter o Umami. Google Analytics: cookies e consentimento. |
+| T4 | Pixel da Meta pronto e desligado; ligado, só carrega após "Aceitar". | — |
+| T5 | Vídeo hospedado no próprio site (MP4 + legenda `.vtt` + capa AVIF/WebP), criado só no clique. | YouTube: cookies de terceiros e ~500 KB de JS. |
+| T6 | QR gerado no build a partir do número (biblioteca `qrcode` só no build; nada no navegador). | Imagem de QR enviada à mão: duas fontes de verdade. |
+| T7 | Deploy: pasta `/opt/caddy-sites/deuretorno/` + `/opt/caddy-sites/deuretorno.caddy`, no padrão de sites de outros projetos do Caddy do `assistente-java`; troca de pasta atômica, uma versão anterior guardada. | Novo container: desnecessário para arquivos estáticos. |
+| T8 | `/` redireciona (302) para `/estetica/` até existir a página inicial. | — |
+| T9 | Imagem de compartilhamento: a do kit (`og-image-1200x630.png`, "Atendimento que dá retorno."). | **[dono]** opcional: uma versão específica de estética. |
+
+## 4. O que falta para ir ao ar (de `pagina-de-venda-estetica.md` §5)
+
+Ver `deploy/checklist-publicacao.md`. `npm run build:lancamento` recusa publicar enquanto faltar o obrigatório.
+
+## 5. Git
+
+Repositório local, sem remoto. A entrega está na branch `feat/01-lp-estetica`; a `main` só tem o commit inicial. **[dono]** criar o repositório no GitHub (sugestão: `AbnerLuan/deuretorno-site`, privado) para abrir o PR.
+
+## 6. Revisão (agente revisor, 23/11)
+
+Corrigido: caminho do compose no `publicar.sh` (é `deploy/vps/docker-compose.yml` com `--project-directory`); `</dev/null` nos comandos do docker dentro do script remoto; script do consentimento saía embutido no HTML e seria bloqueado pela CSP (agora nenhum script é embutido e o `verificar-dist` reprova se houver); `sitemap.xml` só é gerado com `indexar` ligado; link "Saiba mais" com 44 px; `--voltar` restaura também o `.caddy`; Lighthouse reprova abaixo de 90 ou LCP ≥ 2,5 s. Testes novos: QR gerado do mesmo número e o ramo com indexação ligada.
+
+## 7. Prévia no ar antes do lançamento (decisão do dono, 23/11)
+
+O dono decidiu publicar já em deuretorno.com.br e deuretorno.com: **fora do Google** (noindex + robots), **botões mantidos no endereço do cadastro** (que ainda não existe: quem clicar verá erro até o lançamento), termos e privacidade em RASCUNHO, sem razão social e CNPJ. Publicação com `./deploy/publicar.sh --previa`. Risco registrado: oferta com preço sem identificação da empresa (Decreto 7.962/2013) enquanto não houver CNPJ.
+
+**Atualização 23/11, ~22h:** no ar em https://deuretorno.com (Cloudflare, nuvem cinza; certificado Let's Encrypt). Enquanto o Registro.br não libera o DNS do .com.br, está ativo o `deploy/deuretorno-temporario-com.caddy` (página servida no .com e no .com.br; os www levam ao .com com 302). **Quando `deuretorno.com.br` resolver para 76.13.237.79:** criar os registros A (raiz e www) no Registro.br, voltar o `/opt/caddy-sites/deuretorno.caddy` para `deploy/deuretorno.caddy` (validate + reload, combinando a janela com a sessão do assistente-java) e apagar o arquivo temporário. Cópia do definitivo na VPS: `/tmp/deuretorno-final.caddy`.
+
+## 8. Mudança de texto pedida pelo dono (23/11)
+
+"Quem atende você": atendimento para todo o Brasil (foco em Ponta Grossa) e sem o nome da Ju. Título "Gente de verdade, não uma central."; cartão "Você fala com a nossa equipe — A gente configura a sua clínica, acompanha a primeira semana e responde no WhatsApp quando você precisar. Somos de Ponta Grossa (PR) e atendemos clínicas de todo o Brasil, tudo a distância." Cartão do vídeo: "Uma conversa completa, do começo ao fim." Campo da foto virou `equipe.foto`. O cofre (pagina-de-venda-estetica.md e a referência v3) ainda tem o texto antigo.
+Também a pedido do dono: retirada a pergunta "O WhatsApp já não tem uma IA de graça?" e "Meu número pode ser bloqueado?" (ficam 5 perguntas). Atenção: a voz da marca pede falar dos riscos da conexão antes de perguntarem; o risco segue nos termos (seção 5) e deve constar no aceite do cadastro.
+Também a pedido do dono: o topo não mostra mais "Pede cartão, mas só cobra no dia 31." (fica "Cancela com uma mensagem, sem multa."). O cartão continua dito no plano, no fechamento, na barra do celular e na 1ª pergunta.
+
+## 9. Termos da LP = versão 1 do app (decisão do dono, 28/11)
+
+Os 6 documentos jurídicos da LP são os mesmos textos aprovados que o app usa no cadastro (versão 1); o rascunho escrito à mão saiu.
+- Fonte: `assistente-java/src/main/resources/termos/<codigo>/1.md` + `manifesto.json` (branch `spec-x-sem-admin-password` na cópia usada). Cópia em `src/termos/`, origem em `src/termos/origem.json`.
+- Sincronização: `npm run termos -- <caminho do assistente-java>` (ou `TERMOS_ORIGEM`). Quando o app mudar o texto, rodar o script, `npm test` e `npm run build`. Nunca editar `src/termos/*.md` à mão.
+- Páginas: `/termos/` (Termos de uso + lista dos outros), `/privacidade/`, `/termos/<codigo>/` para contrato, tratamento de dados, termo do teste e termo de risco. A faixa RASCUNHO e o noindex continuam por `site.juridico.rascunho` (valor não mudou).
+- Render no build, sem JS: a nota interna sai; `[[Nome]]` vira link; `[A CONFIRMAR: ...]` sai da página pública e é listado em `docs/termos-marcadores-removidos.md` (gerado pelo script, conferido por teste). `verificar-dist` reprova se algum chegar ao `dist/`.
+- Dados da empresa que o texto do app deixa entre colchetes (`[RAZÃO SOCIAL]`, `[CNPJ]`, `[E-MAIL]`...) saem de `site.empresa`; o que a configuração não tem (endereço, telefone, encarregado, nome) e os campos vazios aparecem como "(a informar)". **[dono]** preencher antes de tirar o RASCUNHO; endereço, telefone e encarregado ainda não têm campo em `src/config.ts`.
+- **[dono]** os `[A CONFIRMAR]` precisam de resposta no app (não aqui); o caso mais visível é o prazo de apagar conversas (Acordo de tratamento de dados 9.1), que sem o marcador ficou "(a informar)".

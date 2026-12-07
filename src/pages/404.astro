@@ -1,0 +1,24 @@
+---
+/** Página não encontrada (o Caddy serve com status 404). */
+import Base from '../layouts/Base.astro';
+import Logo from '../components/Logo.astro';
+import Rodape from '../components/Rodape.astro';
+---
+<Base titulo="Página não encontrada · Deu Retorno" descricao="Esta página não existe. Veja o atendimento com IA no WhatsApp da Deu Retorno para clínicas de estética." semIndexar>
+  <header class="cab escuro"><div class="container linha"><a href="/" class="logo" aria-label="Deu Retorno, página inicial"><Logo altura={24} /></a></div></header>
+  <main id="conteudo" class="container doc">
+    <h1>Esta página não existe.</h1>
+    <p>O endereço pode ter mudado. <a href="/estetica/">Ver a Deu Retorno para clínicas de estética</a>.</p>
+  </main>
+  <Rodape />
+</Base>
+
+<style>
+  .cab { background: var(--dr-petroleo); }
+  .linha { padding-top: 20px; padding-bottom: 20px; }
+  .logo { display: inline-flex; min-height: 44px; align-items: center; }
+  .doc { padding-top: 80px; padding-bottom: 120px; display: flex; flex-direction: column; gap: 16px; }
+  h1 { font-family: var(--fonte-titulo); font-weight: 800; font-size: clamp(32px, 5vw, 56px); line-height: 1.04; letter-spacing: -0.035em; }
+  p { font-size: 18px; line-height: 28px; color: var(--dr-cinza-petroleo); }
+  a { display: inline-flex; min-height: 44px; align-items: center; }
+</style>

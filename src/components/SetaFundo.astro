@@ -1,0 +1,6 @@
+---
+/** A seta grande de fundo (manual §5), um tom acima do fundo. */
+interface Props { cor: string; class?: string }
+const { cor, class: classe } = Astro.props;
+---
+<svg class={classe} viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M28 20 17 31l11 11M18 31h19a11 11 0 0 1 11 11v3" fill="none" stroke={cor} stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>

@@ -1,0 +1,48 @@
+# TEMPORÁRIO (23/11/2026, pedido do dono): enquanto o DNS do .com.br não sai no Registro.br, a página é servida
+# também em deuretorno.com e os www levam para o .com. Voltar para deploy/deuretorno.caddy quando o .com.br resolver.
+#
+# Site Deu Retorno (deuretorno.com.br) — PREPARADO, NÃO PUBLICADO. Publicar só no lançamento (deploy/checklist-publicacao.md).
+#
+# Na VPS, este arquivo vai para /opt/caddy-sites/deuretorno.caddy e os arquivos do site para /opt/caddy-sites/deuretorno/.
+# O Caddy do assistente-java monta /opt/caddy-sites em /etc/caddy/sites (só leitura) e importa /etc/caddy/sites/*.caddy.
+# Antes do reload, sempre: caddy validate (um site quebrado impediria o Caddy de subir e derrubaria os outros sites).
+
+deuretorno.com.br, deuretorno.com {
+	root * /etc/caddy/sites/deuretorno
+	encode zstd gzip
+
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Permissions-Policy "camera=(), microphone=(), geolocation=(), interest-cohort=()"
+		# Umami em metricas.deuretorno.com.br; Meta só é chamada se o pixel for ligado e a pessoa aceitar.
+		Content-Security-Policy "default-src 'self'; script-src 'self' https://metricas.deuretorno.com.br https://connect.facebook.net; connect-src 'self' https://metricas.deuretorno.com.br https://www.facebook.com https://connect.facebook.net; img-src 'self' data: https://www.facebook.com; style-src 'self' 'unsafe-inline'; font-src 'self'; media-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'"
+		-Server
+	}
+
+	# Arquivos com hash no nome (JS, imagens geradas) e fontes: cache de 1 ano.
+	@imutaveis path /_astro/* /fontes/*
+	header @imutaveis Cache-Control "public, max-age=31536000, immutable"
+	# Páginas: sempre conferir se mudou (a publicação aparece na hora).
+	@paginas path / *.html */
+	header @paginas Cache-Control "public, max-age=0, must-revalidate"
+	# Ícones, logos, vídeo e imagem de compartilhamento: 1 dia.
+	@estaticos path /marca/* /video/* /favicon.* /apple-touch-icon.png /icon-*.png /site.webmanifest
+	header @estaticos Cache-Control "public, max-age=86400"
+
+	# Enquanto não houver página inicial, a raiz leva à página de estética.
+	redir / /estetica/ 302
+
+	file_server
+
+	handle_errors 404 {
+		rewrite * /404.html
+		file_server
+	}
+}
+
+www.deuretorno.com.br, www.deuretorno.com {
+	# 302 (temporário), para o navegador não guardar o destino provisório.
+	redir https://deuretorno.com{uri} 302
+}

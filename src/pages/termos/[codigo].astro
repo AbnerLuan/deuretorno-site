@@ -1,0 +1,17 @@
+---
+/** Demais documentos do app (contrato, tratamento de dados, termo do teste, termo de risco): /termos/<codigo>/. */
+import type { GetStaticPaths } from 'astro';
+import Juridico from '../../layouts/Juridico.astro';
+import { carregarDocumentos, dadosDaEmpresa, type Documento } from '../../lib/termos';
+
+export const getStaticPaths: GetStaticPaths = () =>
+  carregarDocumentos(dadosDaEmpresa())
+    .filter((d) => d.codigo !== 'termos-de-uso' && d.codigo !== 'privacidade')
+    .map((d) => ({ params: { codigo: d.codigo }, props: { doc: d } }));
+
+const { doc } = Astro.props as { doc: Documento };
+---
+<Juridico titulo={doc.titulo} descricao={`${doc.titulo}: documento que faz parte da contratação do serviço de atendimento com IA da Deu Retorno.`}>
+  <Fragment set:html={doc.html} />
+  <p><a href="/termos/">Termos de uso e demais documentos</a></p>
+</Juridico>

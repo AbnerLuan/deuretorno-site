@@ -1,0 +1,41 @@
+---
+/** Como funciona: 4 passos + faixa do limite semanal (escassez verdadeira). */
+import CabecalhoSecao from '../CabecalhoSecao.astro';
+
+interface Props {
+  rotulo: string;
+  titulo: string;
+  texto: string;
+  passos: { titulo: string; texto: string }[];
+  limite: { numero: string; texto: string };
+}
+const { rotulo, titulo, texto, passos, limite } = Astro.props;
+---
+<section class="container secao" aria-labelledby="titulo-como">
+  <CabecalhoSecao rotulo={rotulo} titulo={titulo} texto={texto} id="titulo-como" />
+  <ol class="passos">
+    {passos.map((p, i) => (
+      <li class="passo">
+        <span class="numero" aria-hidden="true">{i + 1}</span>
+        <h3 class="titulo-cartao"><span class="visualmente-oculto">Passo {i + 1}: </span>{p.titulo}</h3>
+        <p class="texto-apoio">{p.texto}</p>
+      </li>
+    ))}
+  </ol>
+  <div class="limite">
+    <p class="numero-limite">{limite.numero}</p>
+    <p class="texto-limite">{limite.texto}</p>
+  </div>
+</section>
+
+<style>
+  .passos {
+    list-style: none; margin: 0; padding: 0;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 28px;
+  }
+  .passo { display: flex; flex-direction: column; gap: 12px; padding-top: 24px; border-top: 3px solid var(--dr-petroleo); }
+  .numero { font-family: var(--fonte-titulo); font-size: 64px; line-height: 64px; font-weight: 800; letter-spacing: -0.04em; color: var(--dr-coral); }
+  .limite { background: var(--dr-coral-100); border-radius: 20px; padding: 18px 22px; display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+  .numero-limite { font-family: var(--fonte-titulo); font-size: 28px; line-height: 32px; font-weight: 800; letter-spacing: -0.03em; color: var(--dr-coral-texto); }
+  .texto-limite { font-size: 16px; line-height: 24px; color: var(--dr-petroleo); flex: 1 1 320px; }
+</style>

@@ -1,0 +1,10 @@
+---
+/** Política de privacidade (versão 1 do app, copiada por `npm run termos`). RASCUNHO via site.juridico.rascunho. */
+import Juridico from '../../layouts/Juridico.astro';
+import { carregarDocumentos, dadosDaEmpresa } from '../../lib/termos';
+const doc = carregarDocumentos(dadosDaEmpresa()).find((d) => d.codigo === 'privacidade')!;
+---
+<Juridico titulo={doc.titulo} descricao="Como a Deu Retorno trata dados pessoais no site e no serviço de atendimento com IA no WhatsApp.">
+  <Fragment set:html={doc.html} />
+  <p><a href="/termos/">Termos de uso e demais documentos</a></p>
+</Juridico>

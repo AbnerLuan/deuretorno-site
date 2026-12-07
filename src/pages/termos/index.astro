@@ -1,0 +1,15 @@
+---
+/** Termos de uso (versão 1 do app, copiada por `npm run termos`) + lista dos demais documentos. RASCUNHO via site.juridico.rascunho. */
+import Juridico from '../../layouts/Juridico.astro';
+import { carregarDocumentos, dadosDaEmpresa } from '../../lib/termos';
+const docs = carregarDocumentos(dadosDaEmpresa());
+const termos = docs.find((d) => d.codigo === 'termos-de-uso')!;
+const outros = docs.filter((d) => d.codigo !== 'termos-de-uso');
+---
+<Juridico titulo={termos.titulo} descricao="Condições de uso do site, do painel e do serviço de atendimento com IA da Deu Retorno.">
+  <Fragment set:html={termos.html} />
+  <h2>Outros documentos</h2>
+  <ul class="outros">
+    {outros.map((d) => <li><a href={d.caminho}>{d.titulo}</a></li>)}
+  </ul>
+</Juridico>

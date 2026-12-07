@@ -1,0 +1,72 @@
+---
+/**
+ * Layout base: <head> com SEO, fontes do próprio site, ícones, dados estruturados,
+ * medição (Umami, sem cookies) e pixel da Meta (só com consentimento, desligado por padrão).
+ */
+import '../styles/global.css';
+import { site } from '../config';
+import Consentimento from '../components/Consentimento.astro';
+
+interface Props {
+  titulo: string;
+  descricao: string;
+  imagem?: string;
+  /** Força noindex (ex.: páginas em rascunho), mesmo com site.indexar ligado. */
+  semIndexar?: boolean;
+  jsonLd?: Record<string, unknown>[];
+}
+const { titulo, descricao, imagem = '/marca/og-deu-retorno-1200x630.png', semIndexar = false, jsonLd = [] } = Astro.props;
+const canonica = new URL(Astro.url.pathname, site.dominio).toString();
+const imagemAbsoluta = new URL(imagem, site.dominio).toString();
+const indexar = site.indexar && !semIndexar;
+const { medicao } = site;
+const umami = medicao.provedor === 'umami' && medicao.umami.scriptUrl && medicao.umami.websiteId ? medicao.umami : null;
+const pixel = medicao.metaPixel.ligado && /^\d+$/.test(medicao.metaPixel.id) ? medicao.metaPixel.id : '';
+// JSON-LD seguro dentro de <script>: escapa "<".
+const ld = (obj: unknown) => JSON.stringify(obj).replace(/</g, '\\u003c');
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{titulo}</title>
+    <meta name="description" content={descricao} />
+    <meta name="robots" content={indexar ? 'index, follow' : 'noindex, nofollow'} />
+    <link rel="canonical" href={canonica} />
+    <meta name="theme-color" content="#0F2A30" />
+    <meta name="format-detection" content="telephone=no" />
+
+    <link rel="preload" href="/fontes/Sora-ExtraBold.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fontes/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin />
+
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content={site.nome} />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descricao} />
+    <meta property="og:url" content={canonica} />
+    <meta property="og:image" content={imagemAbsoluta} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Deu Retorno · Atendimento que dá retorno." />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    {jsonLd.map((obj) => <script type="application/ld+json" set:html={ld(obj)} />)}
+
+    {umami && <script defer src={umami.scriptUrl} data-website-id={umami.websiteId} data-do-not-track="true" data-auto-track="true"></script>}
+  </head>
+  <body>
+    <slot />
+    {pixel && <Consentimento pixelId={pixel} />}
+    <script>
+      import { iniciarCtas } from '../scripts/ctas';
+      iniciarCtas(document);
+    </script>
+  </body>
+</html>

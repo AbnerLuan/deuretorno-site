@@ -1,0 +1,22 @@
+---
+/** Pílula com ponto colorido (manual §5). */
+type Tom = 'petroleo-800' | 'areia' | 'coral' | 'sucesso' | 'info' | 'coral-claro';
+interface Props { tom: Tom; texto: string }
+const { tom, texto } = Astro.props;
+---
+<span class:list={['etiqueta', `etiqueta-${tom}`]}><span class="ponto" aria-hidden="true"></span>{texto}</span>
+
+<style>
+  .etiqueta {
+    font-size: 14px; line-height: 20px; font-weight: 600;
+    padding: 8px 14px; border-radius: var(--raio-pilula);
+    white-space: nowrap; display: inline-flex; align-items: center; gap: 8px;
+  }
+  .ponto { width: 8px; height: 8px; border-radius: 50%; background: currentColor; flex: none; }
+  .etiqueta-petroleo-800 { background: var(--dr-petroleo-800); color: var(--dr-apoio-escuro); }
+  .etiqueta-areia { background: var(--dr-areia); color: var(--dr-petroleo); }
+  .etiqueta-coral { background: var(--dr-coral); color: var(--dr-petroleo); }
+  .etiqueta-sucesso { background: var(--dr-sucesso-fundo); color: var(--dr-sucesso-texto); }
+  .etiqueta-info { background: var(--dr-info-fundo); color: var(--dr-info-texto); }
+  .etiqueta-coral-claro { background: var(--dr-coral-100); color: var(--dr-coral-texto); }
+</style>
