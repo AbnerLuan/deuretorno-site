@@ -1,5 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { calcular, formatarNumero } from '../../src/lib/calculadora';
+import { site } from '../../src/config';
+import { formatarTelefone } from '../../src/lib/links';
 
 const CADASTRO = 'https://app.deuretorno.com.br/admin/cadastro';
 
@@ -190,6 +192,22 @@ test.describe('computador (1280 px)', () => {
     expect(topo!.y).toBe(0);
   });
 
+  test('"Pular para o conteúdo" aparece por cima do cabeçalho fixo ao receber o foco (CA01.12)', async ({ page }) => {
+    await page.goto('/estetica/');
+    await page.keyboard.press('Tab');
+    const link = page.locator('.pular-conteudo');
+    await expect(link).toBeFocused();
+    const caixa = await link.boundingBox();
+    const noCentro = await page.evaluate(({ x, y }) => document.elementFromPoint(x, y)?.closest('.pular-conteudo') !== null,
+      { x: caixa!.x + caixa!.width / 2, y: caixa!.y + caixa!.height / 2 });
+    expect(noCentro).toBe(true);
+  });
+
+  test('termos sem cabeçalho fixo não ganham folga de âncora', async ({ page }) => {
+    await page.goto('/termos/');
+    expect(await page.evaluate(() => getComputedStyle(document.documentElement).scrollPaddingTop)).toBe('auto');
+  });
+
   test('âncora não fica escondida atrás do cabeçalho fixo (CA02.7)', async ({ page }) => {
     await page.goto('/estetica/#plano');
     const cabecalho = await page.locator('[data-cabecalho]').boundingBox();
@@ -204,9 +222,9 @@ test.describe('suporte e medição (CA02.6, CA02.10)', () => {
     const links = page.locator('a[data-suporte]');
     await expect(links).toHaveCount(5);
     for (const href of await links.evaluateAll((els) => els.map((e) => (e as HTMLAnchorElement).href))) {
-      expect(href).toBe('https://wa.me/5542999332773');
+      expect(href).toBe(`https://wa.me/${site.empresa.whatsappSuporte}`);
     }
-    await expect(page.locator('footer')).toContainText('WhatsApp +55 42 99933-2773');
+    await expect(page.locator('footer')).toContainText(`WhatsApp ${formatarTelefone(site.empresa.whatsappSuporte)}`);
   });
 
   test('medição desligada: sem script de medição e sem aviso de cookies', async ({ page }) => {

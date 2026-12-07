@@ -88,7 +88,7 @@ describe('botões de cadastro (CA01.2, CA01.16)', () => {
     window.history.replaceState(null, '', '/estetica/?utm_source=meta&utm_medium=pago&utm_campaign=dez');
     w.umami = { track: vi.fn() };
     document.body.innerHTML = `<a href="https://app.deuretorno.com.br/admin/cadastro" data-cta="plano" data-cadastro>Testar</a>
-      <a href="https://wa.me/5542999332773" data-evento="suporte_whatsapp_clique" data-local="rodape">WhatsApp</a>`;
+      <a href="https://wa.me/5500000000000" data-evento="suporte_whatsapp_clique" data-local="rodape">WhatsApp</a>`;
     iniciarCtas(document);
     for (const a of document.querySelectorAll('a')) { a.addEventListener('click', (e) => e.preventDefault()); a.click(); }
     expect(w.umami.track).toHaveBeenCalledWith('cta_clique', { local: 'plano', fonte: 'meta', meio: 'pago', campanha: 'dez' });

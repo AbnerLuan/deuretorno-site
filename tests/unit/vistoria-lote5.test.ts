@@ -7,6 +7,12 @@ import QuemAtende from '../../src/components/secoes/QuemAtende.astro';
 import * as t from '../../src/conteudo/estetica';
 import { site } from '../../src/config';
 import { carregarDocumentos, dadosDaEmpresa } from '../../src/lib/termos';
+import { formatarTelefone } from '../../src/lib/links';
+
+// Contato vem da configuração; os testes não repetem o número nem o e-mail.
+const NUMERO = site.empresa.whatsappSuporte;
+const EMAIL = site.empresa.emailContato;
+const TELEFONE = formatarTelefone(NUMERO);
 
 let c: AstroContainer;
 let html = '';
@@ -15,7 +21,7 @@ beforeAll(async () => {
   html = await c.renderToString(PaginaEstetica);
 });
 
-const SUPORTE = 'href="https://wa.me/5542999332773"';
+const SUPORTE = `href="https://wa.me/${NUMERO}"`;
 const trecho = (de: string, ate: string) => html.slice(html.indexOf(de), html.indexOf(ate));
 
 describe('X17: só prometer o que roda', () => {
@@ -57,7 +63,7 @@ describe('X17: só prometer o que roda', () => {
 
 describe('X18: contato', () => {
   it('CA02.6 WhatsApp de suporte no rodapé e ao lado de cada "Cancela com uma mensagem"', () => {
-    expect(site.empresa.whatsappSuporte).toBe('5542999332773');
+    expect(NUMERO).toMatch(/^55\d{10,11}$/);
     const lugares: [string, string, string][] = [
       ['topo', 'titulo-topo', 'Em números'],
       ['plano', 'titulo-plano', 'titulo-perguntas'],
@@ -72,14 +78,14 @@ describe('X18: contato', () => {
       expect(parte, local).toContain(`data-local="${local}"`);
     }
     expect(html.match(/data-suporte/g)).toHaveLength(5);
-    expect(trecho('<footer', 'data-barra-fixa')).toContain('WhatsApp +55 42 99933-2773');
+    expect(trecho('<footer', 'data-barra-fixa')).toContain(`WhatsApp ${TELEFONE}`);
   });
 
   it('CA02.6 sem número, o link de suporte não aparece', async () => {
     const vazio = await c.renderToString(LinkSuporte, { props: { local: 'topo', numero: '' } });
     expect(vazio.trim()).toBe('');
-    const com = await c.renderToString(LinkSuporte, { props: { local: 'topo', numero: '5542999332773' } });
-    expect(com).toContain(SUPORTE);
+    const com = await c.renderToString(LinkSuporte, { props: { local: 'topo', numero: '5500000000000' } });
+    expect(com).toContain('href="https://wa.me/5500000000000"');
     expect(com).toContain('target="_blank"');
     expect(com).toContain('data-evento="suporte_whatsapp_clique"');
   });
@@ -102,13 +108,14 @@ describe('X18: contato', () => {
     const dados = dadosDaEmpresa();
     expect(dados).toEqual({
       razaoSocial: '', cnpj: '', endereco: '',
-      email: 'contato@deuretorno.com.br', encarregado: 'contato@deuretorno.com.br', telefone: '+55 42 99933-2773',
+      email: EMAIL, encarregado: EMAIL, telefone: TELEFONE,
     });
     expect(site.juridico.rascunho).toBe(true);
     const docs = carregarDocumentos(dados);
     const todos = docs.map((d) => d.html).join('\n');
-    expect(todos).toContain('contato@deuretorno.com.br');
-    expect(todos).toContain('+55 42 99933-2773');
+    expect(EMAIL).toMatch(/^[^@\s]+@[^@\s]+$/);
+    expect(todos).toContain(EMAIL);
+    expect(todos).toContain(TELEFONE);
     expect(todos).not.toMatch(/\[(E-MAIL|TELEFONE|E-MAIL DO ENCARREGADO)\]/);
     // razão social e CNPJ continuam por preencher
     expect(todos).toMatch(/CNPJ \(a informar\)/);
