@@ -90,7 +90,7 @@ Decisões tomadas por recomendação (registrar objeção, se houver):
 - Com o pixel ligado, "Cookies" no rodapé reabre o aviso; recusar depois de aceitar apaga `_fbp`/`_fbc` e recarrega a página.
 
 Pendente:
-- **[dono]** "Gente de verdade": confirmar quem aparece e mandar a foto (X18). Sem seção de depoimento (decisão 7).
+- ~~**[dono]** "Gente de verdade": confirmar quem aparece e mandar a foto (X18).~~ Fechado em 12/12: o dono decidiu manter a seção como está. Sem seção de depoimento (decisão 7).
 - **[assistente-java]** eventos "criou conta" e "confirmou e-mail" (X19) no cadastro do app, com a origem que o site repassa: `utm_*`, `fbclid`, `gclid`, `origem` (botão clicado) e `ref` (domínio de onde a pessoa veio). Sugestão de nomes no Umami: `cadastro_criado` e `email_confirmado`; no pixel, `CompleteRegistration`.
 - **[dono]** para ligar a medição: subir o Umami (a CSP do Caddy já libera `metricas.deuretorno.com.br`), preencher `site.medicao.umami` e `provedor: 'umami'`; criar o pixel e preencher `metaPixel.id` com `ligado: true`. A Política de privacidade ainda tem o marcador "[A CONFIRMAR: quais ferramentas de análise e de cookies o site usa]" (texto do app, mudar lá).
 - Razão social, CNPJ, sede, nome do encarregado e a retirada do RASCUNHO seguem para o CNPJ.
