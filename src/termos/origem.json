@@ -1,8 +1,8 @@
 {
   "aviso": "Gerado por `npm run termos`. Não editar: mude o texto no app (assistente-java) e rode o script de novo.",
   "fonte": "assistente-java/src/main/resources/termos/<codigo>/<versao>.md",
-  "branch": "spec-cn1-termos-v3",
-  "commit": "42c850fd",
+  "branch": "main",
+  "commit": "771c8e36",
   "documentos": [
     {
       "codigo": "termos-de-uso",
