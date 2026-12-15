@@ -5,6 +5,11 @@ export interface ConfigEmpresa {
   razaoSocial: string;
   /** CNPJ no formato 00.000.000/0000-00. Vazio: some do rodapé. */
   cnpj: string;
+  /** Sede em uma linha (rodapé e termos). Vazio: o rodapé mostra só a cidade. */
+  endereco: string;
+  /** CEP da sede (dados estruturados). */
+  cep: string;
+  /** "Cidade, UF" da sede. */
   cidade: string;
   /** Usuário do Instagram, sem @. */
   instagram: string;
@@ -38,9 +43,9 @@ export interface ConfigSite {
   empresa: ConfigEmpresa;
   medicao: ConfigMedicao;
   juridico: {
-    /** true enquanto os textos de termos e privacidade não forem os do advogado. */
+    /** true enquanto os textos de termos e privacidade não forem os definitivos (faixa RASCUNHO e noindex). */
     rascunho: boolean;
-    /** Data da versão em vigor (dd/mm/aaaa). */
+    /** Data da versão em vigor (dd/mm/aaaa). Exigida no lançamento; cada documento já traz a sua linha "Versão N · vigente desde". */
     versao: string;
   };
 }

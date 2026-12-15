@@ -257,16 +257,19 @@ test.describe('suporte e medição (CA02.6, CA02.10)', () => {
 
 test.describe('termos e privacidade (CA01.18)', () => {
   for (const caminho of ['/termos/', '/privacidade/', '/termos/contrato-de-servico/', '/termos/tratamento-de-dados/', '/termos/termo-do-teste/', '/termos/termo-de-risco-da-conexao/']) {
-    test(`${caminho} em RASCUNHO e noindex`, async ({ page }) => {
+    test(`${caminho} sem RASCUNHO, com CNPJ e sede (CN6) e noindex enquanto o site é prévia`, async ({ page }) => {
       await page.goto(caminho);
-      await expect(page.locator('.rascunho')).toContainText('RASCUNHO');
-      await expect(page).toHaveTitle(/^RASCUNHO/);
+      await expect(page.locator('.rascunho')).toHaveCount(0);
+      await expect(page).not.toHaveTitle(/RASCUNHO/);
+      await expect(page.locator('main')).toContainText('70.626.908/0001-90');
+      await expect(page.locator('main')).not.toContainText('(a informar)');
+      await expect(page.locator('footer')).toContainText('CNPJ 70.626.908/0001-90');
       await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex, nofollow');
     });
   }
 });
 
-test('termos: textos do app (v1), links entre documentos e nenhuma anotação interna', async ({ page }) => {
+test('termos: textos do app (versão vigente), links entre documentos e nenhuma anotação interna', async ({ page }) => {
   await page.goto('/termos/');
   await expect(page.locator('h1')).toHaveText('Termos de uso');
   const lista = page.locator('ul.outros a');
@@ -280,7 +283,12 @@ test('termos: textos do app (v1), links entre documentos e nenhuma anotação in
   await expect(page.locator('h1')).toHaveText('Contrato de serviço');
   await page.goto('/privacidade/');
   await expect(page.locator('h1')).toHaveText('Política de privacidade');
-  await expect(page.locator('main')).toContainText('São Paulo');
+  await expect(page.locator('main')).toContainText('Versão 4');
+  await expect(page.locator('main')).toContainText('Curitiba/PR');
+  // link do texto do app (/termos/contrato-de-servico) leva à página do site
+  await page.goto('/termos/termo-do-teste/');
+  await page.locator('main a[href="/termos/contrato-de-servico/"]').first().click();
+  await expect(page).toHaveURL(/\/termos\/contrato-de-servico\/$/);
 });
 
 test('endereço inexistente mostra a página 404 da marca', async ({ page }) => {

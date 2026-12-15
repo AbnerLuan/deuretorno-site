@@ -93,4 +93,15 @@ Pendente:
 - ~~**[dono]** "Gente de verdade": confirmar quem aparece e mandar a foto (X18).~~ Fechado em 12/12: o dono decidiu manter a seção como está. Sem seção de depoimento (decisão 7).
 - **[assistente-java]** eventos "criou conta" e "confirmou e-mail" (X19) no cadastro do app, com a origem que o site repassa: `utm_*`, `fbclid`, `gclid`, `origem` (botão clicado) e `ref` (domínio de onde a pessoa veio). Sugestão de nomes no Umami: `cadastro_criado` e `email_confirmado`; no pixel, `CompleteRegistration`.
 - **[dono]** para ligar a medição: subir o Umami (a CSP do Caddy já libera `metricas.deuretorno.com.br`), preencher `site.medicao.umami` e `provedor: 'umami'`; criar o pixel e preencher `metaPixel.id` com `ligado: true`. A Política de privacidade ainda tem o marcador "[A CONFIRMAR: quais ferramentas de análise e de cookies o site usa]" (texto do app, mudar lá).
-- Razão social, CNPJ, sede, nome do encarregado e a retirada do RASCUNHO seguem para o CNPJ.
+- ~~Razão social, CNPJ, sede, nome do encarregado e a retirada do RASCUNHO seguem para o CNPJ.~~ Feito na spec CN (§11).
+
+## 11. Spec CN: dados da empresa (CNPJ) — 14/12
+
+Spec: `assistente-java/docs/pedidos/2026-12-14-cnpj/spec-cn-dados-da-empresa.md`, Parte B (CN5 a CN7).
+
+- **CN5:** `site.empresa` com `Deu Retorno Ltda`, CNPJ `70.626.908/0001-90`, sede `Av. Sete de Setembro, 5388, cj. 903, Batel, Curitiba/PR` (campo novo `endereco`), CEP `80240-000` (campo novo `cep`) e `cidade: 'Curitiba, PR'`. O rodapé mostra razão social, CNPJ, sede, e-mail (link `mailto:`), Instagram, WhatsApp de suporte, Privacidade e Termos. Os dados estruturados (schema.org) ganham rua e CEP.
+- **CN6 (decisão por recomendação):** o site **mantém a cópia** dos textos, sincronizada com a versão vigente do app (v3; Política v4) por `npm run termos`, em vez de só linkar `app.deuretorno.com.br/termos/...`. Motivo: no app essas páginas são montadas pelo Angular (JavaScript), e a verificação da Meta e o Decreto 7.962/2013 pedem o texto legível sem JS. A spec permite a cópia desde que seja igual à v3. `site.juridico.rascunho = false` (sem faixa RASCUNHO), `site.juridico.versao = '14/12/2026'`. A linha "Versão de ..." do layout saiu: cada documento já traz "Versão N · vigente desde".
+- Os textos do app ligam os documentos por `/termos/<codigo>` (caminho do app); `caminhoNoSite` em `src/lib/termos.ts` troca pelas páginas do site (`/termos/`, `/privacidade/`, `/termos/<codigo>/`), e código desconhecido derruba o build.
+- **CN7:** texto de cartão e 12x não mudou (aguarda P5 e a conta PJ do Asaas).
+- **[dono]** "Quem atende você" diz "Somos de Ponta Grossa (PR) e atendemos clínicas de todo o Brasil". Não mudei: em 12/12 o dono decidiu manter a seção, e o texto fala de onde a equipe atende, não da sede. Se a equipe passar a se apresentar por Curitiba, trocar em `src/conteudo/estetica.ts`.
+- Ao publicar uma nova versão dos termos no app: `npm run termos -- <assistente-java na main>`, `npm test`, build e publicar o site.

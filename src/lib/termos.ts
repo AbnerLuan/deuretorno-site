@@ -18,7 +18,7 @@ export interface Limpeza { markdown: string; marcadores: Marcador[]; campos: Sub
 export function dadosDaEmpresa(): DadosDaEmpresa {
   const e = site.empresa;
   const telefone = somenteDigitos(e.whatsappSuporte) ? formatarTelefone(e.whatsappSuporte) : '';
-  return { razaoSocial: e.razaoSocial, cnpj: e.cnpj, endereco: '', email: e.emailContato, telefone, encarregado: e.emailContato };
+  return { razaoSocial: e.razaoSocial, cnpj: e.cnpj, endereco: e.endereco, email: e.emailContato, telefone, encarregado: e.emailContato };
 }
 
 /** O build empacota este módulo (import.meta.dirname apontaria para dist/): parte da raiz do projeto, onde o npm roda. */
@@ -45,6 +45,19 @@ const APELIDOS: Record<string, string> = {
   'termo de risco da conexao': 'termo-de-risco-da-conexao',
   'termo de risco da conexao do whatsapp': 'termo-de-risco-da-conexao',
 };
+
+const CODIGOS = new Set(Object.values(APELIDOS));
+
+/**
+ * Os textos do app ligam os documentos pelo caminho do app (`/termos/<codigo>`); no site cada documento tem a sua página
+ * (`/termos/` e `/privacidade/` para os dois principais). Código desconhecido derruba o build; outros caminhos passam.
+ */
+export function caminhoNoSite(href: string): string {
+  const m = /^\/termos\/([a-z0-9-]+)\/?$/.exec(href);
+  if (!m) return href;
+  if (!CODIGOS.has(m[1])) throw new Error(`Termos: link para ${href} não corresponde a nenhum documento (ver APELIDOS em src/lib/termos.ts)`);
+  return caminhoDoDocumento(m[1]);
+}
 
 const semAcento = (s: string) => s.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase().trim();
 
@@ -143,7 +156,7 @@ export function limpar(documento: string, bruto: string, dados: DadosDaEmpresa):
 function inline(texto: string): string {
   let h = escapar(texto);
   h = h.replace(/\[\[([^\]]+)\]\]/g, (_, nome: string) => `<a href="${resolverLink(nome.replace(/&amp;/g, '&'))}">${nome}</a>`);
-  h = h.replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+|mailto:[^)\s]+|\/[^)\s]*)\)/g, '<a href="$2">$1</a>');
+  h = h.replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+|mailto:[^)\s]+|\/[^)\s]*)\)/g, (_, texto: string, href: string) => `<a href="${caminhoNoSite(href)}">${texto}</a>`);
   h = h.replace(/`([^`]+)`/g, '<code>$1</code>');
   h = h.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
   h = h.replace(/(^|[^*\w])\*([^*\s][^*]*?)\*(?!\w)/g, '$1<em>$2</em>');
@@ -224,7 +237,7 @@ export function relatorioDeMarcadores(docs: Documento[]): string {
   const l: string[] = [
     '# Marcadores retirados dos termos da LP',
     '',
-    'Gerado por `npm run termos` (não editar à mão). Os textos em `src/termos/` vêm do app (versão 1); cada `[A CONFIRMAR: ...]`',
+    'Gerado por `npm run termos` (não editar à mão). Os textos em `src/termos/` vêm do app (versão vigente); cada `[A CONFIRMAR: ...]`',
     'abaixo é uma anotação para o dono e **não aparece** nas páginas públicas. Revise antes de tirar o RASCUNHO:',
     'se a resposta mudar a cláusula, ela deve mudar primeiro no app e voltar para cá pelo script.',
     '',

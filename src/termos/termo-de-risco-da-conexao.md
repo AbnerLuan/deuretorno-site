@@ -1,8 +1,8 @@
 # Termo de ciência de risco — conexão não oficial com o WhatsApp
 
-Versão 1.1 (revisada) · [DATA] · Volta para [[Jurídico]]
+Versão 3 · vigente desde 14/12/2026
 
-Oferecido por [RAZÃO SOCIAL], CNPJ [CNPJ], [ENDEREÇO] ("Deu Retorno").
+Oferecido por Deu Retorno Ltda, CNPJ 70.626.908/0001-90, Av. Sete de Setembro, 5388, conj. 903, 9º andar, Cond. Professor Octavio de, Batel, Curitiba/PR, CEP 80240-000 ("Deu Retorno").
 
 **Leia com atenção. Este termo é aceito em uma tela própria, separado do contrato, porque trata de um risco real para o seu número de WhatsApp.**
 
@@ -21,7 +21,7 @@ Sem a **API oficial do WhatsApp Business**, o Deu Retorno conecta o seu número 
 - Retomadas só para quem escreveu primeiro, no máximo 3 por silêncio e 6 por contato em 30 dias, até 30 por número por dia (padrão), espaçadas, só texto e sem link, em horário comercial, e paradas na hora quando a pessoa diz "não quero".
 - Limite de mensagens por hora por cliente e pausa automática da retomada depois de falhas de envio.
 - Monitoramos a conexão e avisamos você se ela cair.
-- Quando a API oficial for viável para você, oferecemos a migração. [A CONFIRMAR: se o pedido da API oficial é feito desde a ativação e se a migração é sem custo de implantação.]
+- Quando a API oficial for viável para você, oferecemos a migração.
 
 ## 4. O que recomendamos a você
 - **Use um número dedicado ao atendimento**, não o seu número pessoal nem o número principal da empresa com anos de histórico.
@@ -40,9 +40,7 @@ Sem a **API oficial do WhatsApp Business**, o Deu Retorno conecta o seu número 
 Você pode preferir **não ativar pela via não oficial** e esperar a API oficial, se ela for viável para a sua empresa. Nesse caso, o teste gratuito só começa a contar na ativação. Na API oficial há tarifa da Meta por mensagem ou conversa, paga por você, regras próprias da Meta (inclusive consentimento do contato para mensagens iniciadas pela empresa) e algumas funções do WhatsApp no celular podem mudar. Explicamos tudo antes.
 
 ## 7. Aceite (marque só se concordar)
-☐ Li e entendi que a conexão não oficial viola os termos da Meta e que **meu número pode ser bloqueado sem aviso**. Escolho ativar assim mesmo, com o número [NÚMERO], e aceito as condições deste termo, versão 1.1.
+☐ Li e entendi que a conexão não oficial viola os termos da Meta e que **meu número pode ser bloqueado sem aviso**. Escolho ativar assim mesmo, com o número de WhatsApp que informei no formulário de ativação, e aceito as condições deste termo, versão 3.
 
 O aceite fica registrado com a versão do termo, a data e a hora, o IP e o navegador.
 
----
-*Nota interna (não publicar):* aceite sempre em tela ou mensagem separada, nunca junto com o contrato (CDC art. 54 §4º). Entre empresas, a exclusão de responsabilidade tende a valer (Código Civil art. 421-A); se a clínica for tratada como consumidora, pode ser relativizada (CDC art. 51 I). Por isso o texto explica o risco em linguagem simples, dá alternativa (item 6), recomenda número dedicado e mantém a responsabilidade por falha própria (5.4). Ver `00-relatorio.md`.

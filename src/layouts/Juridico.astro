@@ -1,5 +1,5 @@
 ---
-/** Layout das páginas jurídicas. Em rascunho: faixa RASCUNHO e noindex sempre. */
+/** Layout das páginas jurídicas. A linha de versão vem no próprio texto do app. Em rascunho: faixa RASCUNHO e noindex sempre. */
 import Base from './Base.astro';
 import Rodape from '../components/Rodape.astro';
 import Logo from '../components/Logo.astro';
@@ -19,7 +19,6 @@ const rascunho = site.juridico.rascunho;
       <p class="rascunho" role="note"><strong>RASCUNHO.</strong> Este texto ainda não foi revisado pelo advogado e não está em vigor.</p>
     )}
     <h1>{titulo}</h1>
-    {site.juridico.versao && <p class="versao">Versão de {site.juridico.versao}</p>}
     <slot />
   </main>
   <Rodape />
@@ -35,7 +34,6 @@ const rascunho = site.juridico.rascunho;
     padding: 14px 18px; font-size: 15px; line-height: 22px; margin-bottom: 32px;
   }
   h1 { font-family: var(--fonte-titulo); font-weight: 800; font-size: clamp(32px, 5vw, 48px); line-height: 1.05; letter-spacing: -0.035em; }
-  .versao { color: var(--dr-cinza-petroleo); margin-top: 8px; }
   .doc :global(h2) { font-family: var(--fonte-titulo); font-weight: 700; font-size: 22px; line-height: 30px; margin-top: 36px; }
   .doc :global(p), .doc :global(li) { font-size: 16px; line-height: 26px; color: var(--dr-petroleo); }
   .doc :global(p) { margin-top: 12px; }

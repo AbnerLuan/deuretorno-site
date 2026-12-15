@@ -86,13 +86,15 @@ describe('markdownParaHtml', () => {
   });
 });
 
-describe('documentos copiados do app (v1)', () => {
+describe('documentos copiados do app (versão vigente)', () => {
   const docs = carregarDocumentos(dadosDaEmpresa());
-  it('são os 6 do manifesto, todos na versão 1, com origem registrada', () => {
+  it('são os 6 do manifesto, na versão vigente do app (v3; privacidade v4), com origem registrada', () => {
     expect(docs.map((d) => d.codigo)).toEqual([
       'termos-de-uso', 'privacidade', 'contrato-de-servico', 'tratamento-de-dados', 'termo-do-teste', 'termo-de-risco-da-conexao',
     ]);
-    expect(docs.every((d) => d.versao === '1')).toBe(true);
+    expect(Object.fromEntries(docs.map((d) => [d.codigo, d.versao]))).toEqual({
+      'termos-de-uso': '3', privacidade: '4', 'contrato-de-servico': '3', 'tratamento-de-dados': '3', 'termo-do-teste': '3', 'termo-de-risco-da-conexao': '3',
+    });
     const origem = JSON.parse(readFileSync(resolve(import.meta.dirname, '../../src/termos/origem.json'), 'utf8'));
     expect(origem.documentos).toHaveLength(6);
   });
@@ -105,7 +107,7 @@ describe('documentos copiados do app (v1)', () => {
   it('relatório lista cada marcador retirado e está em dia com docs/', () => {
     const rel = relatorioDeMarcadores(docs);
     const total = docs.reduce((n, d) => n + d.marcadores.length, 0);
-    expect(total).toBeGreaterThan(0);
+    expect(total).toBe(0); // a versão vigente não tem nenhum [A CONFIRMAR]
     expect(rel).toContain(`Total: ${total} marcador(es).`);
     for (const d of docs) for (const m of d.marcadores) expect(rel).toContain(m.marcador.replace(/`/g, "'"));
     // rode `npm run termos` se este teste reprovar

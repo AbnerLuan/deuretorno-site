@@ -1,8 +1,8 @@
 # Política de privacidade — Deu Retorno
 
-Versão 1.1 (revisada) · [DATA] · Volta para [[Jurídico]]
+Versão 4 · vigente desde 14/12/2026
 
-Esta política explica como **[RAZÃO SOCIAL]**, CNPJ [CNPJ], com sede em [ENDEREÇO], Ponta Grossa/PR ("Deu Retorno", "nós"), trata dados pessoais, conforme a Lei Geral de Proteção de Dados (Lei 13.709/2018, "LGPD"). Contato de privacidade: [E-MAIL DO ENCARREGADO].
+Esta política explica como **Deu Retorno Ltda**, CNPJ 70.626.908/0001-90, com sede na Av. Sete de Setembro, 5388, conj. 903, 9º andar, Cond. Professor Octavio de, Batel, Curitiba/PR, CEP 80240-000 ("Deu Retorno", "nós"), trata dados pessoais, conforme a Lei Geral de Proteção de Dados (Lei 13.709/2018, "LGPD"). Contato de privacidade: juliana@deuretorno.com.br.
 
 ## 1. De quem tratamos dados e qual é o nosso papel
 | Quem | Nosso papel na LGPD | Exemplo |
@@ -18,7 +18,7 @@ Esta política explica como **[RAZÃO SOCIAL]**, CNPJ [CNPJ], com sede em [ENDER
 ### 2.1 Visitante do site
 - **Dados:** endereço IP, navegador, páginas visitadas, origem do acesso (parâmetros UTM) e, se você preencher um formulário, nome, e-mail, telefone e nome da empresa.
 - **Para quê:** fazer o site funcionar, medir o resultado das páginas e responder o seu contato.
-- **Base legal:** legítimo interesse (LGPD art. 7º IX) para o funcionamento e a medição básica; procedimentos preliminares a um contrato, a seu pedido (art. 7º V), para responder o contato; consentimento (art. 7º I) para cookies de medição não essenciais e para e-mail de marketing. [A CONFIRMAR: quais ferramentas de análise e de cookies o site usa.]
+- **Base legal:** legítimo interesse (LGPD art. 7º IX) para o funcionamento e a medição básica; procedimentos preliminares a um contrato, a seu pedido (art. 7º V), para responder o contato; consentimento (art. 7º I) para cookies de medição não essenciais e para e-mail de marketing. As ferramentas de medição estão descritas na seção 9.
 
 ### 2.2 Cliente e sua equipe
 - **Dados:** nome, e-mail, telefone, CPF/CNPJ, razão social, endereço, senha (guardamos só um resumo criptográfico, nunca a senha), identificador da conta Google (se você entrar com o Google), dados de pagamento (tratados pelo Asaas; **nunca vemos nem guardamos o número do cartão**), número de WhatsApp conectado, instruções cadastradas, registros de uso do painel e de suporte, e o registro de aceite dos termos (documento, versão, resumo do texto, data e hora, IP e navegador).
@@ -39,9 +39,9 @@ Só o necessário para prestar o serviço. Não vendemos dados pessoais e não o
 |---|---|---|
 | **Anthropic** (provedor de IA) | Recebe o texto das conversas para gerar as respostas | Estados Unidos |
 | **Resend** (envio de e-mail) | Envia os e-mails da conta (verificação, senha, avisos) para o cliente e a equipe dele. Não recebe conversas dos contatos | Estados Unidos |
-| **Hospedagem** ([A CONFIRMAR: nome do provedor]) | Servidores onde o sistema, o banco de dados e a conexão com o WhatsApp funcionam. O servidor fica em São Paulo | Brasil |
+| **Hospedagem** (um provedor de hospedagem contratado pela Deu Retorno) | Servidores onde o sistema, o banco de dados e a conexão com o WhatsApp funcionam | Brasil |
 | **Asaas** | Cobrança e emissão de nota fiscal (dados do cliente, não dos contatos) | Brasil |
-| **Google** | Login com a conta Google, se você escolher | [A CONFIRMAR: Estados Unidos/global] |
+| **Google** | Login com a conta Google, se você escolher | Estados Unidos |
 | **Meta/WhatsApp** | Plataforma em que as mensagens trafegam. É usada pelo cliente com a conta dele; não é contratada por nós | Global |
 | **Autoridades** | Quando houver obrigação legal ou ordem judicial | Brasil |
 
@@ -49,11 +49,11 @@ A transcrição de áudio é feita no nosso próprio servidor, sem enviar o áud
 
 ## 4. Transferência internacional de dados
 Alguns fornecedores processam dados fora do Brasil (seção 3). Informações exigidas pela Resolução CD/ANPD nº 19/2024 (art. 17 §2º):
-- **Forma, duração e finalidade:** envio pela internet, com criptografia, só durante a prestação do serviço. Para a Anthropic, a finalidade é gerar as respostas da IA; para a Resend, enviar os e-mails da conta.
+- **Forma, duração e finalidade:** envio pela internet, com criptografia, só durante a prestação do serviço. Para a Anthropic, a finalidade é gerar as respostas da IA; para a Resend, enviar os e-mails da conta; para o Google, fazer o login com a conta Google, se você escolher.
 - **País de destino:** Estados Unidos.
-- **Controlador e contato:** para dados do cliente e da equipe, a Deu Retorno ([E-MAIL DO ENCARREGADO]); para dados dos contatos, a empresa cliente que atende você, com o nosso apoio.
-- **Uso compartilhado:** os fornecedores tratam os dados só para prestar o serviço contratado. Pelos termos comerciais da Anthropic, os dados enviados pela API não são usados para treinar modelos [A CONFIRMAR na conta e no contrato vigentes].
-- **Mecanismo e garantias:** [A CONFIRMAR: cláusulas-padrão contratuais da ANPD (Res. 19/2024, Anexo II) assinadas com cada fornecedor. Enquanto isso não existir, a base é o art. 33 IX da LGPD (transferência necessária à execução do contrato), e o texto deve dizer isso, sem afirmar que há cláusulas-padrão.]
+- **Controlador e contato:** para dados do cliente e da equipe, a Deu Retorno (juliana@deuretorno.com.br); para dados dos contatos, a empresa cliente que atende você, com o nosso apoio.
+- **Uso compartilhado:** os fornecedores tratam os dados só para prestar o serviço contratado.
+- **Mecanismo e garantias:** a transferência internacional é feita com base no art. 33, IX, da LGPD (transferência necessária à execução do contrato).
 - **Seus direitos:** os da seção 7, incluindo pedir a íntegra das cláusulas usadas (resposta em até 15 dias) e reclamar à ANPD.
 
 ## 5. Segurança
@@ -68,7 +68,7 @@ Usamos: conexão criptografada (HTTPS); senhas guardadas só como resumo criptog
 | Registros de acesso ao painel (IP, data e hora) | 6 meses (Marco Civil da Internet, art. 15) |
 | Tentativas de login e cadastro (controle de abuso) | 24 horas |
 | Conta de cliente ativa | Enquanto a assinatura durar |
-| Conta cancelada | Fica em modo suspenso, para consulta e cópia, por 30 dias depois do cancelamento; depois é encerrada e os dados são apagados [A CONFIRMAR: prazo e rotina da equipe para encerrar] |
+| Conta cancelada | Fica 30 dias em modo suspenso, para consulta e cópia, depois do cancelamento; depois é encerrada e os dados são apagados |
 | Dados fiscais e de cobrança | Pelo prazo da lei fiscal, em regra 5 anos |
 | Conversas dos contatos | 180 dias: o sistema apaga as mensagens com mais de 180 dias |
 | Registro das retomadas enviadas | 90 dias |
@@ -81,24 +81,27 @@ Depois do prazo, os dados são apagados ou anonimizados, salvo guarda exigida po
 ## 7. Seus direitos
 Você pode pedir (LGPD art. 18): confirmação de que tratamos seus dados; acesso; correção; anonimização, bloqueio ou eliminação de dados desnecessários, excessivos ou tratados em desacordo com a lei; portabilidade; eliminação dos dados tratados com consentimento; informação sobre com quem compartilhamos; informação sobre a possibilidade de não consentir; revogação do consentimento; e oposição a tratamento irregular. Você também pode pedir a revisão de decisões tomadas só por tratamento automatizado (art. 20). A IA não toma decisões que afetem seus direitos sem atendimento humano: quando é preciso, ela passa a conversa para a equipe.
 
-**Como pedir:** [E-MAIL DO ENCARREGADO] ou WhatsApp [TELEFONE]. A confirmação simples sai na hora ou em poucos dias; a resposta completa, em até 15 dias (art. 19). Podemos pedir informações para confirmar que o pedido é seu. Você também pode reclamar à ANPD (gov.br/anpd).
+**Como pedir:** juliana@deuretorno.com.br ou WhatsApp (42) 99933-2773. A confirmação simples sai na hora ou em poucos dias; a resposta completa, em até 15 dias (art. 19). Podemos pedir informações para confirmar que o pedido é seu. Você também pode reclamar à ANPD (gov.br/anpd).
 
 ## 8. Se você é contato de uma clínica que usa o Deu Retorno
 - A clínica é responsável pelos seus dados. Os pedidos devem ir a ela.
 - Se o pedido chegar a nós, encaminhamos à clínica em até 2 dias úteis e ajudamos a cumpri-lo.
 - Para parar de receber mensagens de retomada, basta responder "parar" ou "não quero" na conversa.
 
-## 9. Cookies
-O site usa cookies necessários ao funcionamento e, só com o seu consentimento, cookies de medição de audiência. Você pode recusar os não essenciais no aviso de cookies ou no navegador. [A CONFIRMAR: se há aviso de cookies no site.]
+## 9. Cookies e medição
+O site e o painel usam cookies necessários ao funcionamento. Para medir a audiência e o cadastro, usamos duas ferramentas, e cada uma só funciona quando nós a ligamos; enquanto estiver desligada, nada dela é carregado no seu navegador.
+
+- **Umami (medição de audiência, sem cookies):** conta visitas e eventos como "clicou em testar", "criou a conta" e "confirmou o e-mail", junto com a origem do acesso (fonte, meio e campanha do anúncio ou do link). Não grava cookies e não recebe nome, e-mail nem telefone. Para ligar o cadastro ao e-mail confirmado, o painel guarda no seu navegador, por até 7 dias, só essa origem (sem dado pessoal).
+- **Pixel da Meta (medição de anúncios, com cookies):** só é carregado depois que você clica em "Aceitar" no aviso de cookies. Se você recusar, ou se não responder, ele não é carregado e nenhum dado seu é enviado à Meta por ele. Ao aceitar, a Meta recebe dados do navegador e o evento do cadastro, e grava cookies próprios. Você pode apagar esses cookies no navegador a qualquer momento.
+
+Cookies não essenciais, de qualquer ferramenta, só são usados com o seu consentimento.
 
 ## 10. Crianças e adolescentes
 O site e o painel não são dirigidos a menores de 18 anos. Contatos menores de idade que falem com uma clínica são responsabilidade dessa clínica, que deve tratar os dados no melhor interesse deles (LGPD art. 14).
 
 ## 11. Encarregado (canal de privacidade)
-[NOME] · [E-MAIL DO ENCARREGADO]
+Juliana · juliana@deuretorno.com.br
 
 ## 12. Mudanças
-Avisamos mudanças relevantes por e-mail ou no painel com 30 dias de antecedência. A versão vigente fica sempre em deuretorno.com.br/privacidade, com data e número de versão; as anteriores ficam disponíveis a pedido.
+Avisamos mudanças relevantes por e-mail ou no painel com 30 dias de antecedência. A versão vigente fica sempre em app.deuretorno.com.br/termos/privacidade, com data e número de versão; as anteriores ficam disponíveis a pedido.
 
----
-*Nota interna (não publicar):* revisão de 26/11/2026; ver `00-relatorio.md`. Antes de publicar, resolver os itens [A CONFIRMAR] da seção 4 (mecanismo de transferência; aguarda a resposta da Anthropic, e-mail enviado em 28/11/2026; e o nome do provedor de hospedagem). A guarda de 6 meses dos registros de acesso e os 180 dias das conversas já estão implementados e confirmados em produção. Não escrever "cláusulas-padrão" enquanto elas não estiverem assinadas.

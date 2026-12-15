@@ -10,8 +10,8 @@
 - [ ] **Foto da equipe** (Ju): JPG ou PNG quadrado (mín. 400×400) em `src/assets/pessoas/`; `estetica.equipe.foto`. *Opcional.*
 - [ ] **Depoimento** (Ju): só com autorização por escrito arquivada e o número do relatório; `estetica.depoimento` com `autorizadoPorEscrito: true`. *Opcional.* Aprovar o desenho do cartão (pendências R10).
 - [ ] **Tela real do relatório** (Abner): quando o painel existir, trocar a tela e pôr `estetica.relatorio.ilustrativo = false`. Até lá, o selo "Exemplo ilustrativo" fica.
-- [ ] **Razão social, CNPJ e e-mail de contato** (Ju e contador): `site.empresa`.
-- [ ] **Termos e privacidade finais** (Ju e advogado): substituir o texto de `src/pages/termos/` e `src/pages/privacidade/`; `site.juridico.rascunho = false` e `site.juridico.versao`.
+- [x] **Razão social, CNPJ, sede e e-mail de contato**: `site.empresa` (spec CN, 14/12).
+- [x] **Termos e privacidade em vigor**: cópia da versão vigente do app (`npm run termos`), `site.juridico.rascunho = false` e `site.juridico.versao` (spec CN, 14/12). A cada nova versão no app, rodar o script de novo.
 - [ ] **Confirmar as promessas** (Abner), uma a uma: Google Agenda (pendências C1), modo acompanhado, 3.000 respostas, anual 12x de R$ 237 e R$ 2.673 à vista (C2), "5 por semana", tarifa da Meta, Pix de ativação (C3), início dos 30 dias (C4), histórico de saúde (C5).
 
 ## B. Medição
