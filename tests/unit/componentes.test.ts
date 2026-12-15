@@ -139,7 +139,12 @@ describe('página de estética com a configuração atual (CA01.1, CA01.8, CA01.
     expect(blocos.map((b) => b['@type'])).toEqual(['Organization', 'Service', 'FAQPage']);
     expect(blocos[1].offers.price).toBe('297.00');
     expect(blocos[2].mainEntity).toHaveLength(5);
-    expect(blocos[0].legalName).toBeUndefined();
+    expect(blocos[0].legalName).toBe('Deu Retorno Ltda');
+    expect(blocos[0].taxID).toBe('70.626.908/0001-90');
+    expect(blocos[0].address).toEqual({
+      '@type': 'PostalAddress', streetAddress: 'Av. Sete de Setembro, 5388, cj. 903', addressLocality: 'Curitiba',
+      addressRegion: 'PR', postalCode: '80240-000', addressCountry: 'BR',
+    });
   });
 
   it('SEO: título, descrição, imagem 1200x630', () => {
@@ -148,9 +153,13 @@ describe('página de estética com a configuração atual (CA01.1, CA01.8, CA01.
     expect(html).toContain('og:image" content="https://deuretorno.com.br/marca/og-deu-retorno-1200x630.png"');
   });
 
-  it('rodapé sem razão social e CNPJ vazios, com termos e privacidade (CA01.7)', () => {
+  it('rodapé com a identificação da empresa (CN5), termos e privacidade (CA01.7)', () => {
     const rodape = html.slice(html.indexOf('<footer'));
-    expect(rodape).not.toMatch(/CNPJ/);
+    expect(rodape).toContain('Deu Retorno Ltda');
+    expect(rodape).toContain('CNPJ 70.626.908/0001-90');
+    expect(rodape).toContain('Av. Sete de Setembro, 5388, cj. 903, Batel, Curitiba/PR');
+    expect(rodape).toContain('href="mailto:contato@deuretorno.com.br"');
+    expect(rodape).not.toMatch(/Ponta Grossa/);
     expect(rodape).toContain('href="/termos/"');
     expect(rodape).toContain('href="/privacidade/"');
   });

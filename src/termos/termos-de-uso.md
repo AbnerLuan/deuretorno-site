@@ -1,10 +1,10 @@
 # Termos de uso — Deu Retorno
 
-Versão 1.1 (revisada) · [DATA] · Volta para [[Jurídico]]
+Versão 3 · vigente desde 14/12/2026
 
-Estes termos regulam o uso do site deuretorno.com.br, do painel e do serviço Deu Retorno, oferecidos por **[RAZÃO SOCIAL]**, CNPJ [CNPJ], com sede em [ENDEREÇO], Ponta Grossa/PR, e-mail [E-MAIL] ("Deu Retorno", "nós").
+Estes termos regulam o uso do site deuretorno.com.br, do painel e do serviço Deu Retorno, oferecidos por **Deu Retorno Ltda**, CNPJ 70.626.908/0001-90, com sede na Av. Sete de Setembro, 5388, conj. 903, 9º andar, Cond. Professor Octavio de, Batel, Curitiba/PR, CEP 80240-000, e-mail contato@deuretorno.com.br ("Deu Retorno", "nós").
 
-Para criar uma conta, você marca a caixa "Li e aceito os Termos de uso" e declara ter lido a [[Política de privacidade]]. A caixa nunca vem marcada. Guardamos a versão aceita, a data e a hora, o IP e o navegador usado, para provar o aceite.
+Para criar uma conta, você marca a caixa "Li e aceito os Termos de uso" e declara ter lido a [Política de privacidade](/termos/privacidade). A caixa nunca vem marcada. Guardamos a versão aceita, a data e a hora, o IP e o navegador usado, para provar o aceite.
 
 > **Pontos de atenção, em resumo** (leia o texto completo abaixo):
 > 1. A IA pode errar. Você acompanha as conversas e responde pelo que configurar nela.
@@ -41,15 +41,15 @@ Se você violar estas regras, podemos suspender o serviço na hora, quando houve
 - Não garantimos resultado comercial (número de agendamentos, vendas ou contatos). Nos comprometemos a entregar o serviço como está descrito.
 
 ## 6. WhatsApp e Meta
-O serviço depende do WhatsApp, que pertence à Meta e tem regras próprias. O número conectado é seu, e cumprir as regras do WhatsApp é responsabilidade sua. Enquanto a conexão for pela via não oficial, vale o [[Termo de risco da conexão]], aceito em separado. Se um dia a conexão passar para a API oficial, as tarifas da Meta são de sua responsabilidade.
+O serviço depende do WhatsApp, que pertence à Meta e tem regras próprias. O número conectado é seu, e cumprir as regras do WhatsApp é responsabilidade sua. Enquanto a conexão for pela via não oficial, vale o [Termo de risco da conexão](/termos/termo-de-risco-da-conexao), aceito em separado. Se um dia a conexão passar para a API oficial, as tarifas da Meta são de sua responsabilidade.
 
 ## 7. Disponibilidade e suporte
 - Trabalhamos para manter o serviço disponível 24 horas, mas pode haver interrupções por manutenção, por falha de terceiros (WhatsApp, hospedagem, provedor de IA) ou por força maior. Quando possível, avisamos as manutenções programadas com antecedência.
 - Suporte por WhatsApp e e-mail em dias úteis, das 9h às 18h.
-- Para suporte, nossa equipe pode acessar a sua conta em modo de leitura. Todo acesso fica registrado. [A CONFIRMAR: se o cliente já consegue consultar esse registro no painel; se não, ele é enviado a pedido.]
+- Para suporte, nossa equipe pode acessar a sua conta em modo de leitura. Todo acesso fica registrado.
 
 ## 8. Pagamento, teste e cancelamento
-As regras completas estão no [[Contrato de licença e prestação de serviço]] e no [[Termo do teste gratuito]]. Em resumo:
+As regras completas estão no [Contrato de licença e prestação de serviço](/termos/contrato-de-servico) e no [Termo do teste gratuito](/termos/termo-do-teste). Em resumo:
 - teste gratuito de 30 dias; a primeira cobrança é no 31º dia, se você não cancelar antes;
 - plano mensal só no cartão de crédito, com cancelamento a qualquer momento e sem multa;
 - plano anual à vista por Pix ou boleto;
@@ -59,7 +59,7 @@ As regras completas estão no [[Contrato de licença e prestação de serviço]]
 O software, a marca Deu Retorno, os textos e o design são nossos ou licenciados para nós. Você recebe uma licença de uso, não exclusiva e intransferível, enquanto a assinatura estiver ativa. As instruções, o conteúdo e as conversas da sua empresa continuam seus.
 
 ## 10. Dados pessoais
-Tratamos dados conforme a Lei Geral de Proteção de Dados (Lei 13.709/2018, "LGPD") e a [[Política de privacidade]]. Quanto aos dados das pessoas que falam com a sua empresa pelo WhatsApp, **você é o controlador e nós somos o operador**: tratamos esses dados só para prestar o serviço e conforme as suas instruções, nos termos do [[Acordo de tratamento de dados]].
+Tratamos dados conforme a Lei Geral de Proteção de Dados (Lei 13.709/2018, "LGPD") e a [Política de privacidade](/termos/privacidade). Quanto aos dados das pessoas que falam com a sua empresa pelo WhatsApp, **você é o controlador e nós somos o operador**: tratamos esses dados só para prestar o serviço e conforme as suas instruções, nos termos do [Acordo de tratamento de dados](/termos/tratamento-de-dados).
 
 ## 11. Responsabilidade
 - Cada parte responde pelos danos diretos que causar. A nossa responsabilidade total, somada, fica limitada ao **maior** entre (a) o valor que você nos pagou nos 12 meses anteriores ao fato e (b) o valor de 3 mensalidades do seu plano.
@@ -67,7 +67,7 @@ Tratamos dados conforme a Lei Geral de Proteção de Dados (Lei 13.709/2018, "LG
 - O limite não vale em caso de dolo ou culpa grave nossa, nem afasta direitos que a lei não permite afastar, nem limita os direitos das pessoas atendidas (titulares dos dados).
 
 ## 12. Encerramento
-- Você pode cancelar a qualquer momento pelo WhatsApp de suporte ou pelo e-mail [E-MAIL] e, quando a opção estiver disponível, pelo painel. Confirmamos o cancelamento por escrito.
+- Você pode cancelar a qualquer momento pelo WhatsApp de suporte ou pelo e-mail contato@deuretorno.com.br e, quando a opção estiver disponível, pelo painel. Confirmamos o cancelamento por escrito.
 - Podemos encerrar com 30 dias de aviso, ou antes disso em caso de violação grave destes termos. Por atraso no pagamento, a assinatura é cancelada no 15º dia de atraso.
 - Depois do cancelamento, a conta fica em modo suspenso: você entra no painel, vê o histórico e pode pedir a cópia dos seus dados por 30 dias. Depois disso, encerramos a conta e apagamos os dados, salvo o que a lei obriga a guardar (veja a Política de privacidade).
 
@@ -75,10 +75,8 @@ Tratamos dados conforme a Lei Geral de Proteção de Dados (Lei 13.709/2018, "LG
 Podemos alterar estes termos. Avisamos por e-mail e no painel com 30 dias de antecedência. Em mudanças que afetem os seus direitos, pedimos um novo aceite no painel; se você não concordar, pode cancelar sem multa antes de a mudança valer. Mudança de preço segue o Contrato.
 
 ## 14. Lei e foro
-Aplica-se a lei brasileira. Fica eleito o foro de Ponta Grossa/PR, onde fica a nossa sede, salvo quando a lei garantir outro foro a você.
+Aplica-se a lei brasileira. Fica eleito o foro de Curitiba/PR, onde fica a nossa sede, salvo quando a lei garantir outro foro a você.
 
 ## 15. Contato
-[E-MAIL] · WhatsApp [TELEFONE] · Encarregado de dados ou canal de privacidade: [NOME], [E-MAIL DO ENCARREGADO]
+contato@deuretorno.com.br · WhatsApp (42) 99933-2773 · Encarregado de dados ou canal de privacidade: Juliana, juliana@deuretorno.com.br
 
----
-*Nota interna (não publicar):* revisão de 26/11/2026; riscos e fontes em `00-relatorio.md`. Conferir antes de publicar: os itens [A CONFIRMAR], a fonte do texto no site com tamanho mínimo equivalente ao corpo 12 (CDC art. 54 §3º) e o quadro de "pontos de atenção" visível antes da caixa de aceite (Decreto 7.962/2013 art. 4º I).

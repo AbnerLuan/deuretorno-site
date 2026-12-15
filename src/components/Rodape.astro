@@ -1,6 +1,8 @@
 ---
 /**
- * Rodapé comum. Razão social, CNPJ e WhatsApp de suporte só aparecem quando preenchidos em src/config.ts.
+ * Rodapé comum. Razão social, CNPJ, sede (ou só a cidade), e-mail e WhatsApp de suporte só aparecem quando preenchidos
+ * em src/config.ts. A identificação (razão social, CNPJ, endereço e e-mail) atende o Decreto 7.962/2013 e é a que a Meta
+ * confere na verificação da empresa: tem de ser igual à do cadastro lá.
  * "Cookies" reabre o aviso de consentimento; só existe com o pixel da Meta ligado.
  */
 import { site } from '../config';
@@ -9,13 +11,15 @@ import { formatarTelefone, linkWhatsApp } from '../lib/links';
 import { idDoPixel } from '../lib/medicao';
 
 const ano = new Date().getFullYear();
-const { razaoSocial, cnpj, cidade, instagram } = site.empresa;
+const { razaoSocial, cnpj, endereco, cidade, instagram, emailContato } = site.empresa;
+const local = endereco.trim() || cidade.trim();
 const suporte = linkWhatsApp(site.empresa.whatsappSuporte, '');
 const comCookies = !!idDoPixel(site.medicao);
 const itens: { texto: string; href?: string; externo?: boolean; evento?: string }[] = [
   { texto: `© ${ano} ${razaoSocial.trim() || site.nome}` },
   ...(cnpj.trim() ? [{ texto: `CNPJ ${cnpj.trim()}` }] : []),
-  ...(cidade.trim() ? [{ texto: cidade.trim() }] : []),
+  ...(local ? [{ texto: local }] : []),
+  ...(emailContato.trim() ? [{ texto: emailContato.trim(), href: `mailto:${emailContato.trim()}` }] : []),
   ...(instagram.trim() ? [{ texto: `@${instagram.trim()}`, href: `https://www.instagram.com/${instagram.trim()}/` }] : []),
   ...(suporte ? [{ texto: `WhatsApp ${formatarTelefone(site.empresa.whatsappSuporte)}`, href: suporte, externo: true, evento: 'suporte_whatsapp_clique' }] : []),
   { texto: 'Privacidade', href: '/privacidade/' },

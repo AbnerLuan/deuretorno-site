@@ -1,14 +1,14 @@
 # Acordo de tratamento de dados pessoais (LGPD) — anexo do contrato
 
-Versão 1.1 (revisada) · [DATA] · Volta para [[Jurídico]] · Anexo do [[Contrato de licença e prestação de serviço]]
+Versão 3 · vigente desde 14/12/2026 · Anexo do [Contrato de serviço](/termos/contrato-de-servico)
 
 **Controlador:** o Cliente (empresa ou profissional que contrata o Deu Retorno).
-**Operador:** [RAZÃO SOCIAL], CNPJ [CNPJ], [ENDEREÇO], Ponta Grossa/PR ("Deu Retorno").
+**Operador:** Deu Retorno Ltda, CNPJ 70.626.908/0001-90, Av. Sete de Setembro, 5388, conj. 903, 9º andar, Cond. Professor Octavio de, Batel, Curitiba/PR, CEP 80240-000 ("Deu Retorno").
 
 ## 1. Papéis
 1.1. O Cliente decide por que e como são tratados os dados das pessoas que falam com a sua empresa pelo WhatsApp ("contatos"). Ele é o **controlador** (LGPD art. 5º VI).
 1.2. A Deu Retorno trata esses dados em nome do Cliente e segundo as instruções dele, dadas por este acordo, pelo contrato, pelo painel e pelas configurações da IA. Ela é o **operador** (art. 5º VII e art. 39).
-1.3. Para os dados do próprio Cliente e da sua equipe (cadastro, login, cobrança, uso do painel, registro de aceite), a Deu Retorno é **controladora**, conforme a [[Política de privacidade]]. Este acordo não trata desses dados.
+1.3. Para os dados do próprio Cliente e da sua equipe (cadastro, login, cobrança, uso do painel, registro de aceite), a Deu Retorno é **controladora**, conforme a [Política de privacidade](/termos/privacidade). Este acordo não trata desses dados.
 
 ## 2. O que é tratado
 | Item | Detalhe |
@@ -36,11 +36,11 @@ Na API oficial do WhatsApp, a Meta também exige o consentimento (opt-in) do con
 4.1. O Cliente autoriza a Deu Retorno a usar os suboperadores abaixo. A Deu Retorno exige deles obrigações de proteção de dados compatíveis com este acordo e responde perante o Cliente pelo que eles fizerem no serviço.
 | Suboperador | Função | Local |
 |---|---|---|
-| Anthropic | Gera as respostas da IA; recebe o texto das conversas. Pelos termos comerciais, não usa dados da API para treinar modelos [A CONFIRMAR na conta] | Estados Unidos |
-| [A CONFIRMAR: provedor de hospedagem; a nota interna do produto indica Hostinger] | Servidor onde rodam o sistema, o banco de dados, a transcrição de áudio e a conexão com o WhatsApp (Evolution API instalada pela Deu Retorno) | [A CONFIRMAR: São Paulo, Brasil] |
+| Anthropic | Gera as respostas da IA; recebe o texto das conversas. | Estados Unidos |
+| Provedor de hospedagem contratado pela Deu Retorno | Servidor onde rodam o sistema, o banco de dados, a transcrição de áudio e a conexão com o WhatsApp (Evolution API instalada pela Deu Retorno) | Brasil |
 4.2. **Não são suboperadores da Deu Retorno:** a Meta/WhatsApp, plataforma em que o próprio Cliente mantém a conta do número; o Asaas e a Resend, que tratam só dados do Cliente (cobrança e e-mails da conta), não dos contatos; e o Google Agenda, se o Cliente ligar a integração com a própria agenda, caso em que só nome, procedimento de interesse e telefone vão para o evento.
-4.3. **Mudanças:** a lista atualizada fica em [A CONFIRMAR: página ou painel]. A Deu Retorno avisa o Cliente por e-mail com pelo menos 15 dias de antecedência antes de incluir ou trocar um suboperador. O Cliente pode se opor por motivo razoável de proteção de dados. Se não houver solução, ele pode rescindir sem multa, com devolução do valor pago e não usado.
-4.4. **Transferência internacional:** feita conforme o art. 33 da LGPD e a Resolução CD/ANPD nº 19/2024. [A CONFIRMAR: mecanismo. O correto é a Deu Retorno (exportadora, operadora) assinar com a Anthropic as cláusulas-padrão da ANPD, Anexo II, "Opção B" (transferência entre operadores, com o Cliente como "Terceiro Controlador"). Os acordos públicos da Anthropic e da Resend hoje citam só as cláusulas europeias e britânicas. Enquanto isso não for resolvido, este item deve dizer apenas que a transferência é necessária à execução do serviço (art. 33 IX), sem afirmar que há cláusulas-padrão.] A Deu Retorno fornece ao Cliente as informações de que ele precisa para publicar o aviso de transferência internacional (Res. 19/2024, art. 17 §2º).
+4.3. **Mudanças:** a Deu Retorno avisa o Cliente por e-mail, com a lista atualizada, com pelo menos 15 dias de antecedência antes de incluir ou trocar um suboperador. O Cliente pode se opor por motivo razoável de proteção de dados. Se não houver solução, ele pode rescindir sem multa, com devolução do valor pago e não usado.
+4.4. **Transferência internacional:** feita conforme o art. 33 da LGPD e a Resolução CD/ANPD nº 19/2024. A transferência é necessária à execução do serviço contratado (art. 33, IX). A Deu Retorno fornece ao Cliente as informações de que ele precisa para publicar o aviso de transferência internacional (Res. 19/2024, art. 17 §2º).
 
 ## 5. Segurança e sigilo
 5.1. A Deu Retorno adota, no mínimo: conexão criptografada; separação de dados por cliente no banco, com regras que impedem acesso cruzado; login com permissões por usuário; registro de todo acesso da equipe Deu Retorno a dados do Cliente; cópias de segurança diárias guardadas por até 14 dias, com a cópia da conexão do WhatsApp cifrada; acesso interno restrito a quem precisa; ambiente de teste sem dados reais; registros (logs) técnicos sem conteúdo de mensagens.
@@ -48,7 +48,7 @@ Na API oficial do WhatsApp, a Meta também exige o consentimento (opt-in) do con
 5.3. A Deu Retorno mantém o registro das operações de tratamento que faz como operadora (art. 37), em forma simplificada enquanto for agente de pequeno porte (Res. CD/ANPD nº 2/2022, art. 9º).
 
 ## 6. Acesso da equipe Deu Retorno
-Para suporte e configuração, a equipe pode acessar a conta do Cliente em modo de leitura ("ver como o cliente"). Todo acesso fica registrado (quem, quando, o quê) e o Cliente pode ver esse registro [A CONFIRMAR: no painel ou a pedido]. Acesso com alteração só com pedido do Cliente registrado.
+Para suporte e configuração, a equipe pode acessar a conta do Cliente em modo de leitura ("ver como o cliente"). Todo acesso fica registrado (quem, quando, o quê) e o Cliente pode pedir esse registro. Acesso com alteração só com pedido do Cliente registrado.
 
 ## 7. Incidentes de segurança
 7.1. Se a Deu Retorno souber de um incidente de segurança que afete ou possa afetar dados dos contatos, avisa o Cliente **sem demora e em até 48 horas**, com o que se sabe até ali: o que aconteceu, quais dados e quantos titulares, as medidas tomadas e as recomendadas. Informações que faltarem são enviadas assim que obtidas.
@@ -61,7 +61,7 @@ Para suporte e configuração, a equipe pode acessar a conta do Cliente em modo 
 8.3. **Exclusão e lista de supressão:** quando um contato pede a exclusão dos seus dados, a Deu Retorno apaga as conversas e os dados dele, mas mantém na lista "não quero receber retomada" apenas um código derivado do número (hash), para nunca voltar a enviar retomada a quem pediu para parar. Esse código ainda é dado pessoal (art. 12 e art. 13 §4º), protegido como tal, e só serve para isso.
 
 ## 9. Retenção, devolução e exclusão
-9.1. Conversas: apagadas automaticamente depois de [A CONFIRMAR: o padrão do sistema é 180 dias desde a mensagem; confirmar o valor em produção]. O Cliente pode pedir prazo menor por escrito. O registro das retomadas enviadas fica 90 dias.
+9.1. Conversas: apagadas automaticamente depois de 180 dias desde a mensagem. O Cliente pode pedir prazo menor por escrito. O registro das retomadas enviadas fica 90 dias.
 9.2. Fim do contrato: a conta fica 30 dias em modo suspenso, para consulta e para o Cliente pedir uma cópia dos dados (devolução). Depois disso, a Deu Retorno encerra a conta e apaga os dados dos contatos, inclusive das cópias de segurança no ciclo delas (até 14 dias), salvo guarda obrigatória por lei. A Deu Retorno confirma a exclusão por escrito quando o Cliente pedir.
 9.3. A lista "não quero receber retomada" do Cliente é apagada junto com a conta.
 
@@ -75,10 +75,8 @@ Para suporte e configuração, a equipe pode acessar a conta do Cliente em modo 
 11.3. Os limites de valor do contrato (cláusula 12) valem entre as partes e não limitam os direitos dos titulares.
 
 ## 12. Encarregados
-Deu Retorno: [NOME], [E-MAIL DO ENCARREGADO]. Cliente: informado no painel (pode ser o próprio responsável).
+Deu Retorno: Juliana, juliana@deuretorno.com.br. Cliente: informado no painel (pode ser o próprio responsável).
 
 ## 13. Vigência
 Vale enquanto o contrato durar e, quanto à exclusão e ao sigilo, até que sejam cumpridos. Em caso de conflito com o contrato, prevalece este acordo no que trata de dados pessoais.
 
----
-*Nota interna (não publicar):* revisão de 26/11/2026; ver `00-relatorio.md`. O item 4.4 é o ponto mais frágil hoje: pedir à Anthropic as cláusulas-padrão brasileiras por escrito.

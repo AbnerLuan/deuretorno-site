@@ -15,9 +15,11 @@ export const site: ConfigSite = {
   // Liga a indexação no lançamento.
   indexar: false,
   empresa: {
-    razaoSocial: '',
-    cnpj: '',
-    cidade: 'Ponta Grossa, PR',
+    razaoSocial: 'Deu Retorno Ltda',
+    cnpj: '70.626.908/0001-90',
+    endereco: 'Av. Sete de Setembro, 5388, cj. 903, Batel, Curitiba/PR',
+    cep: '80240-000',
+    cidade: 'Curitiba, PR',
     instagram: 'deuretorno',
     emailContato: 'contato@deuretorno.com.br',
     whatsappSuporte: '5542999332773',
@@ -28,8 +30,8 @@ export const site: ConfigSite = {
     metaPixel: { ligado: false, id: '' },
   },
   juridico: {
-    rascunho: true,
-    versao: '',
+    rascunho: false,
+    versao: '14/12/2026',
   },
 };
 

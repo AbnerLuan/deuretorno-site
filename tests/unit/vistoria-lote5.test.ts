@@ -104,21 +104,20 @@ describe('X18: contato', () => {
     expect(quem).not.toMatch(/<img/);
   });
 
-  it('CA02.9 termos com e-mail e WhatsApp; RASCUNHO, razão social, CNPJ e endereço como antes', () => {
+  it('CA02.9 termos com e-mail e WhatsApp (razão social, CNPJ e sede preenchidos na spec CN)', () => {
     const dados = dadosDaEmpresa();
     expect(dados).toEqual({
-      razaoSocial: '', cnpj: '', endereco: '',
+      razaoSocial: 'Deu Retorno Ltda', cnpj: '70.626.908/0001-90', endereco: 'Av. Sete de Setembro, 5388, cj. 903, Batel, Curitiba/PR',
       email: EMAIL, encarregado: EMAIL, telefone: TELEFONE,
     });
-    expect(site.juridico.rascunho).toBe(true);
     const docs = carregarDocumentos(dados);
     const todos = docs.map((d) => d.html).join('\n');
     expect(EMAIL).toMatch(/^[^@\s]+@[^@\s]+$/);
     expect(todos).toContain(EMAIL);
-    expect(todos).toContain(TELEFONE);
+    // a v3 do app já traz o WhatsApp escrito ("(42) 99933-2773"), sem o campo [TELEFONE]
+    expect(todos).toContain(TELEFONE.replace(/^\+55 (\d\d) /, '($1) '));
     expect(todos).not.toMatch(/\[(E-MAIL|TELEFONE|E-MAIL DO ENCARREGADO)\]/);
-    // razão social e CNPJ continuam por preencher
-    expect(todos).toMatch(/CNPJ \(a informar\)/);
+    expect(todos).toContain('CNPJ 70.626.908/0001-90');
     // nenhum "(a informar)" logo depois de "e-mail" ou "WhatsApp"
     expect(todos).not.toMatch(/(e-mail|WhatsApp)\s*\(a informar\)/i);
   });

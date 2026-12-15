@@ -16,7 +16,15 @@ export function organizacao(site: ConfigSite): Record<string, unknown> {
   if (site.empresa.instagram.trim()) org.sameAs = [`https://www.instagram.com/${site.empresa.instagram.trim()}/`];
   if (site.empresa.cidade.trim()) {
     const [cidade, uf] = site.empresa.cidade.split(',').map((s) => s.trim());
-    org.address = { '@type': 'PostalAddress', addressLocality: cidade, addressRegion: uf, addressCountry: 'BR' };
+    const rua = site.empresa.endereco.split(',').slice(0, 3).join(',').trim(); // "Av. ..., número, complemento"
+    org.address = {
+      '@type': 'PostalAddress',
+      ...(rua ? { streetAddress: rua } : {}),
+      addressLocality: cidade,
+      addressRegion: uf,
+      ...(site.empresa.cep.trim() ? { postalCode: site.empresa.cep.trim() } : {}),
+      addressCountry: 'BR',
+    };
   }
   if (site.empresa.emailContato.trim()) org.email = site.empresa.emailContato.trim();
   return org;
