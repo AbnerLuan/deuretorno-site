@@ -1,6 +1,6 @@
 # Contrato de licença de uso e prestação de serviço — Deu Retorno
 
-Versão 3 · vigente desde 14/12/2026
+Versão 4 · vigente desde 16/12/2026
 
 **CONTRATADA:** Deu Retorno Ltda, CNPJ 70.626.908/0001-90, Av. Sete de Setembro, 5388, conj. 903, 9º andar, Cond. Professor Octavio de, Batel, Curitiba/PR, CEP 80240-000, e-mail contato@deuretorno.com.br ("Deu Retorno").
 **CONTRATANTE:** empresa ou profissional identificado no cadastro do painel, representado por quem aceitou eletronicamente este contrato ("Cliente").
@@ -19,13 +19,13 @@ Fazem parte deste contrato: [Termos de uso](/termos/termos-de-uso), [Acordo de t
 1.3. Não inclui: o número de WhatsApp (é do Cliente), tarifas da Meta na API oficial, redação de anúncios, gestão de tráfego, atendimento humano e qualquer orientação de saúde.
 
 ## 2. Planos e preço
-| Plano | Mensal (cartão de crédito) | Anual à vista (Pix ou boleto) |
-|---|---|---|
-| Estética | R$ 297,00 | R$ 2.673,00 |
-| Outros nichos | conforme proposta ou painel | conforme proposta ou painel |
+| Plano | Mensal (cartão de crédito) | Anual à vista (Pix ou boleto) | Anual no cartão (12x) |
+|---|---|---|---|
+| Estética | R$ 297,00 | R$ 2.673,00 | 12x de R$ 237,00 (total R$ 2.844,00) |
+| Outros nichos | conforme proposta ou painel | conforme proposta ou painel | conforme proposta ou painel |
 
 2.1. O plano, o valor e a forma de pagamento contratados aparecem no painel e na confirmação enviada ao Cliente. Condições especiais combinadas (desconto, preço especial, teste estendido, cortesia) valem pelo prazo registrado e aparecem no painel.
-2.2. O anual parcelado no cartão, quando oferecido, segue a proposta enviada ao Cliente.
+2.2. **Anual no cartão:** o plano anual também pode ser pago em 12 parcelas no cartão de crédito, cobradas uma por mês a partir da primeira cobrança. O total (12x de R$ 237,00, ou R$ 2.844,00, no plano de estética) é maior do que o anual à vista (R$ 2.673,00 por Pix ou boleto), porque inclui o custo do parcelamento. O Cliente escolhe entre as duas formas antes da primeira cobrança.
 2.3. Franquia de mensagens e eventual excedente constam do plano. O Cliente é avisado antes de chegar ao limite.
 2.4. **Reajuste e mudança de preço:** o preço pode ser reajustado uma vez a cada 12 meses pelo IPCA ou pelo índice que o substituir. Qualquer outra mudança de preço é avisada por e-mail e no painel com pelo menos 30 dias de antecedência e só vale a partir do vencimento seguinte a esse prazo. No plano anual, o preço novo só vale na renovação. Se o Cliente não concordar, pode cancelar sem multa antes de o novo preço valer.
 
@@ -33,7 +33,7 @@ Fazem parte deste contrato: [Termos de uso](/termos/termos-de-uso), [Acordo de t
 3.1. O serviço começa com 30 dias de teste, nas condições do [Termo do teste gratuito](/termos/termo-do-teste). Se o Cliente não cancelar até o 30º dia, a primeira cobrança ocorre no 31º dia.
 
 ## 4. Cobrança
-4.1. A cobrança é feita pelo intermediador de pagamentos Asaas. O plano mensal é cobrado só no cartão de crédito, de forma recorrente. O plano anual à vista é pago por Pix ou boleto. O cartão é digitado na página segura do Asaas; a Deu Retorno nunca vê nem guarda o número do cartão.
+4.1. A cobrança é feita pelo intermediador de pagamentos Asaas. O plano mensal é cobrado só no cartão de crédito, de forma recorrente. O plano anual à vista é pago por Pix ou boleto, e o anual no cartão é cobrado em 12 parcelas mensais. **O cartão pode ser cadastrado já durante o teste**, na página segura do Asaas. No plano mensal, o cartão é cadastrado sem cobrança e a primeira cobrança é no 31º dia. No anual em 12x, a primeira parcela vence no 31º dia; se o Cliente pagar a fatura antes do vencimento, a compra no cartão é feita no dia do pagamento. O cartão é digitado só na página segura do Asaas; a Deu Retorno nunca vê nem guarda o número do cartão.
 4.2. Nota fiscal emitida quando o pagamento é confirmado. Teste gratuito não gera nota.
 4.3. **Atraso:** o 1º dia de atraso é o dia seguinte ao vencimento. Do 1º ao 4º dia, o painel mostra o aviso e o link da fatura, e o Asaas envia lembretes por e-mail. **No 5º dia de atraso, a IA é suspensa:** deixa de responder e de fazer retomadas, mas as mensagens que chegam continuam guardadas e continuam chegando ao celular do Cliente. Ao confirmar o pagamento, o serviço volta automaticamente, sem resposta retroativa às mensagens do período.
 4.4. **No 15º dia de atraso, a assinatura é cancelada automaticamente.** O Cliente continua entrando no painel para ver o histórico e pagar o que estiver em aberto. Pagar depois do cancelamento não reativa a assinatura: para voltar, o Cliente fala com a equipe e contrata uma assinatura nova.
@@ -42,8 +42,8 @@ Fazem parte deste contrato: [Termos de uso](/termos/termos-de-uso), [Acordo de t
 ## 5. Vigência, cancelamento e renovação
 5.1. **Plano mensal:** vigência mensal, renovada automaticamente. O Cliente pode cancelar a qualquer momento, **sem multa**, pelo WhatsApp de suporte ou pelo e-mail contato@deuretorno.com.br e, quando a opção existir, pelo painel. A Deu Retorno confirma por escrito. Por padrão, o serviço continua até o fim do período já pago e não há cobrança seguinte; o Cliente pode pedir o cancelamento imediato.
 5.2. **Plano anual:** vigência de 12 meses. Cancelamento antecipado: o Cliente recebe de volta o valor proporcional aos meses não usados, descontada a diferença entre o preço mensal e o preço anual dos meses já usados. Sem outra multa.
-5.3. **Arrependimento:** em até 7 dias depois da primeira cobrança, o Cliente pode desistir pelo mesmo canal em que contratou (ou pelo WhatsApp ou e-mail de suporte) e recebe o valor integral de volta. A Deu Retorno confirma o pedido na hora e pede o estorno ao Asaas e à administradora do cartão (Decreto 7.962/2013, art. 5º). Este direito é dado por liberalidade, mesmo que a lei não o exija na relação entre empresas.
-5.4. **Renovação do anual:** avisada ao Cliente, pelos canais de contato da conta, pelo menos 30 dias antes, com valor e data. O Cliente pode recusar a renovação até a data da cobrança.
+5.3. **Arrependimento:** em até 7 dias depois da primeira cobrança (no anual em 12x, contados do dia em que a compra no cartão foi feita), o Cliente pode desistir pelo mesmo canal em que contratou (ou pelo WhatsApp ou e-mail de suporte) e recebe o valor integral de volta. A Deu Retorno confirma o pedido na hora e pede o estorno ao Asaas e à administradora do cartão (Decreto 7.962/2013, art. 5º). Este direito é dado por liberalidade, mesmo que a lei não o exija na relação entre empresas.
+5.4. **Renovação do anual:** avisada ao Cliente, pelos canais de contato da conta, pelo menos 30 dias antes, com valor e data. O Cliente pode recusar a renovação até a data da cobrança. No anual em 12x no cartão, a renovação é um novo parcelamento de 12 parcelas: a Deu Retorno gera a fatura da primeira parcela e a envia antes do fim do período. Se ela não for paga até o vencimento, valem as cláusulas 4.3 e 4.4: atraso, suspensão da IA no 5º dia e cancelamento automático no 15º dia.
 5.5. A Deu Retorno pode encerrar o contrato com 30 dias de aviso, devolvendo o valor de período pago e não usado; ou antes disso em caso de violação grave dos [Termos de uso](/termos/termos-de-uso) ou uso ilegal, com aviso por escrito e o motivo.
 
 ## 6. Obrigações do Cliente
