@@ -28,7 +28,7 @@ describe('normalização (mesma regra do app, CALD.2)', () => {
     expect(normalizarWhatsApp(v)).toBe('5542900000001');
   });
   it('fixo de 8 dígitos', () => expect(normalizarWhatsApp('(42) 3000-0001')).toBe('554230000001'));
-  it.each(['(20) 90000-0001', '429000000', '42900000001234', '', '12345'])('recusa %s', (v) => {
+  it.each(['(20) 90000-0001', '+1 415 555 2671', '14155552671', '(42) 80000-0001', '(42) 6000-0001', '(42) 9000-0001', '429000000', '42900000001234', '', '12345'])('recusa %s', (v) => {
     expect(normalizarWhatsApp(v)).toBeNull();
   });
   it('lista de DDDs tem 67 códigos e não tem 20, 23 nem 10', () => {

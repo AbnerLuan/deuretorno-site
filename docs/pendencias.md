@@ -129,3 +129,8 @@ Pendente:
 - **[depois do merge do PR do app (Parte A, LD5)]** rodar `npm run termos -- <assistente-java na main>` para copiar a Política v5 (retenção de 12 meses e §2.1 novo), depois `npm test`, build e e-mail ao dono. **Não foi feito agora** (a v5 ainda não está na `main` do app).
 - **[publicação]** o bloco `@lead` do Caddy só vai para a VPS junto com a página (`deploy/checklist-publicacao.md`); a LP segue sem indexar.
 - **[dono]** ao testar na VPS, conferir que `POST /api/site/lead` volta `202` e o lead aparece em `/admin/equipe/leads`.
+
+Atualização de 16/12 (decisões do dono, depois da revisão):
+- **Textos aprovados:** o dono aprovou "Conversar antes no WhatsApp" (Fechamento), o bloco "Fale com a gente" com a linha de apoio e a mensagem P3 ("Oi! Sou Maria, tenho estética/clínica. Deixei meu contato no site..."). A LP pode ter o termo "clínica"; só o sistema (painel) evita, por servir a vários nichos.
+- **Validação do WhatsApp endurecida (casa com o app):** depois do DDD, 9 dígitos exigem começar em 9 (celular) e 8 dígitos começam em 2 a 5 (fixo). "+1 415 555 2671" dá erro na linha. Substitui a decisão anterior "sem exigir o 9 inicial".
+- **Formulário sem JS:** o botão nasce `disabled` e o form é `method="post"`, para nunca pôr nome e número na URL se o script não carregar.

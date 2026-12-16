@@ -49,7 +49,7 @@ export function mascararWhatsApp(valor: string): string {
   return `(${ddd}) ${resto.slice(0, corte)}-${resto.slice(corte)}`;
 }
 
-/** 55 + DDD válido + 8 ou 9 dígitos; null se não servir. Mesma regra do app. */
+/** 55 + DDD válido + celular (9 dígitos, começa em 9) ou fixo (8 dígitos, começa em 2 a 5); null se não servir. Mesma regra do app. */
 export function normalizarWhatsApp(valor: string): string | null {
   let d = soDigitos(valor);
   if (d.length === 12 || d.length === 13) {
@@ -58,6 +58,8 @@ export function normalizarWhatsApp(valor: string): string | null {
   }
   if (d.length !== 10 && d.length !== 11) return null;
   if (!DDDS.has(d.slice(0, 2))) return null;
+  // Formato brasileiro: celular tem 9 dígitos começando em 9; fixo tem 8 começando em 2 a 5.
+  if (d.length === 11 ? d[2] !== '9' : !/[2-5]/.test(d[2])) return null;
   return `55${d}`;
 }
 

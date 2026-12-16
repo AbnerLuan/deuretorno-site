@@ -108,13 +108,13 @@ for (const tela of [{ nome: 'desktop', viewport: { width: 1280, height: 900 } },
     test('CALD.24: erro na linha do campo, sem enviar e sem apagar o digitado', async ({ page }) => {
       const cap = await interceptar(page, responder(202));
       await page.goto('/estetica/');
-      await preencher(page, 'A', '20900000001');
+      await preencher(page, 'A', '+1 415 555 2671');
       await page.locator('#contato button[type=submit]').click();
       await expect(page.locator('[data-erro="nome"]')).toBeVisible();
       await expect(page.locator('[data-erro="whatsapp"]')).toBeVisible();
       await expect(page.locator('[data-erro="nome"]')).toContainText('nome');
       await expect(page.locator('#contato-nome')).toHaveValue('A');
-      await expect(page.locator('#contato-whatsapp')).toHaveValue('(20) 90000-0001');
+      await expect(page.locator('#contato-whatsapp')).toHaveValue('(14) 15555-2671');
       await expect(page.locator('#contato-nome')).toBeFocused();
       expect(cap.corpos).toHaveLength(0);
       expect(cap.waUrls).toHaveLength(0);
