@@ -13,6 +13,7 @@ describe('suporte vazio (CA02.6)', () => {
     const c = await AstroContainer.create();
     const html = await c.renderToString(PaginaEstetica);
     expect(html).not.toContain('data-suporte');
+    expect(html).not.toContain('data-contato');
     expect(html).not.toContain('wa.me');
     const rodape = html.slice(html.indexOf('<footer'), html.indexOf('</footer>'));
     expect(rodape).not.toContain('WhatsApp');

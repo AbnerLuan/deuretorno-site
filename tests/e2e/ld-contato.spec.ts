@@ -140,6 +140,19 @@ for (const tela of [{ nome: 'desktop', viewport: { width: 1280, height: 900 } },
   });
 }
 
+test('sem o JS do contato: botão desabilitado, nenhuma navegação com dados na URL e o botão direto à mão', async ({ page }) => {
+  await page.route('**/_astro/Contato*.js', (r) => r.abort());
+  await page.goto('/estetica/');
+  const botao = page.locator('#contato button[type=submit]');
+  await expect(botao).toBeDisabled();
+  await page.locator('#contato-nome').fill('Marina Teste');
+  await page.locator('#contato-whatsapp').fill('42900000001');
+  await page.locator('#contato-nome').press('Enter'); // envio implícito: botão desabilitado não envia
+  await page.waitForTimeout(300);
+  expect(new URL(page.url()).search).toBe('');
+  await expect(page.locator('#contato [data-whatsapp-direto]')).toBeVisible();
+});
+
 test.describe('medição e texto (CALD.26, CALD.27)', () => {
   test('CALD.26: eventos de medição levam nicho e origem, nunca nome ou número', async ({ page }) => {
     const eventos: [string, Record<string, string> | undefined][] = [];

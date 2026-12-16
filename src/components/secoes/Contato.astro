@@ -29,7 +29,7 @@ const { rotulo, titulo, apoio, nicho, pagina, politicaVersao } = Astro.props;
       <p class="texto-grande">{apoio}</p>
     </div>
     <div class="cartao cartao-contato">
-      <form data-contato data-destino={site.empresa.whatsappVendas} data-politica={politicaVersao} data-pagina={pagina} novalidate>
+      <form data-contato method="post" data-destino={site.empresa.whatsappVendas} data-politica={politicaVersao} data-pagina={pagina} novalidate>
         <div class="campo">
           <label for="contato-nome">Seu nome</label>
           <input id="contato-nome" name="nome" type="text" autocomplete="given-name" maxlength="60" required aria-describedby="erro-nome" />
@@ -58,7 +58,7 @@ const { rotulo, titulo, apoio, nicho, pagina, politicaVersao } = Astro.props;
           <label for="contato-site">Deixe este campo vazio</label>
           <input id="contato-site" name="site" type="text" tabindex="-1" autocomplete="off" />
         </div>
-        <button type="submit" class="enviar">Chamar no WhatsApp</button>
+        <button type="submit" class="enviar" disabled>Chamar no WhatsApp</button>
         <p class="lgpd">Usamos seus dados só para falar com você sobre a Deu Retorno. <a href="/privacidade/">Veja a Política de privacidade.</a></p>
       </form>
       <div class="direto">

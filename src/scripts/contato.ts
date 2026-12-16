@@ -27,6 +27,8 @@ export function iniciarContato(doc: Document, deps: Dependencias = {}): void {
   const botao = form.querySelector<HTMLButtonElement>('button[type="submit"]');
   const rotuloOriginal = botao?.textContent ?? '';
   let enviando = false;
+  // O botão nasce desabilitado no HTML: sem este script, o envio padrão do navegador poria nome e número na URL.
+  if (botao) botao.disabled = false;
 
   const mostrarErros = (erros: Erros) => {
     for (const nome of CAMPOS) {

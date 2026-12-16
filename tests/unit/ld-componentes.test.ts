@@ -45,6 +45,12 @@ describe('bloco de contato (CALD.21, CALD.27)', () => {
     expect(html).not.toMatch(/display:\s*none/);
   });
 
+  it('sem JS não há envio padrão: botão nasce disabled e o form é method="post" sem action', () => {
+    expect(html).toMatch(/<button[^>]*class="enviar"[^>]*\bdisabled\b/);
+    expect(html).toMatch(/<form[^>]*data-contato[^>]*method="post"/);
+    expect(html).not.toMatch(/<form[^>]*\baction=/);
+  });
+
   it('texto da LGPD (P7) com o link da Política, sem caixa de "aceito"', () => {
     const limpo = html.replace(/ data-astro-cid-\w+/g, '');
     expect(limpo).toContain('Usamos seus dados só para falar com você sobre a Deu Retorno. <a href="/privacidade/">Veja a Política de privacidade.</a>');

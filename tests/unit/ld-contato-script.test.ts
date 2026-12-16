@@ -40,6 +40,14 @@ const resposta = (status: number) => ({ ok: status >= 200 && status < 300, statu
 const WA = 'https://wa.me/5542999332773?text=';
 const msgP3 = 'Oi! Sou Marina Teste, tenho estética/clínica. Deixei meu contato no site da Deu Retorno e quero saber mais.';
 
+describe('habilitação do botão', () => {
+  it('o botão nasce disabled no HTML e o script o habilita', () => {
+    document.querySelector('button')!.disabled = true;
+    iniciarContato(document, { navegar });
+    expect(document.querySelector('button')!.disabled).toBe(false);
+  });
+});
+
 describe('envio válido (CALD.22)', () => {
   it('faz o POST com os campos e depois abre o WhatsApp com a P3', async () => {
     const fetchFalso = vi.fn().mockResolvedValue(resposta(202));
