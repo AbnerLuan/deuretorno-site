@@ -28,6 +28,7 @@ test.describe('página de estética', () => {
       'Do cadastro à primeira conversa em 4 passos.',
       'Gente de verdade, não uma central.',
       'Um plano só. Tudo incluído.',
+      'Prefere conversar antes de testar?',
       'Antes de testar, você quer saber.',
       'Atendimento que dá retorno.',
     ]);

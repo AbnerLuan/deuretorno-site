@@ -47,7 +47,7 @@ describe('bloco de contato (CALD.21, CALD.27)', () => {
 
   it('texto da LGPD (P7) com o link da Política, sem caixa de "aceito"', () => {
     const limpo = html.replace(/ data-astro-cid-\w+/g, '');
-    expect(limpo).toContain('Usamos seus dados só para falar com você sobre a Deu Retorno. Veja a <a href="/privacidade/">Política de privacidade</a>.');
+    expect(limpo).toContain('Usamos seus dados só para falar com você sobre a Deu Retorno. <a href="/privacidade/">Veja a Política de privacidade.</a>');
     expect(html).not.toContain('type="checkbox"');
   });
 

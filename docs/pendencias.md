@@ -105,3 +105,27 @@ Spec: `assistente-java/docs/pedidos/2026-12-14-cnpj/spec-cn-dados-da-empresa.md`
 - **CN7:** texto de cartão e 12x não mudou (aguarda P5 e a conta PJ do Asaas).
 - **[dono]** "Quem atende você" diz "Somos de Ponta Grossa (PR) e atendemos clínicas de todo o Brasil". Não mudei: em 12/12 o dono decidiu manter a seção, e o texto fala de onde a equipe atende, não da sede. Se a equipe passar a se apresentar por Curitiba, trocar em `src/conteudo/estetica.ts`.
 - Ao publicar uma nova versão dos termos no app: `npm run termos -- <assistente-java na main>`, `npm test`, build e publicar o site.
+
+## 12. Spec LD: leads do site (Parte B) — 16/12
+
+Spec: `docs/spec-ld-leads-do-site.md` (cópia da spec do cofre), Parte B (LD6 a LD10). Desenvolvido contra mock (`page.route`): a rota `POST /api/site/lead` do app (Parte A, outro PR) ainda não estava no ar.
+
+Decisões do dono: P1 `site.empresa.whatsappVendas = '5542999332773'` (o mesmo do suporte); P2 o cadastro de 30 dias continua o botão principal (coral), o bloco entra logo depois do Plano e há um link no Fechamento; Fase 2 (IA respondendo o lead) fora.
+
+Decisões tomadas por recomendação (registrar objeção, se houver):
+- **Fechamento:** o texto do botão direto é "Conversar antes no WhatsApp", e não "Falar no WhatsApp" como na spec: o Fechamento já tem o link de suporte "Falar no WhatsApp" (sem mensagem pronta), e dois links com o mesmo texto e destinos diferentes confundem leitor de tela e teste. No bloco de contato o texto é "Falar no WhatsApp", como na spec. Os dois mantêm o evento `lead_whatsapp_direto`.
+- **Mensagem P3:** `{tipo de negócio}` vira a frase minúscula do tipo (`estética/clínica`, `marcenaria/planejados`, `imobiliária`; `Outro` vira `outro tipo de negócio`), para a frase ficar natural: "tenho estética/clínica". A faixa entra como "Recebo até 20 / 20 a 50 / mais de 50 mensagens por dia."
+- **`politica_versao`:** número da versão da Política de privacidade no manifesto copiado (hoje `4`; `5` depois da cópia), e não a data de `site.juridico.versao`. É a "versão da Política mostrada".
+- **Textos novos (não vieram da spec):** rótulo "Fale com a gente" e linha de apoio "Deixe seu nome e seu WhatsApp. A gente abre a conversa com você e tira as dúvidas, sem compromisso." (`src/conteudo/estetica.ts`, `contato`); sem promessa de prazo. **[dono]** aprovar o texto.
+- **Link da LGPD:** o link cobre "Veja a Política de privacidade." (a frase da P7 é a mesma), em linha própria, para ter 44 px de área de toque no celular.
+- **Medição:** `lead_formulario` e `lead_whatsapp_direto` passam por `medir()`, que só age com Umami carregado; o pixel só existe depois do "Aceitar". `lead_formulario` mapeia para `Lead` e `lead_whatsapp_direto` para `Contact` no pixel. O evento do formulário leva `nicho`, `fonte`, `meio` e `campanha` (utm), nunca nome ou número.
+- **Validação do WhatsApp:** mesma regra do app (55 + DDD da lista fixa + 8 ou 9 dígitos); o app é quem decide de fato (o site só evita envio óbvio errado). Um número com erro nunca bloqueia o WhatsApp depois de aceito pelo formulário.
+- **Botão direto abre em nova aba** (`target="_blank"`, como o link de suporte); o formulário usa a mesma aba (`location.assign`, D6).
+- **Trava do build (LD10):** `scripts/verificar-dist.ts` e `pendenciasDeLancamento` recusam `contato.ligado = true` com `whatsappVendas` vazio ou fora do formato `55 + DDD + número`. Com o número vazio a página, sozinha, apenas não monta o bloco.
+- **Teste existente ajustado:** `tests/unit/suporte-vazio.test.ts` também esvazia `whatsappVendas` (o teste afirma que não há link `wa.me` na página sem números de WhatsApp).
+- **Caddy:** `caddy validate` passou com `caddy:2` por Docker (sem binário no PC). Só `/api/site/lead` vai para `atendimento:8000`, com `request_body max_size 4KB`; CSP igual. Falta confirmar na VPS, no deploy, que o app recebe o IP real por `X-Forwarded-For` (`server.forward-headers-strategy=native`) e que o container `caddy` alcança `atendimento` pela rede interna.
+
+Pendente:
+- **[depois do merge do PR do app (Parte A, LD5)]** rodar `npm run termos -- <assistente-java na main>` para copiar a Política v5 (retenção de 12 meses e §2.1 novo), depois `npm test`, build e e-mail ao dono. **Não foi feito agora** (a v5 ainda não está na `main` do app).
+- **[publicação]** o bloco `@lead` do Caddy só vai para a VPS junto com a página (`deploy/checklist-publicacao.md`); a LP segue sem indexar.
+- **[dono]** ao testar na VPS, conferir que `POST /api/site/lead` volta `202` e o lead aparece em `/admin/equipe/leads`.

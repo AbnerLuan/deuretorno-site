@@ -24,6 +24,8 @@ try {
     const pagina = await ctx.newPage();
     await pagina.goto('http://127.0.0.1:4321/estetica/', { waitUntil: 'networkidle' });
     await pagina.evaluate(() => document.fonts.ready);
+    // Cabeçalho e barra fixos cobririam o recorte da seção.
+    await pagina.addStyleTag({ content: 'header, [data-barra-fixa] { visibility: hidden !important; }' });
     for (const s of secoes) {
       const el = pagina.locator(s.seletor);
       if (!(await el.count())) continue;

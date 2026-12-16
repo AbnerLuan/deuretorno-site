@@ -59,7 +59,7 @@ const { rotulo, titulo, apoio, nicho, pagina, politicaVersao } = Astro.props;
           <input id="contato-site" name="site" type="text" tabindex="-1" autocomplete="off" />
         </div>
         <button type="submit" class="enviar">Chamar no WhatsApp</button>
-        <p class="lgpd">Usamos seus dados só para falar com você sobre a Deu Retorno. Veja a <a href="/privacidade/">Política de privacidade</a>.</p>
+        <p class="lgpd">Usamos seus dados só para falar com você sobre a Deu Retorno. <a href="/privacidade/">Veja a Política de privacidade.</a></p>
       </form>
       <div class="direto">
         <p>Não quer preencher? Fale direto.</p>
@@ -98,7 +98,7 @@ const { rotulo, titulo, apoio, nicho, pagina, politicaVersao } = Astro.props;
   .enviar:hover { background: var(--dr-petroleo-800); }
   .enviar:disabled { opacity: .7; cursor: progress; }
   .lgpd { font-size: 13px; line-height: 19px; color: var(--dr-cinza-petroleo); }
-  .lgpd a { color: var(--dr-petroleo); }
+  .lgpd a { color: var(--dr-petroleo); display: flex; align-items: center; min-height: 44px; }
   .direto { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding-top: 22px; border-top: 1px solid var(--dr-linha); }
   .direto p { font-size: 16px; line-height: 24px; color: var(--dr-cinza-petroleo); }
   @media (max-width: 480px) { .enviar { align-self: stretch; } }
