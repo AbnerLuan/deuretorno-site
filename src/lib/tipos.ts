@@ -17,6 +17,8 @@ export interface ConfigEmpresa {
   emailContato: string;
   /** WhatsApp de suporte (o mesmo do painel), só dígitos com DDI e DDD: 5542999999999. Vazio: os links de suporte somem. */
   whatsappSuporte: string;
+  /** WhatsApp que recebe o formulário e o botão direto de venda (Spec LD), só dígitos com DDI e DDD. Vazio: o bloco de contato e o botão somem. */
+  whatsappVendas: string;
 }
 
 export interface ConfigMedicao {
@@ -97,5 +99,9 @@ export interface ConfigNicho {
   relatorio: {
     /** true: tela de exemplo com o selo "Exemplo ilustrativo". */
     ilustrativo: boolean;
+  };
+  contato: {
+    /** true: bloco "Prefere conversar antes de testar?" (formulário + WhatsApp). Exige site.empresa.whatsappVendas (o build falha sem ele). */
+    ligado: boolean;
   };
 }
