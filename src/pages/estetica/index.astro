@@ -15,12 +15,14 @@ import Calculadora from '../../components/secoes/Calculadora.astro';
 import ComoFunciona from '../../components/secoes/ComoFunciona.astro';
 import QuemAtende from '../../components/secoes/QuemAtende.astro';
 import Plano from '../../components/secoes/Plano.astro';
+import Contato from '../../components/secoes/Contato.astro';
 import Perguntas from '../../components/secoes/Perguntas.astro';
 import Fechamento from '../../components/secoes/Fechamento.astro';
 import { site, estetica as cfg } from '../../config';
 import * as t from '../../conteudo/estetica';
 import { linkWhatsApp, formatarTelefone } from '../../lib/links';
 import { imagem } from '../../lib/imagens';
+import { lerManifesto } from '../../lib/termos';
 import { organizacao, servico, perguntasFrequentes } from '../../lib/dadosEstruturados';
 
 const cadastro = cfg.cadastroUrl;
@@ -39,6 +41,10 @@ const video = cfg.video.arquivo.trim()
   ? { ...t.demonstracao.video, arquivo: cfg.video.arquivo.trim(), legenda: cfg.video.legenda.trim(), capa: imagem(cfg.video.capa), capaAlt: cfg.video.capaAlt }
   : null;
 const temDemonstracao = !!(whatsapp || video);
+
+// Bloco de contato (Spec LD): campo vazio = bloco some. A versão da Política vai junto do lead.
+const temContato = cfg.contato.ligado && !!site.empresa.whatsappVendas.trim();
+const politicaVersao = lerManifesto().find((d) => d.codigo === 'privacidade')?.versao ?? '';
 
 const jsonLd = [
   organizacao(site),
@@ -59,6 +65,7 @@ const jsonLd = [
     <ComoFunciona {...t.comoFunciona} />
     <QuemAtende {...t.quemAtende} foto={imagem(cfg.equipe.foto)} fotoAlt={cfg.equipe.fotoAlt} depoimento={cfg.depoimento} />
     <Plano cadastroUrl={cadastro} {...t.plano} />
+    {temContato && <Contato {...t.contato} nicho={cfg.slug} pagina="/estetica/" politicaVersao={politicaVersao} />}
     <Perguntas {...t.perguntas} />
     <Fechamento cadastroUrl={cadastro} {...t.fechamento} />
   </main>

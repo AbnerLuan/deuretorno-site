@@ -3,6 +3,7 @@
 import BotaoCta from '../BotaoCta.astro';
 import SetaFundo from '../SetaFundo.astro';
 import LinkSuporte from '../LinkSuporte.astro';
+import BotaoWhatsapp from '../BotaoWhatsapp.astro';
 interface Props { cadastroUrl: string; titulo: string; texto: string }
 const { cadastroUrl, titulo, texto } = Astro.props;
 ---
@@ -14,7 +15,10 @@ const { cadastroUrl, titulo, texto } = Astro.props;
       <p class="texto">{texto}</p>
       <LinkSuporte local="fechamento" tom="coral" />
     </div>
-    <BotaoCta href={cadastroUrl} local="fechamento" variante="petroleo" />
+    <div class="acoes">
+      <BotaoCta href={cadastroUrl} local="fechamento" variante="petroleo" />
+      <BotaoWhatsapp local="fechamento" tom="coral" texto="Conversar antes no WhatsApp" />
+    </div>
   </div>
 </section>
 
@@ -30,6 +34,7 @@ const { cadastroUrl, titulo, texto } = Astro.props;
     font-family: var(--fonte-titulo); font-weight: 800; font-size: clamp(40px, 7vw, 96px);
     line-height: 0.98; letter-spacing: -0.045em; color: var(--dr-petroleo); max-width: 900px;
   }
+  .acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
   .texto-bloco { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
   .texto { font-size: clamp(18px, 1.7vw, 21px); line-height: 1.5; font-weight: 500; color: var(--dr-petroleo); max-width: 600px; }
 </style>

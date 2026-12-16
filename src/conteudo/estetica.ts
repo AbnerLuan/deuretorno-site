@@ -198,6 +198,12 @@ export const perguntas = {
   ],
 };
 
+export const contato = {
+  rotulo: 'Fale com a gente',
+  titulo: 'Prefere conversar antes de testar?',
+  apoio: 'Deixe seu nome e seu WhatsApp. A gente abre a conversa com você e tira as dúvidas, sem compromisso.',
+};
+
 export const fechamento = {
   titulo: 'Atendimento que dá retorno.',
   texto: 'Teste por 30 dias. Pede cartão, mas só cobra no dia 31. Se o primeiro mês não mostrar ganho, você cancela com uma mensagem, sem multa.',

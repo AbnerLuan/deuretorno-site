@@ -102,7 +102,7 @@ describe('página de estética com a configuração atual (CA01.1, CA01.8, CA01.
   it('seções na ordem do §2', () => {
     const ordem = [
       'titulo-topo', 'Em números', 'titulo-problema', 'titulo-recebe', 'titulo-relatorio', 'titulo-calculadora',
-      'titulo-como', 'titulo-quem', 'titulo-plano', 'titulo-perguntas', 'titulo-fechamento', '<footer', 'data-barra-fixa',
+      'titulo-como', 'titulo-quem', 'titulo-plano', 'titulo-contato', 'titulo-perguntas', 'titulo-fechamento', '<footer', 'data-barra-fixa',
     ];
     const posicoes = ordem.map((m) => html.indexOf(m));
     expect(posicoes.every((p) => p >= 0)).toBe(true);

@@ -4,7 +4,8 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative, resolve } from 'node:path';
 import { encontrarReservados } from '../src/lib/reservados';
-import { site } from '../src/config';
+import { site, nichos } from '../src/config';
+import { erroDeConfiguracaoDoContato } from '../src/lib/contato';
 
 const lancamento = process.argv.includes('--lancamento');
 const raiz = resolve(import.meta.dirname, '..', 'dist');
@@ -17,7 +18,8 @@ function paginas(dir: string): string[] {
   });
 }
 
-const erros: string[] = [];
+// Spec LD (CALD.29): contato ligado sem número de vendas não vai para o ar.
+const erros: string[] = [...erroDeConfiguracaoDoContato(site, nichos)];
 const lista = paginas(raiz);
 for (const arquivo of lista) {
   const conteudo = readFileSync(arquivo, 'utf8');

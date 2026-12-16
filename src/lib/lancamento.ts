@@ -1,6 +1,7 @@
 /** O que falta para publicar. Usado por `npm run build:lancamento` (falha se a lista não estiver vazia). */
 import type { ConfigNicho, ConfigSite } from './tipos';
 import { valoresComReservado } from './reservados';
+import { erroDeConfiguracaoDoContato } from './contato';
 
 export function pendenciasDeLancamento(site: ConfigSite, nichos: Record<string, ConfigNicho>): string[] {
   const falta: string[] = [];
@@ -24,6 +25,7 @@ export function pendenciasDeLancamento(site: ConfigSite, nichos: Record<string, 
     if (n.depoimento && !n.depoimento.autorizadoPorEscrito) falta.push(`${nome}.depoimento sem autorização por escrito.`);
     if (n.video.arquivo && (!n.video.capa || !n.video.legenda)) falta.push(`${nome}.video precisa de capa e legenda.`);
   }
+  falta.push(...erroDeConfiguracaoDoContato(site, nichos));
   for (const caminho of valoresComReservado({ site, nichos })) falta.push(`${caminho} tem texto de espaço reservado.`);
   return falta;
 }

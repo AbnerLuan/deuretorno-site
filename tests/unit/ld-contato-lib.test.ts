@@ -115,3 +115,12 @@ describe('configuração do contato (CALD.29)', () => {
     expect(erroDeConfiguracaoDoContato(ruim, nichos).length).toBe(1);
   });
 });
+
+describe('lançamento também recusa (CALD.29)', () => {
+  it('contato ligado sem número entra nas pendências de lançamento', async () => {
+    const { pendenciasDeLancamento } = await import('../../src/lib/lancamento');
+    const sem = { ...real, empresa: { ...real.empresa, whatsappVendas: '' } };
+    expect(pendenciasDeLancamento(sem, nichos).some((p) => p.includes('whatsappVendas'))).toBe(true);
+    expect(pendenciasDeLancamento(real, nichos).some((p) => p.includes('whatsappVendas'))).toBe(false);
+  });
+});
