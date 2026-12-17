@@ -31,6 +31,16 @@ deuretorno.com.br {
 	# Enquanto não houver página inicial, a raiz leva à página de estética.
 	redir / /estetica/ 302
 
+	# Spec LD: o formulário do site grava o lead no app (mesmo domínio, sem CORS; a CSP não muda).
+	# Só esta rota vai para o app; o corpo passa de no máximo 4 KB.
+	@lead path /api/site/lead
+	handle @lead {
+		request_body {
+			max_size 4KB
+		}
+		reverse_proxy atendimento:8000
+	}
+
 	file_server
 
 	handle_errors 404 {

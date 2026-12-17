@@ -28,6 +28,7 @@ test.describe('página de estética', () => {
       'Do cadastro à primeira conversa em 4 passos.',
       'Gente de verdade, não uma central.',
       'Um plano só. Tudo incluído.',
+      'Prefere conversar antes de testar?',
       'Antes de testar, você quer saber.',
       'Atendimento que dá retorno.',
     ]);
@@ -283,7 +284,7 @@ test('termos: textos do app (versão vigente), links entre documentos e nenhuma 
   await expect(page.locator('h1')).toHaveText('Contrato de serviço');
   await page.goto('/privacidade/');
   await expect(page.locator('h1')).toHaveText('Política de privacidade');
-  await expect(page.locator('main')).toContainText('Versão 4');
+  await expect(page.locator('main')).toContainText('Versão 5');
   await expect(page.locator('main')).toContainText('Curitiba/PR');
   // link do texto do app (/termos/contrato-de-servico) leva à página do site
   await page.goto('/termos/termo-do-teste/');

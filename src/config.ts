@@ -23,6 +23,7 @@ export const site: ConfigSite = {
     instagram: 'deuretorno',
     emailContato: 'contato@deuretorno.com.br',
     whatsappSuporte: '5542999332773',
+    whatsappVendas: '5542999332773',
   },
   medicao: {
     provedor: 'nenhum',
@@ -66,6 +67,9 @@ export const estetica: ConfigNicho = {
   depoimento: null,
   relatorio: {
     ilustrativo: true,
+  },
+  contato: {
+    ligado: true,
   },
 };
 
