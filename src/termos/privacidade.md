@@ -1,6 +1,6 @@
 # Política de privacidade — Deu Retorno
 
-Versão 4 · vigente desde 14/12/2026
+Versão 5 · vigente desde 16/12/2026
 
 Esta política explica como **Deu Retorno Ltda**, CNPJ 70.626.908/0001-90, com sede na Av. Sete de Setembro, 5388, conj. 903, 9º andar, Cond. Professor Octavio de, Batel, Curitiba/PR, CEP 80240-000 ("Deu Retorno", "nós"), trata dados pessoais, conforme a Lei Geral de Proteção de Dados (Lei 13.709/2018, "LGPD"). Contato de privacidade: juliana@deuretorno.com.br.
 
@@ -16,7 +16,7 @@ Esta política explica como **Deu Retorno Ltda**, CNPJ 70.626.908/0001-90, com s
 ## 2. Quais dados, para quê e com qual base legal
 
 ### 2.1 Visitante do site
-- **Dados:** endereço IP, navegador, páginas visitadas, origem do acesso (parâmetros UTM) e, se você preencher um formulário, nome, e-mail, telefone e nome da empresa.
+- **Dados:** endereço IP, navegador, páginas visitadas, origem do acesso (parâmetros UTM) e, se você preencher um formulário, nome, WhatsApp, tipo de negócio e quantas mensagens recebe por dia.
 - **Para quê:** fazer o site funcionar, medir o resultado das páginas e responder o seu contato.
 - **Base legal:** legítimo interesse (LGPD art. 7º IX) para o funcionamento e a medição básica; procedimentos preliminares a um contrato, a seu pedido (art. 7º V), para responder o contato; consentimento (art. 7º I) para cookies de medição não essenciais e para e-mail de marketing. As ferramentas de medição estão descritas na seção 9.
 
@@ -74,7 +74,7 @@ Usamos: conexão criptografada (HTTPS); senhas guardadas só como resumo criptog
 | Registro das retomadas enviadas | 90 dias |
 | Lista "não quero receber retomada" | Sem prazo, enquanto o cliente usar o serviço, porque serve para nunca mais mandar retomada a quem pediu para parar. Se o contato pedir a exclusão dos dados, guardamos só um código derivado do número (hash), sem nome nem conversa. Esse código ainda é dado pessoal, protegido como tal |
 | Cópias de segurança | Até 14 dias; o que foi apagado some das cópias nesse ciclo |
-| Contatos de visitantes que não viraram clientes | 12 meses |
+| Contato deixado no formulário ou no botão do site | 12 meses sem virar cliente; depois é apagado |
 
 Depois do prazo, os dados são apagados ou anonimizados, salvo guarda exigida por lei (LGPD art. 16).
 

@@ -284,7 +284,7 @@ test('termos: textos do app (versão vigente), links entre documentos e nenhuma 
   await expect(page.locator('h1')).toHaveText('Contrato de serviço');
   await page.goto('/privacidade/');
   await expect(page.locator('h1')).toHaveText('Política de privacidade');
-  await expect(page.locator('main')).toContainText('Versão 4');
+  await expect(page.locator('main')).toContainText('Versão 5');
   await expect(page.locator('main')).toContainText('Curitiba/PR');
   // link do texto do app (/termos/contrato-de-servico) leva à página do site
   await page.goto('/termos/termo-do-teste/');

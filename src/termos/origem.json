@@ -1,8 +1,8 @@
 {
   "aviso": "Gerado por `npm run termos`. Não editar: mude o texto no app (assistente-java) e rode o script de novo.",
   "fonte": "assistente-java/src/main/resources/termos/<codigo>/<versao>.md",
-  "branch": "main",
-  "commit": "81b96385",
+  "branch": "spec-ld-leads-do-site",
+  "commit": "a6c481ba",
   "documentos": [
     {
       "codigo": "termos-de-uso",
@@ -11,8 +11,8 @@
     },
     {
       "codigo": "privacidade",
-      "versao": "4",
-      "sha256": "0ffc42efdd80fa80960933bcb699ef2d9bb250151450cc041ee0ad10e92eb338"
+      "versao": "5",
+      "sha256": "7398849c5c23c2ac94ad7dc6a15d78e8d9eb8313d0fbdec95dd35675b9ef96f2"
     },
     {
       "codigo": "contrato-de-servico",

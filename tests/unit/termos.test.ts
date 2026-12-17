@@ -88,12 +88,12 @@ describe('markdownParaHtml', () => {
 
 describe('documentos copiados do app (versão vigente)', () => {
   const docs = carregarDocumentos(dadosDaEmpresa());
-  it('são os 6 do manifesto, na versão vigente do app (termos de uso, contrato e termo do teste v4; privacidade v4; o resto v3), com origem registrada', () => {
+  it('são os 6 do manifesto, na versão vigente do app (termos de uso, contrato e termo do teste v4; privacidade v5; o resto v3), com origem registrada', () => {
     expect(docs.map((d) => d.codigo)).toEqual([
       'termos-de-uso', 'privacidade', 'contrato-de-servico', 'tratamento-de-dados', 'termo-do-teste', 'termo-de-risco-da-conexao',
     ]);
     expect(Object.fromEntries(docs.map((d) => [d.codigo, d.versao]))).toEqual({
-      'termos-de-uso': '4', privacidade: '4', 'contrato-de-servico': '4', 'tratamento-de-dados': '3', 'termo-do-teste': '4', 'termo-de-risco-da-conexao': '3',
+      'termos-de-uso': '4', privacidade: '5', 'contrato-de-servico': '4', 'tratamento-de-dados': '3', 'termo-do-teste': '4', 'termo-de-risco-da-conexao': '3',
     });
     const origem = JSON.parse(readFileSync(resolve(import.meta.dirname, '../../src/termos/origem.json'), 'utf8'));
     expect(origem.documentos).toHaveLength(6);
