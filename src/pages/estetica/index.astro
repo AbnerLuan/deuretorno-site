@@ -4,6 +4,7 @@ import QRCode from 'qrcode';
 import Base from '../../layouts/Base.astro';
 import Cabecalho from '../../components/Cabecalho.astro';
 import Rodape from '../../components/Rodape.astro';
+import WhatsappFlutuante from '../../components/WhatsappFlutuante.astro';
 import BarraFixa from '../../components/BarraFixa.astro';
 import Topo from '../../components/secoes/Topo.astro';
 import Fatos from '../../components/secoes/Fatos.astro';
@@ -71,4 +72,5 @@ const jsonLd = [
   </main>
   <Rodape />
   <BarraFixa cadastroUrl={cadastro} {...t.barraFixa} />
+  <WhatsappFlutuante />
 </Base>

@@ -1,0 +1,35 @@
+---
+/**
+ * Botão flutuante do WhatsApp (Spec WF): canto inferior direito, acima da barra fixa do celular e abaixo do aviso de
+ * cookies. Mesmo destino, mensagem (P4) e evento do botão direto da Spec LD; nunca o verde do WhatsApp.
+ */
+import { site } from '../config';
+import { linkWhatsApp } from '../lib/links';
+import { MENSAGEM_DIRETA } from '../lib/contato';
+
+interface Props { numero?: string }
+const { numero = site.empresa.whatsappVendas } = Astro.props;
+const href = linkWhatsApp(numero, MENSAGEM_DIRETA);
+---
+{href && (
+  <a class="whatsapp-flutuante" href={href} target="_blank" rel="noopener" title="Falar no WhatsApp" data-evento="lead_whatsapp_direto" data-local="flutuante" data-whatsapp-flutuante>
+    <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4A2.5 2.5 0 0 1 4 13.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path></svg>
+    <span class="visualmente-oculto">Falar no WhatsApp (abre o WhatsApp)</span>
+  </a>
+)}
+
+<style>
+  .whatsapp-flutuante {
+    position: fixed; right: 16px; bottom: calc(16px + var(--barra-fixa)); z-index: 20;
+    width: 56px; height: 56px; border-radius: 50%;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: var(--dr-petroleo); color: var(--dr-areia);
+    border: 2px solid var(--dr-areia);
+    box-shadow: 0 12px 28px -10px rgba(15, 42, 48, .45);
+    transition: transform .15s ease;
+  }
+  .whatsapp-flutuante:hover, .whatsapp-flutuante:focus-visible { transform: scale(1.06); color: var(--dr-areia); }
+  .whatsapp-flutuante:focus-visible { outline: 3px solid var(--dr-coral); outline-offset: 3px; }
+  @media (min-width: 721px) { .whatsapp-flutuante { right: 24px; bottom: 24px; } }
+  @media (prefers-reduced-motion: reduce) { .whatsapp-flutuante { transition: none; } }
+</style>
