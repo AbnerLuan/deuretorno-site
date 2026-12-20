@@ -113,12 +113,15 @@ test.describe('página de estética', () => {
     expect(cores).toEqual([]);
   });
 
-  test('não indexável e robots.txt bloqueando tudo (CA01.14)', async ({ page, request }) => {
+  test('indexável, robots.txt liberando e sitemap com a página (CA01.14, lançamento)', async ({ page, request }) => {
     await page.goto('/estetica/');
-    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex, nofollow');
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'index, follow');
     const robots = await (await request.get('/robots.txt')).text();
-    expect(robots).toContain('Disallow: /');
-    expect((await request.get('/sitemap.xml')).status()).toBe(404);
+    expect(robots).toContain('Allow: /');
+    expect(robots).not.toContain('Disallow: /');
+    const mapa = await request.get('/sitemap.xml');
+    expect(mapa.status()).toBe(200);
+    expect(await mapa.text()).toContain('https://deuretorno.com.br/estetica/');
   });
 
   test('"/" leva à página de estética', async ({ page }) => {
@@ -258,14 +261,14 @@ test.describe('suporte e medição (CA02.6, CA02.10)', () => {
 
 test.describe('termos e privacidade (CA01.18)', () => {
   for (const caminho of ['/termos/', '/privacidade/', '/termos/contrato-de-servico/', '/termos/tratamento-de-dados/', '/termos/termo-do-teste/', '/termos/termo-de-risco-da-conexao/']) {
-    test(`${caminho} sem RASCUNHO, com CNPJ e sede (CN6) e noindex enquanto o site é prévia`, async ({ page }) => {
+    test(`${caminho} sem RASCUNHO, com CNPJ e sede (CN6) e indexável depois do lançamento`, async ({ page }) => {
       await page.goto(caminho);
       await expect(page.locator('.rascunho')).toHaveCount(0);
       await expect(page).not.toHaveTitle(/RASCUNHO/);
       await expect(page.locator('main')).toContainText('70.626.908/0001-90');
       await expect(page.locator('main')).not.toContainText('(a informar)');
       await expect(page.locator('footer')).toContainText('CNPJ 70.626.908/0001-90');
-      await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex, nofollow');
+      await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'index, follow');
     });
   }
 });
