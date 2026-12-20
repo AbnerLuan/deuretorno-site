@@ -14,11 +14,8 @@ const completo = (): { s: ConfigSite; n: ConfigNicho } => ({
 });
 
 describe('build de lançamento (CA01.19)', () => {
-  it('a configuração atual não pode ser publicada e diz o que falta', () => {
-    const falta = pendenciasDeLancamento(site, { estetica });
-    // empresa e termos já estão completos (spec CN, 14/12); o que segura o lançamento é a indexação e o que é do nicho
-    expect(falta.join('\n')).toMatch(/indexar/);
-    expect(falta.join('\n')).not.toMatch(/razaoSocial|cnpj|rascunho|juridico\.versao/);
+  it('a configuração atual pode ser publicada (lançamento, 20/12)', () => {
+    expect(pendenciasDeLancamento(site, { estetica })).toEqual([]);
   });
 
   it('configuração completa passa', () => {

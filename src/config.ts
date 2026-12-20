@@ -13,7 +13,7 @@ export const site: ConfigSite = {
   dominio: 'https://deuretorno.com.br',
   nome: 'Deu Retorno',
   // Liga a indexação no lançamento.
-  indexar: false,
+  indexar: true,
   empresa: {
     razaoSocial: 'Deu Retorno Ltda',
     cnpj: '70.626.908/0001-90',

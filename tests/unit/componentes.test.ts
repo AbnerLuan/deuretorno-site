@@ -133,8 +133,9 @@ describe('página de estética com a configuração atual (CA01.1, CA01.8, CA01.
     expect(html).not.toMatch(/data-cta[^>]*href="#teste"|href="#teste"[^>]*data-cta/);
   });
 
-  it('noindex enquanto site.indexar for falso; dados estruturados válidos', () => {
-    expect(html).toContain('content="noindex, nofollow"');
+  it('indexável depois do lançamento (site.indexar); dados estruturados válidos', () => {
+    expect(html).toContain('content="index, follow"');
+    expect(html).not.toContain('noindex');
     const blocos = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
     expect(blocos.map((b) => b['@type'])).toEqual(['Organization', 'Service', 'FAQPage']);
     expect(blocos[1].offers.price).toBe('297.00');
@@ -169,9 +170,9 @@ describe('página de estética com a configuração atual (CA01.1, CA01.8, CA01.
   });
 });
 
-describe('sitemap com indexação desligada (CA01.14)', () => {
-  it('não gera o arquivo', async () => {
+describe('sitemap com indexação ligada (CA01.14, lançamento)', () => {
+  it('gera o arquivo', async () => {
     const mapa = await import('../../src/pages/[mapa].xml');
-    expect(await (mapa.getStaticPaths as () => unknown)()).toEqual([]);
+    expect(await (mapa.getStaticPaths as () => unknown)()).toEqual([{ params: { mapa: 'sitemap' } }]);
   });
 });
