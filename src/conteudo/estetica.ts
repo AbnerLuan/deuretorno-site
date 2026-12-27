@@ -143,7 +143,7 @@ export const comoFunciona = {
   titulo: 'Do cadastro à primeira conversa em 4 passos.',
   texto: 'Sem surpresa: é isto que acontece depois que você clica.',
   passos: [
-    { titulo: 'Cadastro em 2 minutos', texto: 'Com Google ou e-mail. Você informa o cartão, mas nada é cobrado nos primeiros 30 dias.' },
+    { titulo: 'Cadastro em 2 minutos', texto: 'Com Google ou e-mail. O cartão você cadastra depois, no painel, e nada é cobrado nos primeiros 30 dias.' },
     { titulo: 'Formulário de 15 minutos', texto: 'Serviços, horários, política de preço e as perguntas que mais chegam.' },
     { titulo: 'Conversa de 15 minutos', texto: 'A gente configura e conecta o WhatsApp junto com você.' },
     { titulo: 'A IA começa a atender', texto: 'Na primeira semana ela pode só sugerir e você aprova. Depois, você recebe o relatório.' },

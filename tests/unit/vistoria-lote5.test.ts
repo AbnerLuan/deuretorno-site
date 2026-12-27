@@ -55,7 +55,7 @@ describe('X17: só prometer o que roda', () => {
     expect(t.plano.precoNota).toBe('por mês, depois do teste');
     expect(t.fechamento.texto).toBe('Teste por 30 dias. Pede cartão, mas só cobra no dia 31. Se o primeiro mês não mostrar ganho, você cancela com uma mensagem, sem multa.');
     expect(t.barraFixa.texto).toBe('30 dias grátis · só cobra no dia 31');
-    expect(t.comoFunciona.passos[0].texto).toBe('Com Google ou e-mail. Você informa o cartão, mas nada é cobrado nos primeiros 30 dias.');
+    expect(t.comoFunciona.passos[0].texto).toBe('Com Google ou e-mail. O cartão você cadastra depois, no painel, e nada é cobrado nos primeiros 30 dias.');
     expect(t.perguntas.itens[0].r).toBe('Porque cada clínica é configurada por uma pessoa, e o cartão garante que o teste é para valer. Nada é cobrado nos 30 dias. Se não quiser continuar, você cancela com uma mensagem antes do dia 31.');
     expect(t.plano.tarifaMeta).toBe('Na conexão oficial da Meta, a tarifa de mensagens da Meta é paga por você, direto a ela.');
   });
