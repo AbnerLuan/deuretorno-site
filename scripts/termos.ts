@@ -1,6 +1,6 @@
 // Copia os termos aprovados do app (assistente-java) para src/termos/ e regera docs/termos-marcadores-removidos.md.
 // Uso: npm run termos -- <caminho do assistente-java ou da pasta resources/termos>
-//      (ou variável TERMOS_ORIGEM; sem nada, tenta ../assistente-java)
+//      (ou variável TERMOS_ORIGEM; sem nada, tenta ../deuretorno-app)
 import { copyFileSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { join, resolve } from 'node:path';
@@ -9,7 +9,7 @@ import { carregarDocumentos, dadosDaEmpresa, lerManifesto, relatorioDeMarcadores
 const raiz = resolve(import.meta.dirname, '..');
 
 function pastaDeOrigem(): string {
-  const arg = process.argv[2] ?? process.env.TERMOS_ORIGEM ?? resolve(raiz, '..', 'assistente-java');
+  const arg = process.argv[2] ?? process.env.TERMOS_ORIGEM ?? resolve(raiz, '..', 'deuretorno-app');
   const candidatas = [arg, join(arg, 'src', 'main', 'resources', 'termos')].map((p) => resolve(p));
   const achada = candidatas.find((p) => existsSync(join(p, 'manifesto.json')));
   if (!achada) throw new Error(`termos: manifesto.json não encontrado em ${candidatas.join(' nem em ')}`);
